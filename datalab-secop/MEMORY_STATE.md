@@ -116,3 +116,4 @@ Cuando el usuario regrese mañana, las posibles vías de profundización o entre
 
 ---
 *Memoria guardada y sincronizada en Git de forma íntegra y reproducible.*
+
