@@ -1,0 +1,33 @@
+# Parámetros Globales - Laboratorio de Auditoría Estadística Forense SECOP II
+system:
+  seed: 42
+  encoding: "utf-8"
+
+paths:
+  raw_contracts: "data/01_raw/datos_contratacion.xlsx"
+  raw_municipalities: "data/01_raw/maestro_municipios_colombia.xlsx"
+  fallback_municipalities_topo: "../public/data/conocimiento/colombia-municipios.topo.json"
+  interim_dir: "data/02_interim"
+  processed_dir: "data/03_processed"
+  log_sanitization: "reports/audit_logs/data_sanitization.log"
+  tables_dir: "reports/tables"
+
+tolerances:
+  cce_replication_max_error: 0.00001 # 0.001%
+  jaro_winkler_min_score: 0.92
+
+financial_thresholds:
+  adjudicacion_sin_ahorro_rap: 0.999
+  adjudicacion_sin_ahorro_delta_cop: 50000
+  precio_base_over_allocation_factor: 1.05
+
+anomaly_detection:
+  mad_zscore_threshold: 3.5
+  tukey_iqr_multiplier: 3.0
+  imil_critical_threshold: 0.80
+  imil_competitive_threshold: 0.30
+  min_contracts_for_captivity: 3
+  unico_oferente_critical_rate: 0.60
+  unico_oferente_high_rate: 0.50
+  unico_oferente_competitive_rate: 0.20
+
