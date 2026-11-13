@@ -169,3 +169,4 @@ $$\operatorname{logit}(P(\text{UnicoOferente} = 1)) = \beta_0 + \beta_1 \text{Es
 3. **Captura Institucional Localizada:** Se documentó la existencia de redes de proveedores con índices de monopolio institucional perfectos ($IMIL \ge 0,80$ a $1,00$), quienes mediante contratación reiterada acaparan la contratación municipal en categorías 4, 5 y 6 bajo la apariencia de procedimientos competitivos.
 
 *Dictamen suscrito y verificado con plena reproducibilidad computacional en el laboratorio analítico de datos.*
+
