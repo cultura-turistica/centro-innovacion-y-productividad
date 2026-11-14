@@ -1,20 +1,19 @@
 "use client";
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
-  ChevronLeft, 
-  ChevronRight, 
-  BookOpen, 
-  FileCode2, 
-  Sparkles, 
-  Database, 
   Scale, 
   Users, 
   DollarSign, 
   BarChart3, 
   Target, 
   Layers, 
-  ShieldAlert,
-  ArrowRight
+  Sparkles, 
+  Database, 
+  ChevronDown, 
+  FileText, 
+  ShieldCheck, 
+  BookOpen,
+  ArrowDown
 } from 'lucide-react';
 import { AUDITORIA_SECOP_DATA } from '../../../../data/laboratorios/auditoriaSecopData';
 import BalanzaIncentivos from './BalanzaIncentivos';
@@ -27,28 +26,56 @@ import DesgloseModalESAL from './DesgloseModalESAL';
 const ACTOS_ICONS = [Scale, Users, DollarSign, BarChart3, Target, Layers];
 
 export default function StoryController() {
-  const [actoIndex, setActoIndex] = useState(0);
-  const [tabModo, setTabModo] = useState('narrativa'); // 'narrativa' | 'tecnica'
+  const [activeActoIndex, setActiveActoIndex] = useState(0);
+  const [openFicha, setOpenFicha] = useState({});
+  const actRefs = useRef([]);
 
   const actos = AUDITORIA_SECOP_DATA.actos;
-  const actoActual = actos[actoIndex];
-  const IconoActo = ACTOS_ICONS[actoIndex] || Sparkles;
+  const actoActivo = actos[activeActoIndex];
 
-  const handleNext = () => {
-    if (actoIndex < actos.length - 1) {
-      setActoIndex(actoIndex + 1);
+  // IntersectionObserver para Scrollytelling fluido conforme el usuario scrollea
+  useEffect(() => {
+    const observerOptions = {
+      root: null,
+      rootMargin: '-30% 0px -40% 0px', // Gatilla cuando el acto entra en el tercio central de la pantalla
+      threshold: 0.1
+    };
+
+    const observerCallback = (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const index = Number(entry.target.dataset.index);
+          if (!isNaN(index)) {
+            setActiveActoIndex(index);
+          }
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(observerCallback, observerOptions);
+
+    actRefs.current.forEach((ref) => {
+      if (ref) observer.observe(ref);
+    });
+
+    return () => observer.disconnect();
+  }, [actos]);
+
+  // Desplazamiento suave si el usuario pulsa un hito del navegador superior
+  const scrollToAct = (index) => {
+    const target = actRefs.current[index];
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   };
 
-  const handlePrev = () => {
-    if (actoIndex > 0) {
-      setActoIndex(actoIndex - 1);
-    }
+  const toggleFicha = (id) => {
+    setOpenFicha(prev => ({ ...prev, [id]: !prev[id] }));
   };
 
   // Renderizar componente visual derecho según el acto activo
-  const renderVisualComponent = () => {
-    switch (actoActual.id) {
+  const renderVisual = () => {
+    switch (actoActivo.id) {
       case 'acto-1':
         return <BalanzaIncentivos />;
       case 'acto-2':
@@ -67,244 +94,213 @@ export default function StoryController() {
   };
 
   return (
-    <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
-      {/* 1. Header Global del Laboratorio */}
-      <div className="mb-8 border-b border-white/10 pb-6">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fca311]/10 border border-[#fca311]/20 text-[#fca311] text-xs font-mono font-semibold mb-2">
-              <Database className="w-3.5 h-3.5" />
-              {AUDITORIA_SECOP_DATA.header.badge}
-            </div>
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
-              {AUDITORIA_SECOP_DATA.header.title}
-            </h1>
-            <p className="text-sm sm:text-base text-[#8b949e] max-w-4xl mt-2 leading-relaxed">
-              {AUDITORIA_SECOP_DATA.header.subtitle}
-            </p>
+    <div className="w-full max-w-[1550px] mx-auto px-4 sm:px-6 lg:px-8">
+      {/* 1. MASTHEAD EDITORIAL (Estilo New York Times / Periodismo de Datos) */}
+      <header className="mb-12 pt-4 pb-10 border-b border-stone-200">
+        <div className="max-w-4xl">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-stone-100 border border-stone-300 text-stone-700 text-xs font-mono font-semibold uppercase tracking-wider mb-4">
+            <Database className="w-3.5 h-3.5 text-stone-600" />
+            {AUDITORIA_SECOP_DATA.header.badge}
           </div>
 
-          {/* Badges de Metadatos Rápidos */}
-          <div className="flex flex-wrap sm:flex-col lg:flex-row items-end gap-2 text-xs font-mono text-[#8b949e]">
-            <span className="px-2.5 py-1 rounded-lg bg-black/40 border border-white/5">
-              Universo: <strong className="text-white">{AUDITORIA_SECOP_DATA.header.meta.universo}</strong>
-            </span>
-            <span className="px-2.5 py-1 rounded-lg bg-black/40 border border-white/5">
-              Contratos: <strong className="text-white">{AUDITORIA_SECOP_DATA.header.meta.contratos}</strong>
-            </span>
-            <span className="px-2.5 py-1 rounded-lg bg-black/40 border border-white/5 text-amber-400">
-              {AUDITORIA_SECOP_DATA.header.meta.reproducibilidad}
-            </span>
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-bold text-stone-900 tracking-tight leading-[1.1] mb-5">
+            {AUDITORIA_SECOP_DATA.header.title}
+          </h1>
+
+          <p className="text-lg sm:text-xl text-stone-600 font-serif leading-relaxed mb-6">
+            {AUDITORIA_SECOP_DATA.header.subtitle}
+          </p>
+
+          <div className="flex flex-wrap items-center gap-y-2 gap-x-6 text-xs text-stone-500 font-mono pt-4 border-t border-stone-200">
+            <span><strong>Universo:</strong> {AUDITORIA_SECOP_DATA.header.meta.universo}</span>
+            <span><strong>Adjudicaciones:</strong> {AUDITORIA_SECOP_DATA.header.meta.contratos}</span>
+            <span><strong>Proveedores:</strong> {AUDITORIA_SECOP_DATA.header.meta.contratistas}</span>
+            <span><strong>Período:</strong> {AUDITORIA_SECOP_DATA.header.meta.periodo}</span>
+            <span className="text-emerald-700 font-bold"><strong>Reproducibilidad:</strong> {AUDITORIA_SECOP_DATA.header.meta.reproducibilidad}</span>
           </div>
         </div>
 
-        {/* Barra de Navegación por Actos (Stepper) */}
-        <div className="mt-6 flex items-center justify-between gap-2 overflow-x-auto pb-2 scrollbar-none">
-          {actos.map((a, i) => {
-            const IconoBtn = ACTOS_ICONS[i] || Sparkles;
-            const esActivo = i === actoIndex;
+        {/* 4 KPIs de Impacto Inmediato */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8 pt-6 border-t border-stone-200">
+          <div className="p-4 bg-white rounded-xl border border-stone-200 shadow-sm">
+            <span className="text-[11px] font-mono uppercase text-stone-500 tracking-wider">Universo Bruto</span>
+            <div className="text-2xl sm:text-3xl font-serif font-bold text-stone-900 mt-1">482.348</div>
+            <p className="text-xs text-stone-500 mt-1">Convocatorias procesadas en SECOP II</p>
+          </div>
+
+          <div className="p-4 bg-white rounded-xl border border-stone-200 shadow-sm">
+            <span className="text-[11px] font-mono uppercase text-rose-700 tracking-wider font-bold">Sin Competencia</span>
+            <div className="text-2xl sm:text-3xl font-serif font-bold text-rose-700 mt-1">139.183</div>
+            <p className="text-xs text-stone-500 mt-1">Contratos firmados al 100% del presupuesto</p>
+          </div>
+
+          <div className="p-4 bg-white rounded-xl border border-stone-200 shadow-sm">
+            <span className="text-[11px] font-mono uppercase text-amber-800 tracking-wider font-bold">Vulnerabilidad Municipal</span>
+            <div className="text-2xl sm:text-3xl font-serif font-bold text-amber-800 mt-1">+133.4%</div>
+            <p className="text-xs text-stone-500 mt-1">Mayor riesgo en municipios 4ª, 5ª y 6ª cat.</p>
+          </div>
+
+          <div className="p-4 bg-white rounded-xl border border-stone-200 shadow-sm">
+            <span className="text-[11px] font-mono uppercase text-rose-800 tracking-wider font-bold">Fuga en ESAL</span>
+            <div className="text-2xl sm:text-3xl font-serif font-bold text-rose-800 mt-1">$90.034M</div>
+            <p className="text-xs text-stone-500 mt-1">En 1.037 contratos MiPyme a fundaciones</p>
+          </div>
+        </div>
+      </header>
+
+      {/* 2. BARRA FLOTANTE DE NAVEGACIÓN ENTRE MOMENTOS (Sutil, accesible al scrollear) */}
+      <nav className="sticky top-16 z-30 bg-[#FAFAF9]/95 backdrop-blur-md py-3 mb-8 border-b border-stone-200 overflow-x-auto">
+        <div className="flex items-center gap-2 min-w-max px-1">
+          <span className="text-xs font-mono font-bold text-stone-400 mr-2 flex items-center gap-1">
+            <BookOpen className="w-3.5 h-3.5" />
+            ACTOS:
+          </span>
+          {actos.map((acto, idx) => {
+            const Icon = ACTOS_ICONS[idx] || Sparkles;
+            const isActive = activeActoIndex === idx;
             return (
               <button
-                key={a.id}
-                onClick={() => setActoIndex(i)}
-                className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition-all border ${
-                  esActivo
-                    ? "bg-[#fca311] text-[#0d1117] border-[#fca311] font-bold shadow-lg shadow-[#fca311]/20"
-                    : "bg-[#161b22] text-[#8b949e] border-white/5 hover:bg-white/10 hover:text-white"
+                key={acto.id}
+                onClick={() => scrollToAct(idx)}
+                className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-300 flex items-center gap-1.5 border ${
+                  isActive
+                    ? 'bg-stone-900 text-white border-stone-900 shadow-sm font-semibold'
+                    : 'bg-white text-stone-600 border-stone-200 hover:border-stone-400 hover:text-stone-900'
                 }`}
               >
-                <IconoBtn className="w-3.5 h-3.5 shrink-0" />
-                <span>Acto {a.numero}: {a.tag}</span>
+                <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-amber-400' : 'text-stone-400'}`} />
+                <span>0{acto.numero}. {acto.tag}</span>
               </button>
             );
           })}
         </div>
-      </div>
+      </nav>
 
-      {/* 2. Arquitectura de Panel Dividido (Split Screen) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* PANEL IZQUIERDO: Narrativa Ciudadana & Ficha Técnica (5 cols en desktop) */}
-        <div className="lg:col-span-5 flex flex-col space-y-6">
-          <div className="p-6 bg-[#161b22] rounded-2xl border border-white/5 text-[#c9d1d9] shadow-xl">
-            {/* Header del Acto */}
-            <div className="flex items-center justify-between gap-3 pb-4 border-b border-white/10">
-              <div className="flex items-center gap-2">
-                <span className="w-7 h-7 rounded-lg bg-[#fca311]/10 text-[#fca311] font-mono font-bold text-xs flex items-center justify-center border border-[#fca311]/20">
-                  {actoActual.numero}
-                </span>
-                <span className="text-xs uppercase font-mono tracking-wider text-[#8b949e]">
-                  {actoActual.tag}
-                </span>
-              </div>
+      {/* 3. SCROLLYTELLING CONTAINER: NARRATIVA IZQUIERDA + LIENZO STICKY DERECHO */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start relative">
+        
+        {/* COLUMNA IZQUIERDA: FLUJO NARRATIVO CONTINUO (El lector scrollea naturalmente hacia abajo) */}
+        <div className="lg:col-span-5 space-y-24 pb-32">
+          {actos.map((acto, idx) => {
+            const Icon = ACTOS_ICONS[idx] || Sparkles;
+            const isCurrent = activeActoIndex === idx;
+            const isFichaOpen = openFicha[acto.id] || false;
 
-              {/* Selector de Modo: Narrativa vs Ficha Técnica */}
-              <div className="flex items-center gap-1 bg-[#0d1117] p-1 rounded-xl border border-white/5 text-xs">
-                <button
-                  onClick={() => setTabModo('narrativa')}
-                  className={`flex items-center gap-1.5 px-3 py-1 rounded-lg transition-all ${
-                    tabModo === 'narrativa'
-                      ? "bg-white/15 text-white font-bold"
-                      : "text-[#8b949e] hover:text-white"
-                  }`}
-                >
-                  <BookOpen className="w-3.5 h-3.5" />
-                  <span>Historia</span>
-                </button>
-                <button
-                  onClick={() => setTabModo('tecnica')}
-                  className={`flex items-center gap-1.5 px-3 py-1 rounded-lg transition-all ${
-                    tabModo === 'tecnica'
-                      ? "bg-white/15 text-white font-bold"
-                      : "text-[#8b949e] hover:text-white"
-                  }`}
-                >
-                  <FileCode2 className="w-3.5 h-3.5" />
-                  <span>Técnica</span>
-                </button>
-              </div>
-            </div>
+            return (
+              <section
+                key={acto.id}
+                id={acto.id}
+                data-index={idx}
+                ref={(el) => (actRefs.current[idx] = el)}
+                className={`p-6 sm:p-8 rounded-2xl bg-white border transition-all duration-500 shadow-sm ${
+                  isCurrent 
+                    ? 'border-stone-400 ring-1 ring-stone-300 shadow-md' 
+                    : 'border-stone-200 opacity-80 hover:opacity-100'
+                }`}
+              >
+                {/* Tag de Acto */}
+                <div className="flex items-center justify-between pb-3 mb-3 border-b border-stone-100">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-800 flex items-center gap-1.5">
+                    <Icon className="w-4 h-4 text-amber-700" />
+                    Acto 0{acto.numero} • {acto.tag}
+                  </span>
+                  <span className="text-xs font-mono text-stone-400">
+                    Momento {idx + 1} de {actos.length}
+                  </span>
+                </div>
 
-            {/* Título y Bajada */}
-            <h2 className="text-xl sm:text-2xl font-bold text-white mt-4 tracking-tight leading-snug">
-              {actoActual.titulo}
-            </h2>
-            <p className="text-xs sm:text-sm text-[#8b949e] mt-2 italic leading-relaxed">
-              "{actoActual.bajada}"
-            </p>
+                {/* Título y Bajada */}
+                <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900 leading-tight mb-4">
+                  {acto.titulo}
+                </h2>
 
-            {/* Cuerpo del Tab Activo */}
-            <div className="mt-6">
-              {tabModo === 'narrativa' ? (
-                /* TAB 1: Narrativa Ciudadana */
-                <div className="space-y-4 text-xs sm:text-sm leading-relaxed">
-                  {actoActual.narrativa.map((bloque, idx) => {
-                    if (bloque.tipo === "destacado") {
+                <p className="text-base sm:text-lg font-serif italic text-stone-700 leading-relaxed mb-6 pl-4 border-l-2 border-stone-300">
+                  {acto.bajada}
+                </p>
+
+                {/* Párrafos Narrativos en Lenguaje Humano */}
+                <div className="space-y-4 text-stone-700 text-sm sm:text-base leading-relaxed">
+                  {acto.narrativa.map((bloque, bIdx) => {
+                    if (bloque.tipo === 'destacado') {
                       return (
-                        <div key={idx} className="p-4 rounded-xl bg-gradient-to-r from-amber-500/10 to-transparent border-l-4 border-[#fca311] text-[#c9d1d9] font-medium my-3">
+                        <div key={bIdx} className="p-4 bg-amber-50 rounded-xl border border-amber-200 font-medium text-stone-800">
                           {bloque.texto}
                         </div>
                       );
                     }
-                    if (bloque.tipo === "bullet") {
+                    if (bloque.tipo === 'bullet') {
                       return (
-                        <div key={idx} className="flex items-start gap-3 p-3 rounded-xl bg-black/25 border border-white/5">
-                          <span className="w-2 h-2 rounded-full bg-[#fca311] mt-1.5 shrink-0" />
-                          <div>
-                            <strong className="text-white block mb-0.5">{bloque.titulo}</strong>
-                            <span className="text-[#8b949e]">{bloque.texto}</span>
-                          </div>
+                        <div key={bIdx} className="pl-3 border-l-2 border-stone-300">
+                          <strong className="text-stone-900 block font-serif">{bloque.titulo}</strong>
+                          <p className="mt-0.5">{bloque.texto}</p>
                         </div>
                       );
                     }
                     return (
-                      <p key={idx} className="text-[#8b949e]">
+                      <p key={bIdx} className="text-stone-700">
                         {bloque.texto}
                       </p>
                     );
                   })}
                 </div>
-              ) : (
-                /* TAB 2: Ficha Técnica & Jurídica Rigurosa */
-                <div className="space-y-3.5 text-xs animate-fadeIn">
-                  <div className="p-3 bg-black/40 rounded-xl border border-white/5">
-                    <span className="text-[10px] font-mono uppercase text-[#fca311] font-bold block mb-1">
-                      Marco Jurídico & Normativo
+
+                {/* Ficha Técnica Plegable para Auditores y Jueces */}
+                <div className="mt-8 pt-4 border-t border-stone-200">
+                  <button
+                    onClick={() => toggleFicha(acto.id)}
+                    className="w-full flex items-center justify-between py-2 text-xs font-mono uppercase tracking-wider text-stone-600 hover:text-stone-900 font-bold transition-colors"
+                  >
+                    <span className="flex items-center gap-1.5">
+                      <FileText className="w-3.5 h-3.5 text-stone-500" />
+                      {isFichaOpen ? "Ocultar Ficha Técnica y Pericial" : "Ver Respaldo Estadístico y Normativo"}
                     </span>
-                    <p className="text-[#c9d1d9] font-mono leading-relaxed">
-                      {actoActual.fichaTecnica.marcoNormativo || actoActual.fichaTecnica.violacionLegal || actoActual.fichaTecnica.confesionInstitucional}
-                    </p>
-                  </div>
+                    <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${isFichaOpen ? 'rotate-180' : ''}`} />
+                  </button>
 
-                  {actoActual.fichaTecnica.pruebaParametrica && (
-                    <div className="p-3 bg-black/40 rounded-xl border border-white/5 font-mono text-[11px] space-y-1">
-                      <span className="text-[10px] uppercase text-emerald-400 font-bold block">
-                        Pruebas de Hipótesis no Condicionales
-                      </span>
-                      <p className="text-white">{actoActual.fichaTecnica.pruebaParametrica}</p>
-                      <p className="text-white">{actoActual.fichaTecnica.pruebaNoParametrica}</p>
+                  {isFichaOpen && (
+                    <div className="mt-3 p-4 bg-stone-50 rounded-xl border border-stone-200 space-y-3 text-xs text-stone-700 animate-fadeIn">
+                      {acto.fichaTecnica && Object.entries(acto.fichaTecnica).map(([key, val]) => (
+                        <div key={key}>
+                          <span className="font-mono uppercase font-bold text-stone-500 text-[10px] block">
+                            {key.replace(/([A-Z])/g, ' $1').trim()}:
+                          </span>
+                          <span className="text-stone-800 leading-snug">{val}</span>
+                        </div>
+                      ))}
                     </div>
                   )}
-
-                  {actoActual.fichaTecnica.modeloEconometrico && (
-                    <div className="p-3 bg-black/40 rounded-xl border border-white/5 font-mono text-[11px]">
-                      <span className="text-[10px] uppercase text-purple-400 font-bold block mb-1">
-                        Modelo Multivariado (Logit Binomial)
-                      </span>
-                      <p className="text-white leading-relaxed">{actoActual.fichaTecnica.modeloEconometrico}</p>
-                    </div>
-                  )}
-
-                  {actoActual.fichaTecnica.formulaIMIL && (
-                    <div className="p-3 bg-black/40 rounded-xl border border-white/5 font-mono text-[11px]">
-                      <span className="text-[10px] uppercase text-rose-400 font-bold block mb-1">
-                        Formulación Algorítmica Forense
-                      </span>
-                      <p className="text-white leading-relaxed">{actoActual.fichaTecnica.formulaIMIL}</p>
-                      <p className="text-[#8b949e] mt-1">{actoActual.fichaTecnica.cuadranteCritico}</p>
-                    </div>
-                  )}
-
-                  <div className="p-3 bg-amber-500/10 rounded-xl border border-amber-500/20 text-amber-200">
-                    <span className="text-[10px] font-mono uppercase font-bold block mb-0.5">
-                      Veredicto Metodológico
-                    </span>
-                    <p className="text-[11px] leading-relaxed">
-                      {actoActual.fichaTecnica.diagnosticoForense || actoActual.fichaTecnica.hallazgoFiscal || actoActual.fichaTecnica.evidenciaPericial || "Respaldado por el protocolo de auditoría estadística reproducible (seed = 42)."}
-                    </p>
-                  </div>
                 </div>
-              )}
-            </div>
+              </section>
+            );
+          })}
+        </div>
 
-            {/* KPIs Rápidos del Acto */}
-            <div className="grid grid-cols-3 gap-2.5 mt-6 pt-6 border-t border-white/10">
-              {actoActual.kpis.map((kpi, kIdx) => (
-                <div key={kIdx} className="p-2.5 bg-black/30 rounded-xl border border-white/5 text-center">
-                  <div className="text-base sm:text-lg font-black font-mono text-white tracking-tight">
-                    {kpi.valor}
-                  </div>
-                  <div className="text-[10px] font-semibold text-[#8b949e] uppercase mt-0.5 truncate">
-                    {kpi.etiqueta}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Controles de Navegación entre Actos */}
-            <div className="flex items-center justify-between gap-3 mt-6 pt-4 border-t border-white/10">
-              <button
-                onClick={handlePrev}
-                disabled={actoIndex === 0}
-                className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 text-white disabled:opacity-30 disabled:pointer-events-none transition-all"
-              >
-                <ChevronLeft className="w-4 h-4" />
-                <span>Acto Anterior</span>
-              </button>
-
-              <span className="text-xs font-mono text-[#8b949e]">
-                Acto <strong className="text-white">{actoActual.numero}</strong> de {actos.length}
-              </span>
-
-              <button
-                onClick={handleNext}
-                disabled={actoIndex === actos.length - 1}
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#fca311] hover:bg-[#e0920f] text-[#0d1117] disabled:opacity-30 disabled:pointer-events-none transition-all shadow-md active:scale-95"
-              >
-                <span>Siguiente Acto</span>
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
+        {/* COLUMNA DERECHA: LIENZO GRÁFICO STICKY (Permanece fijo y se actualiza al scrollear) */}
+        <div className="lg:col-span-7 lg:sticky lg:top-24 w-full h-[580px] lg:h-[680px] z-10">
+          <div className="w-full h-full relative transition-all duration-500">
+            {renderVisual()}
           </div>
         </div>
 
-        {/* PANEL DERECHO: Visualización Interactiva Vectorial / ECharts (7 cols en desktop) */}
-        <div className="lg:col-span-7 flex flex-col space-y-4">
-          <div className="min-h-[520px] lg:min-h-[580px] w-full flex flex-col">
-            {renderVisualComponent()}
-          </div>
-        </div>
       </div>
+
+      {/* 4. PIE EDITORIAL Y NOTA METODOLÓGICA FINAL */}
+      <footer className="mt-24 pt-10 pb-16 border-t border-stone-200 text-stone-600 text-xs sm:text-sm">
+        <div className="max-w-4xl space-y-4">
+          <h4 className="text-base font-serif font-bold text-stone-900">
+            Nota Metodológica de Auditoría Forense y Reproducibilidad
+          </h4>
+          <p className="leading-relaxed">
+            Esta investigación fue ejecutada sobre la totalidad de registros brutos de SECOP II (2021–2026). Todos los procesos fueron normalizados bajo deduplicación estricta a nivel de proceso licitatorio para evitar el sesgo de agregación detectado en los reportes agregados de Colombia Compra Eficiente (+24.72% de sobreestimación por lotes).
+          </p>
+          <p className="leading-relaxed">
+            Las pruebas estadísticas de significancia (t-Welch, Mann-Whitney U, Pearson Chi-cuadrado y Regresión Logit Binomial) fueron calculadas con la semilla determinística <code className="font-mono bg-stone-100 px-1.5 py-0.5 rounded text-stone-800 font-bold">seed = 42</code>. Los informes periciales completos se encuentran archivados y exportados para control forense.
+          </p>
+          <div className="pt-4 text-xs font-mono text-stone-400">
+            Laboratorio Forense de Contratación Pública • CIP Cultura T • 2026
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
-

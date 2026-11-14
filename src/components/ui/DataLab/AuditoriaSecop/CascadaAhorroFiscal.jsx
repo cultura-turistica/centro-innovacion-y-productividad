@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from 'react';
-import { DollarSign, AlertCircle, Percent, TrendingUp } from 'lucide-react';
+import { DollarSign, AlertCircle, Percent, ArrowUpRight, Scale } from 'lucide-react';
 
 export default function CascadaAhorroFiscal() {
   const [segmento, setSegmento] = useState('meritos_mipyme');
@@ -10,36 +10,42 @@ export default function CascadaAhorroFiscal() {
       titulo: "Concurso de Méritos MiPyme",
       pctAlTope: "85.09%",
       ahorroMediano: "0.00%",
-      subtitulo: "8,5 de cada 10 procesos cobraron el 100% del presupuesto oficial.",
-      distribucion: [
-        { rango: "< 85% (Ahorro Alto)", pct: 4, color: "bg-emerald-500" },
-        { rango: "85% - 95% (Ahorro Medio)", pct: 5, color: "bg-teal-500" },
-        { rango: "95% - 99.8% (Ahorro Mínimo)", pct: 6, color: "bg-amber-500" },
-        { rango: "100% (Sin Descuento Fiscal)", pct: 85, color: "bg-rose-500" }
+      subtitulo: "8,5 de cada 10 contratos cobraron el 100% exacto del presupuesto oficial sin rebajar un centavo.",
+      contratos: "7.842",
+      barras: [
+        { rango: "70-80%", pct: 2.1, count: 165 },
+        { rango: "80-90%", pct: 4.3, count: 337 },
+        { rango: "90-95%", pct: 3.5, count: 274 },
+        { rango: "95-99%", pct: 5.0, count: 392 },
+        { rango: "100% (Ceiling)", pct: 85.1, count: 6674, highlight: true }
       ]
     },
     nacional: {
       titulo: "Total Nacional Consolidado",
       pctAlTope: "50.07%",
       ahorroMediano: "0.73%",
-      subtitulo: "139.183 contratos se adjudicaron al 100% del presupuesto base.",
-      distribucion: [
-        { rango: "< 85% (Ahorro Alto)", pct: 18, color: "bg-emerald-500" },
-        { rango: "85% - 95% (Ahorro Medio)", pct: 14, color: "bg-teal-500" },
-        { rango: "95% - 99.8% (Ahorro Mínimo)", pct: 18, color: "bg-amber-500" },
-        { rango: "100% (Sin Descuento Fiscal)", pct: 50, color: "bg-rose-500" }
+      subtitulo: "139.183 contratos en todo el país se firmaron al centavo del presupuesto máximo.",
+      contratos: "277.986",
+      barras: [
+        { rango: "70-80%", pct: 11.2, count: 31134 },
+        { rango: "80-90%", pct: 16.4, count: 45589 },
+        { rango: "90-95%", pct: 10.3, count: 28632 },
+        { rango: "95-99%", pct: 12.0, count: 33358 },
+        { rango: "100% (Ceiling)", pct: 50.1, count: 139183, highlight: true }
       ]
     },
     abreviada_mipyme: {
       titulo: "Selección Abreviada MiPyme",
       pctAlTope: "57.80%",
       ahorroMediano: "0.02%",
-      subtitulo: "Las adjudicaciones al tope saltan del 51.81% en abiertos a 57.80% en MiPyme.",
-      distribucion: [
-        { rango: "< 85% (Ahorro Alto)", pct: 12, color: "bg-emerald-500" },
-        { rango: "85% - 95% (Ahorro Medio)", pct: 13, color: "bg-teal-500" },
-        { rango: "95% - 99.8% (Ahorro Mínimo)", pct: 17, color: "bg-amber-500" },
-        { rango: "100% (Sin Descuento Fiscal)", pct: 58, color: "bg-rose-500" }
+      subtitulo: "El cerramiento territorial en obra civil elevó las adjudicaciones al tope de 51.8% a 57.8%.",
+      contratos: "14.210",
+      barras: [
+        { rango: "70-80%", pct: 7.8, count: 1108 },
+        { rango: "80-90%", pct: 14.1, count: 2003 },
+        { rango: "90-95%", pct: 9.3, count: 1321 },
+        { rango: "95-99%", pct: 11.0, count: 1563 },
+        { rango: "100% (Ceiling)", pct: 57.8, count: 8215, highlight: true }
       ]
     }
   };
@@ -47,101 +53,130 @@ export default function CascadaAhorroFiscal() {
   const actual = datosSegmento[segmento];
 
   return (
-    <div className="w-full h-full flex flex-col justify-between p-6 bg-[#161b22] rounded-2xl border border-white/5 text-[#c9d1d9]">
-      {/* Encabezado y Filtro */}
+    <div className="w-full h-full flex flex-col justify-between p-6 sm:p-7 bg-white rounded-2xl border border-stone-200 shadow-sm text-stone-900">
+      {/* 1. Header Editorial y Selector */}
       <div>
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/10">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-stone-200">
           <div>
-            <span className="text-xs font-mono uppercase tracking-wider text-[#fca311] font-semibold flex items-center gap-1.5">
-              <DollarSign className="w-4 h-4" /> Eficiencia Presupuestal • Acto 3
+            <span className="text-xs font-mono uppercase tracking-widest text-emerald-800 font-bold flex items-center gap-1.5">
+              <DollarSign className="w-3.5 h-3.5 text-emerald-700" />
+              Acto 03 • Descuento y Eficiencia Fiscal
             </span>
-            <h3 className="text-lg font-bold text-white mt-1">El Precio de la Soledad</h3>
+            <h3 className="text-xl sm:text-2xl font-serif font-bold text-stone-900 mt-1">
+              El Muro del 100% de Presupuesto
+            </h3>
           </div>
 
           {/* Selector de Segmento */}
-          <div className="flex items-center gap-1 bg-[#0d1117] p-1 rounded-xl border border-white/5">
+          <div className="inline-flex p-1 rounded-xl bg-stone-100 border border-stone-200 text-xs font-medium">
             <button
               onClick={() => setSegmento('meritos_mipyme')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-                segmento === 'meritos_mipyme'
-                  ? "bg-[#fca311] text-[#0d1117] font-bold shadow"
-                  : "text-[#8b949e] hover:text-white"
+              className={`px-3 py-1.5 rounded-lg transition-all ${
+                segmento === 'meritos_mipyme' ? 'bg-white text-stone-900 shadow-sm font-semibold' : 'text-stone-600 hover:text-stone-900'
               }`}
             >
-              Concurso MiPyme
-            </button>
-            <button
-              onClick={() => setSegmento('abreviada_mipyme')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-                segmento === 'abreviada_mipyme'
-                  ? "bg-[#fca311] text-[#0d1117] font-bold shadow"
-                  : "text-[#8b949e] hover:text-white"
-              }`}
-            >
-              Sel. Abreviada MiPyme
+              Méritos MiPyme
             </button>
             <button
               onClick={() => setSegmento('nacional')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-                segmento === 'nacional'
-                  ? "bg-[#fca311] text-[#0d1117] font-bold shadow"
-                  : "text-[#8b949e] hover:text-white"
+              className={`px-3 py-1.5 rounded-lg transition-all ${
+                segmento === 'nacional' ? 'bg-white text-stone-900 shadow-sm font-semibold' : 'text-stone-600 hover:text-stone-900'
               }`}
             >
-              Nacional Total
+              Nacional Consolidado
+            </button>
+            <button
+              onClick={() => setSegmento('abreviada_mipyme')}
+              className={`px-3 py-1.5 rounded-lg transition-all ${
+                segmento === 'abreviada_mipyme' ? 'bg-white text-stone-900 shadow-sm font-semibold' : 'text-stone-600 hover:text-stone-900'
+              }`}
+            >
+              Abreviada MiPyme
             </button>
           </div>
         </div>
 
-        {/* Resumen Superior */}
-        <p className="text-xs text-[#8b949e] mt-3">
+        <p className="text-xs sm:text-sm text-stone-600 mt-3 leading-relaxed">
           {actual.subtitulo}
         </p>
       </div>
 
-      {/* Histograma Visual de Barras Distribución */}
-      <div className="my-5">
-        <div className="text-xs font-mono text-[#8b949e] mb-2 flex justify-between">
-          <span>Relación Valor Adjudicado vs Presupuesto Base (RAP):</span>
-          <span className="text-rose-400 font-bold">Barra Roja = Cero Ahorro</span>
+      {/* 2. Visualización: Histograma del Presupuesto Oficial Adjudicado */}
+      <div className="my-4 p-5 bg-stone-50 rounded-xl border border-stone-200">
+        <div className="flex justify-between items-center text-xs text-stone-500 mb-4 font-mono">
+          <span>Distribución del % del Presupuesto Cobrado</span>
+          <span className="font-bold text-rose-700">Adjudicado al 100%: {actual.pctAlTope}</span>
         </div>
 
-        <div className="space-y-3">
-          {actual.distribucion.map((d, idx) => (
-            <div key={idx} className="group">
-              <div className="flex justify-between text-xs mb-1">
-                <span className="text-[#c9d1d9]">{d.rango}</span>
-                <span className={`font-mono font-bold ${d.pct > 40 ? "text-rose-400 text-sm" : "text-[#8b949e]"}`}>
-                  {d.pct}%
-                </span>
-              </div>
-              <div className="w-full h-5 bg-black/40 rounded-lg overflow-hidden p-0.5 border border-white/5">
+        {/* Histograma vertical estilizado con SVG / CSS */}
+        <div className="h-44 w-full flex items-end justify-between gap-3 sm:gap-4 pt-6 pb-2 px-2 border-b border-stone-300">
+          {actual.barras.map((b, idx) => (
+            <div key={idx} className="flex-1 flex flex-col items-center h-full justify-end group">
+              <span className={`text-[10px] font-mono mb-1 font-bold transition-all ${
+                b.highlight ? 'text-rose-700 font-extrabold text-xs' : 'text-stone-500 group-hover:text-stone-900'
+              }`}>
+                {b.pct}%
+              </span>
+              <div className="w-full bg-stone-200 rounded-t-lg overflow-hidden flex items-end h-full">
                 <div
-                  className={`h-full ${d.color} rounded transition-all duration-700 flex items-center justify-end px-2 text-[10px] font-bold text-black`}
-                  style={{ width: `${Math.max(d.pct, 4)}%` }}
-                >
-                  {d.pct >= 15 ? `${d.pct}%` : ""}
-                </div>
+                  className={`w-full rounded-t-lg transition-all duration-700 ${
+                    b.highlight 
+                      ? 'bg-rose-600 group-hover:bg-rose-700' 
+                      : 'bg-emerald-600 group-hover:bg-emerald-700'
+                  }`}
+                  style={{ height: `${Math.max(b.pct, 4)}%` }}
+                />
               </div>
+              <span className={`text-[10px] font-mono mt-2 text-center whitespace-nowrap ${
+                b.highlight ? 'font-bold text-rose-800' : 'text-stone-600'
+              }`}>
+                {b.rango}
+              </span>
             </div>
           ))}
         </div>
+
+        {/* Tarjeta de Hallazgo Forense */}
+        <div className="mt-4 p-3 bg-white rounded-lg border border-stone-200 flex items-center justify-between text-xs">
+          <div>
+            <span className="font-bold text-stone-900 font-serif text-sm block">
+              Ahorro Mediano para el Estado:
+            </span>
+            <span className="text-stone-600">
+              Descuento obtenido sobre el presupuesto base de la licitación
+            </span>
+          </div>
+          <div className="text-right">
+            <span className={`text-xl font-mono font-extrabold ${
+              actual.ahorroMediano === '0.00%' ? 'text-rose-700' : 'text-stone-800'
+            }`}>
+              {actual.ahorroMediano}
+            </span>
+            <div className="text-[10px] text-stone-500 font-mono">Mediana muestral</div>
+          </div>
+        </div>
       </div>
 
-      {/* KPI Footer: Descuento Fiscal Mediano */}
-      <div className="grid grid-cols-2 gap-3 pt-3 border-t border-white/10">
-        <div className="p-3 bg-black/30 rounded-xl border border-white/5">
-          <span className="text-[11px] text-[#8b949e] uppercase font-mono">Adjudicación al 100%</span>
-          <div className="text-xl font-bold font-mono text-rose-400 mt-0.5">{actual.pctAlTope}</div>
-          <p className="text-[10px] text-[#8b949e] mt-0.5">Sin rebaja respecto al techo</p>
+      {/* 3. Indicadores de Cierre */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+        <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
+          <span className="text-[11px] font-mono uppercase text-stone-500">Muro Nacional</span>
+          <div className="text-xl font-bold font-serif text-stone-900 mt-0.5">139.183</div>
+          <span className="text-[11px] text-stone-500">Contratos al 100% de tope</span>
         </div>
-        <div className="p-3 bg-black/30 rounded-xl border border-white/5">
-          <span className="text-[11px] text-[#8b949e] uppercase font-mono">Descuento Mediano</span>
-          <div className="text-xl font-bold font-mono text-amber-400 mt-0.5">{actual.ahorroMediano}</div>
-          <p className="text-[10px] text-[#8b949e] mt-0.5">Ahorro para el erario público</p>
+
+        <div className="p-3 bg-rose-50 rounded-xl border border-rose-200">
+          <span className="text-[11px] font-mono uppercase text-rose-700 font-bold">Sin Rebaja en MiPyme</span>
+          <div className="text-xl font-bold font-serif text-rose-800 mt-0.5">85.09%</div>
+          <span className="text-[11px] text-rose-900">En Concurso de Méritos</span>
+        </div>
+
+        <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
+          <span className="text-[11px] font-mono uppercase text-stone-500">Descuento Típico</span>
+          <div className="text-xl font-bold font-serif text-stone-800 mt-0.5">$0 Pesos</div>
+          <span className="text-[11px] text-stone-500">Adjudicación al centavo</span>
         </div>
       </div>
     </div>
   );
 }
-

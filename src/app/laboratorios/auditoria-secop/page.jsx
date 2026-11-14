@@ -14,13 +14,13 @@ export const metadata = {
 
 export default function AuditoriaSecopPage() {
   return (
-    <main className="min-h-screen bg-[#0d1117] font-sans text-[#c9d1d9] m-0 p-0">
+    <main className="min-h-screen bg-[#FAFAF9] font-sans text-stone-900 m-0 p-0 selection:bg-rose-100 selection:text-rose-900">
       {/* 
         1. CACHÉ Y CDN (Regla 6):
         Server Component estático por defecto servido desde Edge Network.
         Hidratación diferida vía NoSSRWrapper para evitar CLS.
       */}
-      <div className="pt-20 sm:pt-24 relative z-10 w-full pb-16">
+      <div className="pt-16 sm:pt-20 relative z-10 w-full pb-24">
         <AuditoriaSecopNoSSRWrapper />
       </div>
     </main>
