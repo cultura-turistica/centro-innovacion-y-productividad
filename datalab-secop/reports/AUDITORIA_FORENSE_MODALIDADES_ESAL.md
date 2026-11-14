@@ -169,3 +169,4 @@ Se aisló la totalidad de procesos de **Mínima Cuantía con concurrencia observ
    Entidades estatales en Caicedonia, Cravo Norte, Puerto Triunfo y El Bagre operan con un único contratista cautivo que absorbe entre el 82% y el 100% de la contratación de suministros y servicios, violando el principio de libre concurrencia.
 3. **Irregularidad Sustancial en la Calificación de ESAL:**  
    El cargue y adjudicación de 1.037 contratos limitados a MiPyme a favor de fundaciones, corporaciones y asociaciones vulnera el régimen de fomento mercantil y constituye una presunta falta disciplinaria y causal de nulidad por indebida aplicación de los criterios de desempate y limitación del Decreto 1860 de 2021.
+
