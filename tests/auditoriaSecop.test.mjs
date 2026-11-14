@@ -16,3 +16,4 @@ test('DataLab - Integridad de la estructura del Laboratorio Auditoría SECOP II'
     assert.ok(acto.fichaTecnica, `El acto ${acto.id} debe contar con ficha técnica`);
   });
 });
+

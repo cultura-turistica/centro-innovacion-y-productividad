@@ -12,3 +12,4 @@ export { default as ScatterPlotIMIL } from '../../components/ui/DataLab/Auditori
 export { default as DesgloseModalESAL } from '../../components/ui/DataLab/AuditoriaSecop/DesgloseModalESAL';
 export { default as AuditoriaSecopNoSSRWrapper } from '../../components/ui/DataLab/AuditoriaSecop/AuditoriaSecopNoSSRWrapper';
 export { AUDITORIA_SECOP_DATA } from '../../data/laboratorios/auditoriaSecopData';
+

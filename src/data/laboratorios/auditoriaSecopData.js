@@ -257,3 +257,4 @@ export const AUDITORIA_SECOP_DATA = {
     }
   ]
 };
+

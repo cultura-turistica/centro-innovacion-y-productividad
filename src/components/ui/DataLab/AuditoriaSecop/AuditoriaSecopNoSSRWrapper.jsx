@@ -40,3 +40,4 @@ const AuditoriaSecopInteractiveClient = dynamic(
 export default function AuditoriaSecopNoSSRWrapper() {
   return <AuditoriaSecopInteractiveClient />;
 }
+
