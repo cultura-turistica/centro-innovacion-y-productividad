@@ -116,7 +116,7 @@ export default function DesgloseModalESAL() {
                   </span>
                 </div>
                 <div className="w-full h-3.5 bg-rose-200 rounded-full overflow-hidden p-0.5">
-                  <div className="h-full bg-rose-600 rounded-full" style={{ width: '97.45%' }} />
+                  <div className="h-full bg-rose-600 rounded-full w-[97.45%]" />
                 </div>
                 <div className="flex justify-between text-[11px] text-rose-800 font-mono mt-2">
                   <span>Monto Total: $827.388 Millones</span>
@@ -130,7 +130,7 @@ export default function DesgloseModalESAL() {
                   <span className="font-mono text-stone-600">307 contratos (1,47%)</span>
                 </div>
                 <div className="w-full h-2.5 bg-stone-200 rounded-full overflow-hidden">
-                  <div className="h-full bg-stone-500 rounded-full" style={{ width: '1.47%' }} />
+                  <div className="h-full bg-stone-500 rounded-full w-[1.47%]" />
                 </div>
               </div>
 
@@ -140,7 +140,7 @@ export default function DesgloseModalESAL() {
                   <span className="font-mono text-stone-600">226 contratos (1,08%)</span>
                 </div>
                 <div className="w-full h-2.5 bg-stone-200 rounded-full overflow-hidden">
-                  <div className="h-full bg-stone-400 rounded-full" style={{ width: '1.08%' }} />
+                  <div className="h-full bg-stone-400 rounded-full w-[1.08%]" />
                 </div>
               </div>
             </div>

@@ -13,11 +13,11 @@ export default function CascadaAhorroFiscal() {
       subtitulo: "8,5 de cada 10 contratos cobraron el 100% exacto del presupuesto oficial sin rebajar un centavo.",
       contratos: "7.842",
       barras: [
-        { rango: "70-80%", pct: 2.1, count: 165 },
-        { rango: "80-90%", pct: 4.3, count: 337 },
-        { rango: "90-95%", pct: 3.5, count: 274 },
-        { rango: "95-99%", pct: 5.0, count: 392 },
-        { rango: "100% (Ceiling)", pct: 85.1, count: 6674, highlight: true }
+        { rango: "70-80%", pct: 2.1, count: 165, hClass: "h-[4%]" },
+        { rango: "80-90%", pct: 4.3, count: 337, hClass: "h-[4.3%]" },
+        { rango: "90-95%", pct: 3.5, count: 274, hClass: "h-[4%]" },
+        { rango: "95-99%", pct: 5.0, count: 392, hClass: "h-[5%]" },
+        { rango: "100% (Ceiling)", pct: 85.1, count: 6674, highlight: true, hClass: "h-[85.1%]" }
       ]
     },
     nacional: {
@@ -27,11 +27,11 @@ export default function CascadaAhorroFiscal() {
       subtitulo: "139.183 contratos en todo el país se firmaron al centavo del presupuesto máximo.",
       contratos: "277.986",
       barras: [
-        { rango: "70-80%", pct: 11.2, count: 31134 },
-        { rango: "80-90%", pct: 16.4, count: 45589 },
-        { rango: "90-95%", pct: 10.3, count: 28632 },
-        { rango: "95-99%", pct: 12.0, count: 33358 },
-        { rango: "100% (Ceiling)", pct: 50.1, count: 139183, highlight: true }
+        { rango: "70-80%", pct: 11.2, count: 31134, hClass: "h-[11.2%]" },
+        { rango: "80-90%", pct: 16.4, count: 45589, hClass: "h-[16.4%]" },
+        { rango: "90-95%", pct: 10.3, count: 28632, hClass: "h-[10.3%]" },
+        { rango: "95-99%", pct: 12.0, count: 33358, hClass: "h-[12%]" },
+        { rango: "100% (Ceiling)", pct: 50.1, count: 139183, highlight: true, hClass: "h-[50.1%]" }
       ]
     },
     abreviada_mipyme: {
@@ -41,11 +41,11 @@ export default function CascadaAhorroFiscal() {
       subtitulo: "El cerramiento territorial en obra civil elevó las adjudicaciones al tope de 51.8% a 57.8%.",
       contratos: "14.210",
       barras: [
-        { rango: "70-80%", pct: 7.8, count: 1108 },
-        { rango: "80-90%", pct: 14.1, count: 2003 },
-        { rango: "90-95%", pct: 9.3, count: 1321 },
-        { rango: "95-99%", pct: 11.0, count: 1563 },
-        { rango: "100% (Ceiling)", pct: 57.8, count: 8215, highlight: true }
+        { rango: "70-80%", pct: 7.8, count: 1108, hClass: "h-[7.8%]" },
+        { rango: "80-90%", pct: 14.1, count: 2003, hClass: "h-[14.1%]" },
+        { rango: "90-95%", pct: 9.3, count: 1321, hClass: "h-[9.3%]" },
+        { rango: "95-99%", pct: 11.0, count: 1563, hClass: "h-[11%]" },
+        { rango: "100% (Ceiling)", pct: 57.8, count: 8215, highlight: true, hClass: "h-[57.8%]" }
       ]
     }
   };

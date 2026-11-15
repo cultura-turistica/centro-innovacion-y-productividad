@@ -5,12 +5,13 @@ import { Scale, CheckCircle2, ArrowRight } from 'lucide-react';
 export default function BalanzaIncentivos() {
   const [decretoActivo, setDecretoActivo] = useState(false);
 
-  // Inclinación sutil y armónica
-  // Estado inicial: grandes empresas pesan más (ligera inclinación hacia la izquierda: +6 grados)
-  // Con decreto: se busca nivelar la balanza (inclinación compensada: -3 grados)
-  const beamAngle = decretoActivo ? -3 : 6; 
-  const leftPanY = decretoActivo ? -8 : 12;
-  const rightPanY = decretoActivo ? 8 : -12;
+  // Lógica física y narrativa:
+  // - SIN DECRETO: Las grandes empresas pesan más (músculo financiero y capital).
+  //   El platillo izquierdo BAJA y el platillo derecho (MiPymes) SUBE.
+  //   En SVG (origen 300,105), rotación antihoraria (-6 grados) baja el extremo izquierdo y sube el derecho.
+  // - CON DECRETO: La regulación promete nivelar la cancha (equilibrio perfecto: 0 grados).
+  //   Ambos platillos quedan exactamente a la misma altura.
+  const beamAngle = decretoActivo ? 0 : -6;
 
   return (
     <div className="w-full flex flex-col justify-between p-6 sm:p-8 bg-white rounded-2xl border border-stone-200 shadow-sm text-stone-900">
@@ -43,8 +44,8 @@ export default function BalanzaIncentivos() {
 
         <p className="text-xs sm:text-sm text-stone-600 mt-3 leading-relaxed">
           {decretoActivo
-            ? "Con la expedición del Decreto 1860 de 2021 se ordenó limitar las convocatorias de contratación estatal inferiores a USD 125.000 exclusivamente para MiPymes locales, buscando contrapesar la ventaja histórica de los grandes consorcios nacionales."
-            : "Durante décadas, las microempresas de provincia compitieron en desventaja frente a los grandes consorcios de las capitales. Pulsa el botón para simular el intento regulatorio de equilibrar los platillos."}
+            ? "Con el Decreto 1860 de 2021, el Estado intentó nivelar artificialmente la balanza reservando procesos para MiPymes locales. Los platillos quedan en equilibrio formal, pero los datos revelan que la cancha se vació y se concentró en pocos actores."
+            : "Durante décadas, las microempresas de provincia compitieron en desventaja frente a los grandes consorcios: el mayor capital inclinaba la balanza hacia las grandes empresas. Pulsa el botón para simular el intento regulatorio de nivelar los platillos."}
         </p>
       </div>
 
@@ -72,80 +73,98 @@ export default function BalanzaIncentivos() {
           <path d="M 275 285 L 325 285 L 305 105 L 295 105 Z" fill="#57534e" />
           <path d="M 235 295 L 365 295 L 350 285 L 250 285 Z" fill="#292524" filter="url(#subtleDrop)" />
           
-          {/* Pivote Central y Aguja */}
+          {/* Pivote Central Fijo */}
           <circle cx="300" cy="105" r="11" fill="url(#brassGold)" stroke="#78350f" strokeWidth="1.5" />
-          <line x1="300" y1="105" x2="300" y2="70" stroke="#b45309" strokeWidth="2" strokeLinecap="round" />
-          <circle cx="300" cy="70" r="3" fill="#b45309" />
 
-          {/* Brazo Oscilante (Beam) */}
+          {/* Conjunto Móvil del Brazo y Platillos */}
           <g
             style={{
               transformOrigin: "300px 105px",
               transform: `rotate(${beamAngle}deg)`,
-              transition: "transform 800ms cubic-bezier(0.34, 1.25, 0.64, 1)"
+              transition: "transform 750ms cubic-bezier(0.34, 1.25, 0.64, 1)"
             }}
           >
+            {/* Viga Horizontal */}
             <rect x="90" y="101" width="420" height="8" rx="4" fill="url(#metalBeam)" filter="url(#subtleDrop)" />
-            <circle cx="120" cy="105" r="5" fill="url(#brassGold)" />
-            <circle cx="480" cy="105" r="5" fill="url(#brassGold)" />
-
-            {/* Cadenas Platillo Izquierdo */}
-            <line x1="120" y1="105" x2="85" y2="175" stroke="#78716c" strokeWidth="1.5" />
-            <line x1="120" y1="105" x2="155" y2="175" stroke="#78716c" strokeWidth="1.5" />
-
-            {/* Cadenas Platillo Derecho */}
-            <line x1="480" y1="105" x2="445" y2="175" stroke="#78716c" strokeWidth="1.5" />
-            <line x1="480" y1="105" x2="515" y2="175" stroke="#78716c" strokeWidth="1.5" />
-          </g>
-
-          {/* Platillo Izquierdo: Grandes Empresas */}
-          <g
-            style={{
-              transform: `translate(0px, ${leftPanY}px)`,
-              transition: "transform 800ms cubic-bezier(0.34, 1.25, 0.64, 1)"
-            }}
-          >
-            {/* Plato curvo */}
-            <path d="M 70 175 C 70 200, 170 200, 170 175 Z" fill="#e7e5e4" stroke="#a8a29e" strokeWidth="1.5" filter="url(#subtleDrop)" />
             
-            {/* Carga visual de grandes consorcios */}
-            <rect x="95" y="140" width="24" height="34" rx="2" fill="#1e293b" />
-            <rect x="122" y="125" width="22" height="49" rx="2" fill="#0f172a" />
-            
-            <text x="120" y="215" textAnchor="middle" fill="#0f172a" fontSize="12" fontWeight="bold" fontFamily="sans-serif">
-              Grandes Empresas
-            </text>
-            <text x="120" y="230" textAnchor="middle" fill="#78716c" fontSize="10">
-              Capital y Capacidad Financiera
-            </text>
-          </g>
+            {/* Aguja Indicadora (rota con la viga para mostrar inclinación respecto al centro) */}
+            <line x1="300" y1="105" x2="300" y2="65" stroke="#b45309" strokeWidth="2.5" strokeLinecap="round" />
+            <circle cx="300" cy="65" r="3.5" fill="#b45309" />
 
-          {/* Platillo Derecho: MiPymes Locales */}
-          <g
-            style={{
-              transform: `translate(0px, ${rightPanY}px)`,
-              transition: "transform 800ms cubic-bezier(0.34, 1.25, 0.64, 1)"
-            }}
-          >
-            {/* Plato curvo */}
-            <path d="M 430 175 C 430 200, 530 200, 530 175 Z" fill="#e7e5e4" stroke="#a8a29e" strokeWidth="1.5" filter="url(#subtleDrop)" />
-            
-            {/* Carga visual de microempresas territoriales */}
-            <rect x="465" y="152" width="20" height="22" rx="2" fill="#d97706" />
-            
-            {decretoActivo && (
-              <g className="transition-opacity duration-500">
-                <rect x="490" y="140" width="22" height="34" rx="3" fill="#b45309" stroke="#78350f" strokeWidth="1" />
-                <text x="501" y="161" textAnchor="middle" fill="#ffffff" fontSize="9" fontWeight="bold">D.1860</text>
+            {/* Pernos en los extremos */}
+            <circle cx="120" cy="105" r="5" fill="url(#brassGold)" stroke="#78350f" strokeWidth="1" />
+            <circle cx="480" cy="105" r="5" fill="url(#brassGold)" stroke="#78350f" strokeWidth="1" />
+
+            {/* -------------------------------------------------------------------
+                PLATILLO IZQUIERDO: Grandes Empresas
+                Se ancla en (120, 105) y contrarrota para mantenerse siempre vertical
+               ------------------------------------------------------------------- */}
+            <g transform="translate(120, 105)">
+              <g
+                style={{
+                  transform: `rotate(${-beamAngle}deg)`,
+                  transition: "transform 750ms cubic-bezier(0.34, 1.25, 0.64, 1)"
+                }}
+              >
+                {/* Varillas de suspensión estilizadas (conectadas de forma continua y limpia) */}
+                <line x1="0" y1="0" x2="-45" y2="65" stroke="#78716c" strokeWidth="1.5" strokeLinecap="round" />
+                <line x1="0" y1="0" x2="45" y2="65" stroke="#78716c" strokeWidth="1.5" strokeLinecap="round" />
+
+                {/* Plato metálico */}
+                <path d="M -50 65 C -50 90, 50 90, 50 65 Z" fill="#e7e5e4" stroke="#a8a29e" strokeWidth="1.5" filter="url(#subtleDrop)" />
+
+                {/* Carga visual de grandes consorcios (bloques de capital pesado) */}
+                <rect x="-26" y="31" width="22" height="34" rx="2" fill="#1e293b" />
+                <rect x="2" y="16" width="24" height="49" rx="2" fill="#0f172a" />
+
+                {/* Etiquetas descriptivas */}
+                <text x="0" y="105" textAnchor="middle" fill="#0f172a" fontSize="12" fontWeight="bold" fontFamily="sans-serif">
+                  Grandes Empresas
+                </text>
+                <text x="0" y="119" textAnchor="middle" fill="#78716c" fontSize="10">
+                  Capital y Capacidad Financiera
+                </text>
               </g>
-            )}
+            </g>
 
-            <text x="480" y="215" textAnchor="middle" fill="#d97706" fontSize="12" fontWeight="bold" fontFamily="sans-serif">
-              MiPymes Locales
-            </text>
-            <text x="480" y="230" textAnchor="middle" fill="#78716c" fontSize="10">
-              {decretoActivo ? "Reserva Territorial Aplicada" : "Economía Microempresarial"}
-            </text>
+            {/* -------------------------------------------------------------------
+                PLATILLO DERECHO: MiPymes Locales
+                Se ancla en (480, 105) y contrarrota para mantenerse siempre vertical
+               ------------------------------------------------------------------- */}
+            <g transform="translate(480, 105)">
+              <g
+                style={{
+                  transform: `rotate(${-beamAngle}deg)`,
+                  transition: "transform 750ms cubic-bezier(0.34, 1.25, 0.64, 1)"
+                }}
+              >
+                {/* Varillas de suspensión estilizadas */}
+                <line x1="0" y1="0" x2="-45" y2="65" stroke="#78716c" strokeWidth="1.5" strokeLinecap="round" />
+                <line x1="0" y1="0" x2="45" y2="65" stroke="#78716c" strokeWidth="1.5" strokeLinecap="round" />
+
+                {/* Plato metálico */}
+                <path d="M -50 65 C -50 90, 50 90, 50 65 Z" fill="#e7e5e4" stroke="#a8a29e" strokeWidth="1.5" filter="url(#subtleDrop)" />
+
+                {/* Bloque microempresarial base */}
+                <rect x="-18" y="43" width="20" height="22" rx="2" fill="#d97706" />
+
+                {/* Bloque adicional del Decreto 1860 (entra como contrapeso para nivelar) */}
+                {decretoActivo && (
+                  <g className="transition-all duration-500">
+                    <rect x="6" y="31" width="22" height="34" rx="3" fill="#b45309" stroke="#78350f" strokeWidth="1" />
+                    <text x="17" y="52" textAnchor="middle" fill="#ffffff" fontSize="9" fontWeight="bold">D.1860</text>
+                  </g>
+                )}
+
+                {/* Etiquetas descriptivas */}
+                <text x="0" y="105" textAnchor="middle" fill="#d97706" fontSize="12" fontWeight="bold" fontFamily="sans-serif">
+                  MiPymes Locales
+                </text>
+                <text x="0" y="119" textAnchor="middle" fill="#78716c" fontSize="10">
+                  {decretoActivo ? "Reserva Territorial (Platillos Nivelados)" : "Economía Microempresarial"}
+                </text>
+              </g>
+            </g>
           </g>
         </svg>
       </div>

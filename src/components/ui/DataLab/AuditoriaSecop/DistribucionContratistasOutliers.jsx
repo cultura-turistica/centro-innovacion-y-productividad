@@ -136,15 +136,15 @@ export default function DistribucionContratistasOutliers() {
             {/* 2. COLA ANÓMALA EXTENDIDA (FAT TAIL) (Z_MAD > 3.5, 40 a 140+ contratos) */}
             <path
               d="M 330 205 
-                 C 400 200, 480 196, 560 195 
-                 C 600 195, 640 198, 675 208
-                 L 675 210 L 330 210 Z"
+                 C 400 200, 480 196, 550 195 
+                 C 585 195, 615 200, 635 210
+                 L 635 210 L 330 210 Z"
               fill="url(#gradOutlier)"
             />
             <path
               d="M 330 205 
-                 C 400 200, 480 196, 560 195 
-                 C 600 195, 640 198, 675 208"
+                 C 400 200, 480 196, 550 195 
+                 C 585 195, 615 200, 635 210"
               fill="none"
               stroke="#e11d48"
               strokeWidth="2.5"
@@ -164,13 +164,13 @@ export default function DistribucionContratistasOutliers() {
               (&gt; 40 contratos acumulados)
             </text>
 
-            {/* Marcador Mediana Natural */}
-            <line x1="110" y1="35" x2="110" y2="210" stroke="#059669" strokeWidth="1.5" strokeDasharray="3 3" />
+            {/* Marcador Mediana Natural / Moda Elevada y Despejada */}
+            <line x1="110" y1="8" x2="110" y2="210" stroke="#059669" strokeWidth="1.5" strokeDasharray="3 3" />
             <circle cx="110" cy="35" r="4" fill="#059669" />
-            <text x="115" y="48" fill="#065f46" fontSize="10" fontWeight="bold" fontFamily="sans-serif">
+            <text x="115" y="14" fill="#065f46" fontSize="10" fontWeight="bold" fontFamily="sans-serif">
               Moda: 1-2 Contratos
             </text>
-            <text x="115" y="60" fill="#78716c" fontSize="9">
+            <text x="115" y="26" fill="#78716c" fontSize="9">
               (61.1% de proveedores)
             </text>
 
@@ -239,8 +239,8 @@ export default function DistribucionContratistasOutliers() {
             <text x="330" y="226" fill="#be123c" fontSize="10" fontWeight="bold" textAnchor="middle">40</text>
             <text x="475" y="226" fill="#78716c" fontSize="10" textAnchor="middle">107</text>
             <text x="535" y="226" fill="#78716c" fontSize="10" textAnchor="middle">112</text>
-            <text x="615" y="226" fill="#78716c" fontSize="10" textAnchor="middle">140+</text>
-            <text x="680" y="226" fill="#78716c" fontSize="10" fontWeight="bold" textAnchor="end">Contratos →</text>
+            <text x="585" y="226" fill="#78716c" fontSize="10" textAnchor="middle">140+</text>
+            <text x="685" y="226" fill="#78716c" fontSize="10" fontWeight="bold" textAnchor="end">Contratos →</text>
           </svg>
         </div>
 

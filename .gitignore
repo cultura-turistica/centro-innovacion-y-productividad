@@ -99,3 +99,15 @@ scripts/
 inventario_turistico.json
 proyectos-pendientes/
 
+# Archivos de análisis y datos locales pesados
+*.xlsx
+*.parquet
+*.parquet.gzip
+*.log
+datalab-secop/venv/
+datalab-secop/data/01_raw/*
+datalab-secop/data/02_interim/*
+datalab-secop/data/03_processed/*
+!datalab-secop/data/*/.gitkeep
+
+

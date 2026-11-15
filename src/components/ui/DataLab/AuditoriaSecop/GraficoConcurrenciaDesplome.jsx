@@ -10,8 +10,10 @@ export default function GraficoConcurrenciaDesplome() {
       nombre: "Concurso de Méritos",
       abiertoValor: 10.75,
       abiertoLabel: "10,75 oferentes promedio",
+      abiertoPct: 95,
       mipymeValor: 5.42,
       mipymeLabel: "5,42 oferentes promedio",
+      mipymePct: 48,
       cambio: "-49.6% en concurrencia",
       tipoCambio: "caida",
       interpretacion: "En convocatorias abiertas se presentan más de 10 propuestas de ingeniería y consultoría. Al limitarse a MiPymes, la competencia se corta a la mitad.",
@@ -22,8 +24,10 @@ export default function GraficoConcurrenciaDesplome() {
       nombre: "Mínima Cuantía",
       abiertoValor: 34.16,
       abiertoLabel: "34.2% con único oferente",
+      abiertoPct: 68,
       mipymeValor: 37.48,
       mipymeLabel: "37.5% con único oferente",
+      mipymePct: 75,
       cambio: "+3.3 pp más soledad",
       tipoCambio: "alza_riesgo",
       interpretacion: "En casi 4 de cada 10 procesos de Mínima Cuantía solo se presenta una única empresa. El cerramiento eliminó la disputa de precios.",
@@ -34,8 +38,10 @@ export default function GraficoConcurrenciaDesplome() {
       nombre: "Selección Abreviada Menor Cuantía",
       abiertoValor: 3.19,
       abiertoLabel: "3,19 oferentes",
+      abiertoPct: 64,
       mipymeValor: 2.84,
       mipymeLabel: "2,84 oferentes",
+      mipymePct: 57,
       cambio: "-11.0% en oferentes",
       tipoCambio: "caida",
       interpretacion: "El riesgo de que una obra quede en manos de un único proponente se eleva del 13.8% al 17.0% cuando se cierra la licitación.",
@@ -116,11 +122,7 @@ export default function GraficoConcurrenciaDesplome() {
           <div className="w-full h-7 bg-stone-200 rounded-lg overflow-hidden p-0.5">
             <div
               className="h-full bg-slate-700 rounded transition-all duration-700 flex items-center justify-end pr-2"
-              style={{
-                width: modalidadSeleccionada === 'meritos' 
-                  ? '95%' 
-                  : `${(actual.abiertoValor / 50) * 100}%`
-              }}
+              style={{ width: `${actual.abiertoPct}%` }}
             >
               <span className="text-[10px] text-white font-mono font-bold">
                 {modalidadSeleccionada === 'meritos' ? '10.75' : `${actual.abiertoValor}%`}
@@ -143,11 +145,7 @@ export default function GraficoConcurrenciaDesplome() {
           <div className="w-full h-7 bg-stone-200 rounded-lg overflow-hidden p-0.5">
             <div
               className="h-full bg-rose-600 rounded transition-all duration-700 flex items-center justify-end pr-2"
-              style={{
-                width: modalidadSeleccionada === 'meritos' 
-                  ? '48%' 
-                  : `${(actual.mipymeValor / 50) * 100}%`
-              }}
+              style={{ width: `${actual.mipymePct}%` }}
             >
               <span className="text-[10px] text-white font-mono font-bold">
                 {modalidadSeleccionada === 'meritos' ? '5.42' : `${actual.mipymeValor}%`}

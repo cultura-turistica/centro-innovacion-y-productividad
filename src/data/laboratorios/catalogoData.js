@@ -8,6 +8,15 @@ export const LAB_CATALOG_DATA = {
   researches: [
     {
       status: "Explorar",
+      title: "El Balance Real de las MiPymes",
+      subtitle: "en las Compras Públicas",
+      category: "Economía y Tecnología",
+      desc: "Investigación econométrica sobre 482.348 procesos en SECOP II (2021–2026). Análisis de competencia, deserción y concentración en administraciones municipales.",
+      action: "Ver Investigación",
+      href: "/laboratorios/auditoria-secop"
+    },
+    {
+      status: "Explorar",
       title: "Perfil del Visitante",
       subtitle: "Tendencias Nacionales 2024",
       category: "Desarrollo Social y Territorio",

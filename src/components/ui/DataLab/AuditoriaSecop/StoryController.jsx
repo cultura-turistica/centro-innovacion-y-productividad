@@ -93,7 +93,7 @@ export default function StoryController() {
           2. NARRATIVA CONTINUA (LONGFORM): CADA SECCIÓN CON SU HISTORIA Y SU GRÁFICA
           ========================================================================= */}
       <div className="space-y-20 sm:space-y-28">
-        {actos.map((acto) => {
+        {actos.map((acto, index) => {
           const VisualComponent = ACTOS_COMPONENTS[acto.id];
 
           return (
@@ -165,10 +165,21 @@ export default function StoryController() {
                 </div>
               )}
 
-              {/* Separador sutil */}
-              <div className="pt-12 flex items-center justify-center">
-                <div className="w-24 h-px bg-stone-300" />
-              </div>
+              {/* Salvaguarda Jurídica y de Alcance Técnico (Debajo de la Ficha Técnica de cierre) */}
+              {acto.id === "acto-6" && (
+                <div className="mt-4 p-5 bg-stone-100/90 rounded-2xl border border-stone-300 text-xs sm:text-sm text-stone-700 space-y-2">
+                  <p className="leading-relaxed">
+                    <strong>Salvaguarda de Alcance e Imparcialidad Técnica:</strong> Si bien la presente investigación no formula acusaciones directas ni imputa responsabilidad penal, fiscal o disciplinaria a ningún oferente o entidad pública en particular, los datos oficiales de SECOP II evidencian inconsistencias objetivas desde el plano estadístico y empírico respecto de las organizaciones referenciadas. La habilitación de figuras sin ánimo de lucro en convocatorias reservadas a sociedades mercantiles, sumada a la recurrencia atípica de adjudicaciones a único proponente, constituye un patrón fáctico observable que amerita la revisión técnica de las autoridades de control para salvaguardar la transparencia del régimen de contratación pública.
+                  </p>
+                </div>
+              )}
+
+              {/* Separador sutil solo entre actos intermedios (nunca después del acto final) */}
+              {index < actos.length - 1 && (
+                <div className="pt-12 flex items-center justify-center">
+                  <div className="w-24 h-px bg-stone-300" />
+                </div>
+              )}
             </section>
           );
         })}
@@ -177,7 +188,7 @@ export default function StoryController() {
       {/* =========================================================================
           3. SÍNTESIS METODOLÓGICA Y PROTOCOLO DE REPLICABILIDAD
           ========================================================================= */}
-      <footer className="mt-20 pt-12 border-t-2 border-stone-300 text-stone-700 space-y-6">
+      <footer className="mt-8 pt-8 border-t border-stone-300 text-stone-700 space-y-6">
         <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-800 font-bold">
           <ShieldCheck className="w-4 h-4 text-emerald-700" />
           <span>Protocolo de Replicabilidad e Inferencia de Datos</span>
