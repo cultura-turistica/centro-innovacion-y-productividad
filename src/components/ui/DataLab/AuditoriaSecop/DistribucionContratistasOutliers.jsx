@@ -1,69 +1,65 @@
 "use client";
 import React, { useState } from 'react';
-import { 
-  TrendingUp, 
-  AlertTriangle, 
-  Info, 
-  Layers, 
-  Sparkles,
-  ShieldAlert,
-  ArrowRight
-} from 'lucide-react';
+import { TrendingUp, AlertTriangle, Info, Layers, ShieldAlert } from 'lucide-react';
 
 export default function DistribucionContratistasOutliers() {
-  const [activeHighlight, setActiveHighlight] = useState('todos'); // 'todos' | 'normal' | 'outliers'
   const [hoveredPoint, setHoveredPoint] = useState(null);
 
-  // Puntos clave de contratistas atípicos emblemáticos en la cola derecha
+  // Puntos clave de contratistas atípicos emblemáticos en la cola derecha con etiquetas escalonadas para evitar cualquier solapamiento
   const outliersPins = [
-    { id: 'fudeicop', nombre: "Fundación FUDEICOP", nit: "9010471880", contratos: 140, municipio: "Puerto Triunfo", cx: 620, cy: 195, valor: "$5.120M" },
-    { id: 'emnova', nombre: "EM-NOVA SAS", nit: "9011222230", contratos: 112, municipio: "Cravo Norte", cx: 540, cy: 198, valor: "$3.480M" },
-    { id: 'amicol', nombre: "Multiservicios AMICOL", nit: "9009459720", contratos: 112, municipio: "El Bagre", cx: 520, cy: 198, valor: "$4.190M" },
-    { id: 'manantial', nombre: "Asociación Manantial de Vida", nit: "8100048120", contratos: 107, municipio: "Caicedonia", cx: 495, cy: 200, valor: "$2.910M" }
+    { 
+      id: 'manantial', 
+      nombre: "Asociación M******* d* V***", 
+      nit: "810.004.***-*", 
+      contratos: 107, 
+      municipio: "Valle del Cauca", 
+      cx: 475, 
+      cy: 200, 
+      labelY: 135,
+      valor: "$1.450M" 
+    },
+    { 
+      id: 'emnova', 
+      nombre: "Sociedad E****** SAS", 
+      nit: "901.122.***-*", 
+      contratos: 112, 
+      municipio: "Arauca", 
+      cx: 535, 
+      cy: 198, 
+      labelY: 85,
+      valor: "$4.251M" 
+    },
+    { 
+      id: 'fudeicop', 
+      nombre: "Fundación F********", 
+      nit: "901.047.***-*", 
+      contratos: 140, 
+      municipio: "Antioquia", 
+      cx: 615, 
+      cy: 195, 
+      labelY: 135,
+      valor: "$5.120M" 
+    }
   ];
 
   return (
-    <div className="w-full h-full flex flex-col justify-between p-6 sm:p-7 bg-white rounded-2xl border border-stone-200 shadow-sm text-stone-900">
+    <div className="w-full flex flex-col justify-between p-6 sm:p-7 bg-white rounded-2xl border border-stone-200 shadow-sm text-stone-900">
       {/* 1. Header Editorial */}
       <div>
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-stone-200">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-stone-200">
           <div>
             <span className="text-xs font-mono uppercase tracking-widest text-rose-700 font-bold flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-rose-600 animate-pulse"></span>
-              Acto 04 • Análisis de Densidad Poblacional
+              <span className="w-2 h-2 rounded-full bg-rose-600"></span>
+              Análisis Forense de Densidad Poblacional
             </span>
             <h3 className="text-xl sm:text-2xl font-serif font-bold text-stone-900 mt-1">
-              La Campana de Gauss Rota y la Cola Anómala
+              La Campana de Gauss y la Fuga Hacia la Cola Anómala
             </h3>
           </div>
 
-          {/* Filtros de la curva */}
-          <div className="inline-flex p-1 rounded-xl bg-stone-100 border border-stone-200 text-xs font-medium">
-            <button
-              onClick={() => setActiveHighlight('todos')}
-              className={`px-3 py-1 rounded-lg transition-all ${
-                activeHighlight === 'todos' ? 'bg-white text-stone-900 shadow-sm font-semibold' : 'text-stone-600 hover:text-stone-900'
-              }`}
-            >
-              Curva Completa
-            </button>
-            <button
-              onClick={() => setActiveHighlight('normal')}
-              className={`px-3 py-1 rounded-lg transition-all ${
-                activeHighlight === 'normal' ? 'bg-emerald-700 text-white shadow-sm font-semibold' : 'text-stone-600 hover:text-stone-900'
-              }`}
-            >
-              Cuerpo Normal (74.4%)
-            </button>
-            <button
-              onClick={() => setActiveHighlight('outliers')}
-              className={`px-3 py-1 rounded-lg transition-all ${
-                activeHighlight === 'outliers' ? 'bg-rose-700 text-white shadow-sm font-semibold' : 'text-stone-600 hover:text-stone-900'
-              }`}
-            >
-              Cola Crítica (2.994)
-            </button>
-          </div>
+          <span className="text-xs font-mono text-stone-500 bg-stone-100 px-3 py-1 rounded-full border border-stone-200">
+            N = 49.434 contratistas únicos
+          </span>
         </div>
 
         <p className="text-xs sm:text-sm text-stone-600 mt-3 leading-relaxed">
@@ -72,11 +68,11 @@ export default function DistribucionContratistasOutliers() {
       </div>
 
       {/* 2. Visualización Gráfica: Curva de Gauss y Densidad Continua SVG */}
-      <div className="my-4 relative bg-stone-50 rounded-xl p-4 border border-stone-200 overflow-hidden">
+      <div className="my-4 relative bg-stone-50 rounded-xl p-4 sm:p-5 border border-stone-200 overflow-hidden">
         
         {/* Leyenda Superior Integrada */}
-        <div className="flex flex-wrap items-center justify-between text-xs text-stone-600 mb-2 px-1">
-          <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center justify-between text-xs text-stone-600 mb-3 px-1">
+          <div className="flex items-center gap-5">
             <span className="flex items-center gap-1.5 font-medium">
               <span className="w-3 h-3 rounded-sm bg-emerald-500/30 border border-emerald-600"></span>
               Distribución Regular (1 a 15 contratos)
@@ -87,12 +83,12 @@ export default function DistribucionContratistasOutliers() {
             </span>
           </div>
           <span className="font-mono text-[11px] text-stone-500">
-            N = 49.434 contratistas
+            Umbral crítico: &gt; 40 contratos
           </span>
         </div>
 
         {/* Gráfico SVG de la Campana */}
-        <div className="relative w-full aspect-[2.4/1] max-h-[260px]">
+        <div className="relative w-full aspect-[2.5/1] max-h-[270px]">
           <svg viewBox="0 0 700 240" className="w-full h-full overflow-visible">
             <defs>
               {/* Gradiente para la masa central */}
@@ -107,9 +103,8 @@ export default function DistribucionContratistasOutliers() {
                 <stop offset="100%" stopColor="#e11d48" stopOpacity="0.10" />
               </linearGradient>
 
-              {/* Sombra suave para pines */}
               <filter id="pinShadow" x="-20%" y="-20%" width="140%" height="140%">
-                <feDropShadow dx="0" dy="2" stdDeviation="2" floodOpacity="0.2" />
+                <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" floodOpacity="0.25" />
               </filter>
             </defs>
 
@@ -127,9 +122,6 @@ export default function DistribucionContratistasOutliers() {
                  C 210 175, 260 195, 330 205
                  L 330 210 Z"
               fill="url(#gradNormal)"
-              className={`transition-opacity duration-500 ${
-                activeHighlight === 'outliers' ? 'opacity-20' : 'opacity-100'
-              }`}
             />
             <path
               d="M 50 210 
@@ -139,9 +131,6 @@ export default function DistribucionContratistasOutliers() {
               fill="none"
               stroke="#059669"
               strokeWidth="2.5"
-              className={`transition-opacity duration-500 ${
-                activeHighlight === 'outliers' ? 'opacity-25' : 'opacity-100'
-              }`}
             />
 
             {/* 2. COLA ANÓMALA EXTENDIDA (FAT TAIL) (Z_MAD > 3.5, 40 a 140+ contratos) */}
@@ -151,9 +140,6 @@ export default function DistribucionContratistasOutliers() {
                  C 600 195, 640 198, 675 208
                  L 675 210 L 330 210 Z"
               fill="url(#gradOutlier)"
-              className={`transition-opacity duration-500 ${
-                activeHighlight === 'normal' ? 'opacity-15' : 'opacity-100'
-              }`}
             />
             <path
               d="M 330 205 
@@ -161,11 +147,7 @@ export default function DistribucionContratistasOutliers() {
                  C 600 195, 640 198, 675 208"
               fill="none"
               stroke="#e11d48"
-              strokeWidth="3"
-              strokeDasharray={activeHighlight === 'outliers' ? 'none' : 'none'}
-              className={`transition-opacity duration-500 ${
-                activeHighlight === 'normal' ? 'opacity-20' : 'opacity-100'
-              }`}
+              strokeWidth="2.5"
             />
 
             {/* Línea divisoria de Umbral Forense: Z_MAD > 3.5 */}
@@ -192,7 +174,7 @@ export default function DistribucionContratistasOutliers() {
               (61.1% de proveedores)
             </text>
 
-            {/* Puntos de contratistas atípicos emblemáticos */}
+            {/* Puntos de contratistas atípicos emblemáticos con etiquetas escalonadas limpias (SIN solaparse) */}
             {outliersPins.map((pin) => (
               <g 
                 key={pin.id} 
@@ -200,6 +182,7 @@ export default function DistribucionContratistasOutliers() {
                 onMouseEnter={() => setHoveredPoint(pin)}
                 onMouseLeave={() => setHoveredPoint(null)}
               >
+                {/* Punto estático limpio */}
                 <circle
                   cx={pin.cx}
                   cy={pin.cy}
@@ -208,69 +191,74 @@ export default function DistribucionContratistasOutliers() {
                   stroke="#ffffff"
                   strokeWidth="2"
                   filter="url(#pinShadow)"
-                  className="transition-transform group-hover:scale-150"
+                  className="transition-transform group-hover:scale-125"
                 />
-                <circle
-                  cx={pin.cx}
-                  cy={pin.cy}
-                  r="10"
-                  fill="#e11d48"
-                  opacity="0.25"
-                  className="animate-ping"
+
+                {/* Línea vertical escalonada hacia su etiqueta respectiva */}
+                <line 
+                  x1={pin.cx} 
+                  y1={pin.cy} 
+                  x2={pin.cx} 
+                  y2={pin.labelY + 16} 
+                  stroke="#e11d48" 
+                  strokeWidth="1.2" 
+                  strokeDasharray="2 2"
                 />
-                {/* Etiqueta vertical */}
-                <line x1={pin.cx} y1={pin.cy} x2={pin.cx} y2={pin.cy - 30} stroke="#e11d48" strokeWidth="1" />
+
+                {/* Caja de etiqueta independiente */}
                 <rect 
-                  x={pin.cx - 35} 
-                  y={pin.cy - 48} 
-                  width="70" 
-                  height="18" 
-                  rx="4" 
+                  x={pin.cx - 38} 
+                  y={pin.labelY} 
+                  width="76" 
+                  height="20" 
+                  rx="5" 
                   fill="#ffffff" 
                   stroke="#e11d48" 
-                  strokeWidth="1" 
+                  strokeWidth="1.2"
+                  filter="url(#pinShadow)"
                 />
                 <text 
                   x={pin.cx} 
-                  y={pin.cy - 36} 
+                  y={pin.labelY + 14} 
                   textAnchor="middle" 
                   fill="#be123c" 
-                  fontSize="9" 
+                  fontSize="10" 
                   fontWeight="bold"
+                  fontFamily="monospace"
                 >
                   {pin.contratos} contr.
                 </text>
               </g>
             ))}
 
-            {/* Eje X y marcas */}
-            <text x="50" y="225" fill="#78716c" fontSize="10" textAnchor="middle">1</text>
-            <text x="110" y="225" fill="#065f46" fontSize="10" fontWeight="bold" textAnchor="middle">2 (Med.)</text>
-            <text x="180" y="225" fill="#78716c" fontSize="10" textAnchor="middle">10</text>
-            <text x="250" y="225" fill="#78716c" fontSize="10" textAnchor="middle">25</text>
-            <text x="330" y="225" fill="#be123c" fontSize="10" fontWeight="bold" textAnchor="middle">40</text>
-            <text x="495" y="225" fill="#78716c" fontSize="10" textAnchor="middle">107</text>
-            <text x="540" y="225" fill="#78716c" fontSize="10" textAnchor="middle">112</text>
-            <text x="620" y="225" fill="#78716c" fontSize="10" textAnchor="middle">140+</text>
-            <text x="660" y="225" fill="#78716c" fontSize="10" fontWeight="bold" textAnchor="end">Contratos →</text>
+            {/* Eje X y marcas numéricas limpias */}
+            <text x="50" y="226" fill="#78716c" fontSize="10" textAnchor="middle">1</text>
+            <text x="110" y="226" fill="#065f46" fontSize="10" fontWeight="bold" textAnchor="middle">2 (Med.)</text>
+            <text x="180" y="226" fill="#78716c" fontSize="10" textAnchor="middle">10</text>
+            <text x="250" y="226" fill="#78716c" fontSize="10" textAnchor="middle">25</text>
+            <text x="330" y="226" fill="#be123c" fontSize="10" fontWeight="bold" textAnchor="middle">40</text>
+            <text x="475" y="226" fill="#78716c" fontSize="10" textAnchor="middle">107</text>
+            <text x="535" y="226" fill="#78716c" fontSize="10" textAnchor="middle">112</text>
+            <text x="615" y="226" fill="#78716c" fontSize="10" textAnchor="middle">140+</text>
+            <text x="680" y="226" fill="#78716c" fontSize="10" fontWeight="bold" textAnchor="end">Contratos →</text>
           </svg>
         </div>
 
-        {/* Tooltip flotante interactivo cuando se hace hover sobre un pin */}
+        {/* Tooltip informativo al pasar el cursor sobre un pin */}
         {hoveredPoint && (
-          <div className="mt-2 p-2.5 bg-white border border-rose-200 rounded-lg shadow-md flex items-center justify-between text-xs animate-fadeIn">
+          <div className="mt-3 p-3 bg-white border border-rose-200 rounded-xl shadow-md flex items-center justify-between text-xs animate-fadeIn">
             <div>
-              <span className="font-bold text-rose-800">{hoveredPoint.nombre}</span>
+              <span className="font-bold text-rose-800 text-sm font-serif">{hoveredPoint.nombre}</span>
               <span className="text-stone-500 ml-2 font-mono">NIT: {hoveredPoint.nit}</span>
               <div className="text-[11px] text-stone-600 mt-0.5">
-                Alcaldía: <strong className="text-stone-800">{hoveredPoint.municipio}</strong>
+                Jurisdicción Territorial: <strong className="text-stone-800">{hoveredPoint.municipio}</strong>
               </div>
             </div>
             <div className="text-right">
-              <span className="inline-block px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold font-mono">
+              <span className="inline-block px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold font-mono">
                 {hoveredPoint.contratos} Contratos
               </span>
-              <div className="text-[10px] text-stone-500 font-mono mt-0.5">
+              <div className="text-[11px] text-stone-600 font-mono mt-0.5 font-bold text-emerald-800">
                 Valor Total: {hoveredPoint.valor}
               </div>
             </div>

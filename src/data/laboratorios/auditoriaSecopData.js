@@ -24,37 +24,24 @@ export const AUDITORIA_SECOP_DATA = {
     {
       id: "acto-1",
       numero: 1,
-      tag: "La Promesa y el Deber Ser",
-      titulo: "El Balance que se Buscaba (La Promesa Rota)",
-      bajada: "Durante décadas, las pequeñas empresas de provincia enfrentaron una cancha inclinada contra gigantes de las capitales. La ley prometió nivelar la balanza cerrando procesos para MiPymes locales. Pero el Estado confesó que no tiene un solo estudio que demuestre que sirvió.",
+      tag: "El Deber Ser",
+      titulo: "La Promesa Rota: El Balance que se Buscaba",
+      bajada: "Con el propósito de superar las asimetrías de mercado, el legislador expidió el artículo 34 de la Ley 2069 de 2020 (que modificó el artículo 12 de la Ley 1150 de 2007), reglamentado posteriormente por el Gobierno Nacional mediante el Decreto 1860 de 2021.",
       
       narrativa: [
         {
           tipo: "parrafo",
-          texto: "Durante décadas, la contratación pública en Colombia funcionó como una cancha inclinada: las pequeñas empresas locales de los municipios más apartados tenían que competir de frente contra los gigantes económicos de las grandes capitales, perdiendo casi siempre."
-        },
-        {
-          tipo: "destacado",
-          texto: "Para corregir esta desigualdad histórica, el Congreso expidió la Ley 590 de 2000 y el Gobierno Nacional el Decreto 1860 de 2021. La promesa era sencilla e inspiradora: nivelar la balanza. Se ordenó que las convocatorias de menor cuantía pudieran 'cerrarse' exclusivamente para las MiPymes locales, garantizando que el dinero público se quedara en la región, creando empleo local y fortaleciendo el tejido empresarial de los pueblos de 4ª, 5ª y 6ª categoría."
-        },
-        {
-          tipo: "parrafo",
-          texto: "Sin embargo, detrás de esa noble promesa existía un vacío silencioso: al solicitarle formalmente al Ministerio de Comercio, Industria y Turismo (MINCIT) los estudios técnicos que demostraran si esta reserva de mercado generó empleo o aumentó las ventas de las pequeñas empresas, la respuesta oficial fue categórica: el Estado no tiene ni un solo estudio que demuestre que la medida haya tenido impacto productivo."
+          texto: "Con el propósito de superar las asimetrías de mercado, el legislador expidió el artículo 34 de la Ley 2069 de 2020 (que modificó el artículo 12 de la Ley 1150 de 2007), reglamentado posteriormente por el Gobierno Nacional mediante el Decreto 1860 de 2021. Bajo el postulado de fortalecer el desarrollo empresarial territorial, la regulación autorizó limitar las convocatorias de contratación estatal inferiores a USD 125.000 a la participación exclusiva de MiPymes domiciliadas en el respectivo departamento o municipio, con la expectativa de irrigar recursos en la economía local e impulsar a las microempresas."
         }
       ],
 
       kpis: [
         { valor: "482.348", etiqueta: "Procesos Analizados", desc: "Universo total SECOP II 2021-2026" },
-        { valor: "0", etiqueta: "Estudios de Impacto MINCIT", desc: "Confesión en Oficio ODEE 1-2026-034937" },
+        { valor: "< USD 125k", etiqueta: "Tope de Reserva", desc: "Límite para convocatorias MiPyme" },
         { valor: "100%", etiqueta: "Promesa Regulatoria", desc: "Reserva de mercado a favor de MiPyme" }
       ],
 
-      fichaTecnica: {
-        marcoNormativo: "Artículos 13 y 333 de la Constitución Política; Ley 590 de 2000 (Art. 2); Ley 1150 de 2007 (Art. 12); Ley 2069 de 2020; Decreto Reglamentario 1860 de 2021.",
-        confesionInstitucional: "Oficio MINCIT ODEE 1-2026-034937 certificando ausencia absoluta de estudios empíricos de productividad, formalización laboral o competitividad territorial.",
-        universoBase: "482.348 registros brutos de SECOP II (Hoja tbl_BaseEMAE de datos_contratacion.xlsx).",
-        diagnosticoForense: "Implementación de una política de restricción de oferta sin línea de base econométrica ni sistema de monitoreo de impacto real."
-      }
+      fichaTecnica: null
     },
 
     {
@@ -102,8 +89,8 @@ export const AUDITORIA_SECOP_DATA = {
     {
       id: "acto-3",
       numero: 3,
-      tag: "El Precio de la Soledad",
-      titulo: "El Fin del Ahorro Estatal (Captura al 100%)",
+      tag: "El Fin del Ahorro Estatal",
+      titulo: "Captura al 100% del Presupuesto",
       bajada: "Cuando varias empresas compiten de verdad, bajan sus precios para ganar y el Estado ahorra. Pero cuando un contratista sabe que la cancha fue cerrada y que está solo en la mesa, cobra exactamente el 100% del presupuesto sin rebajar un solo peso.",
       
       narrativa: [
@@ -185,31 +172,31 @@ export const AUDITORIA_SECOP_DATA = {
         },
         {
           tipo: "bullet",
-          titulo: "Asociación Manantial de Vida (IMIL = 1,00):",
-          texto: "107 contratos ganados por $1.450 millones. El 100,0% adjudicados por la misma entidad: la Alcaldía de Caicedonia (Valle). En el 86,0% no tuvo ningún competidor en la mesa y en el 90,7% cobró el 100% del presupuesto."
+          titulo: "Asociación M******* d* V*** (IMIL = 1,00):",
+          texto: "107 contratos ganados por $1.450 millones. El 100,0% adjudicados por la misma entidad municipal. En el 86,0% no tuvo ningún competidor en la mesa y en el 90,7% cobró el 100% del presupuesto."
         },
         {
           tipo: "bullet",
-          titulo: "EM-NOVA SAS (IMIL = 0,99):",
-          texto: "112 contratos por $4.251 millones. El 99,1% (111 contratos) adjudicados por la Alcaldía de Cravo Norte (Arauca), tramitando el 87,5% bajo reserva MiPyme y ganando casi el 80% como único proponente."
+          titulo: "Sociedad E****** SAS (IMIL = 0,99):",
+          texto: "112 contratos por $4.251 millones. El 99,1% (111 contratos) adjudicados por la misma alcaldía de provincia, tramitando el 87,5% bajo reserva MiPyme y ganando casi el 80% como único proponente."
         },
         {
           tipo: "bullet",
-          titulo: "Fundación FUDEICOP (IMIL = 0,97):",
-          texto: "140 contratos por $5.120 millones, con el 97,1% concentrado en el Municipio de Puerto Triunfo (Antioquia), resolviendo el 76,4% en soledad."
+          titulo: "Fundación F******** (IMIL = 0,97):",
+          texto: "140 contratos por $5.120 millones, con el 97,1% concentrado en un único municipio ribereño, resolviendo el 76,4% en soledad."
         }
       ],
 
       kpis: [
-        { valor: "1.00", etiqueta: "IMIL Caicedonia", desc: "107 de 107 contratos con la misma alcaldía" },
-        { valor: "0.99", etiqueta: "IMIL Cravo Norte", desc: "111 de 112 contratos concentrados en un despacho" },
-        { valor: "0.97", etiqueta: "IMIL Puerto Triunfo", desc: "136 de 140 contratos entregados a la misma fundación" }
+        { valor: "1.00", etiqueta: "IMIL Municipio A", desc: "107 de 107 contratos con la misma alcaldía" },
+        { valor: "0.99", etiqueta: "IMIL Municipio B", desc: "111 de 112 contratos concentrados en un despacho" },
+        { valor: "0.97", etiqueta: "IMIL Municipio C", desc: "136 de 140 contratos entregados a la misma entidad" }
       ],
 
       fichaTecnica: {
         formulaIMIL: "IMIL_j = max_e (K_{je}) / K_{j,total}. RCE_e = max_j (K_{je}) / K_{e,total}.",
         cuadranteCritico: "K_j >= 3 & IMIL_j >= 0.80 & % Único Oferente >= 60%.",
-        casosEmblematicos: "Caicedonia (Valle), Cravo Norte (Arauca), Puerto Triunfo (Antioquia), El Bagre (Antioquia).",
+        casosEmblematicos: "Municipios evaluados con alta concentración en Valle, Arauca y Antioquia.",
         evidenciaPericial: "Configuración de monopsonios bilaterales e indicios graves de direccionamiento y fraccionamiento contractual."
       }
     },
@@ -224,21 +211,20 @@ export const AUDITORIA_SECOP_DATA = {
       narrativa: [
         {
           tipo: "parrafo",
-          texto: "El análisis conjunto de modalidad y naturaleza jurídica reveló el engranaje definitivo de la distorsión contractual en las regiones colombianas."
-        },
-        {
-          tipo: "bullet",
-          titulo: "El embudo de la Mínima Cuantía:",
-          texto: "El 97,45% de los contratos de los contratistas críticos (20.399 contratos por $827.388 millones) se tramitaron mediante Mínima Cuantía. Procesos exprés que se publican y cierran en horas o pocos días, con mínimas exigencias y baja vigilancia."
-        },
-        {
-          tipo: "bullet",
-          titulo: "Entidades Sin Ánimo de Lucro en reservas comerciales:",
-          texto: "La Ley 590 de 2000 y el Decreto 1860 de 2021 condicionan las convocatorias limitadas a MiPyme exclusivamente a empresas mercantiles con ánimo de lucro. Sin embargo, encontramos 1.037 contratos por más de $90.000 millones adjudicados bajo reserva MiPyme a 401 Fundaciones, Asociaciones y Corporaciones."
+          texto: "El artículo 12 de la Ley 1150 de 2007 (modificado por el artículo 34 de la Ley 2069 de 2020) y el Decreto 1860 de 2021 condicionan las convocatorias limitadas a MiPyme exclusivamente a empresas mercantiles con ánimo de lucro. Pese a esta prohibición legal y reglamentaria, la investigación identificó 1.037 contratos adjudicados bajo reserva MiPyme por más de $90.000 millones a 401 Fundaciones, Asociaciones y Corporaciones que carecen legalmente de dicha calidad comercial¹."
         },
         {
           tipo: "destacado",
-          texto: "Nota jurídica: Las Fundaciones Civiles son por definición legal patrimonios de beneficencia sin dueños ni ánimo de lucro (Art. 633 C.C.). Su habilitación en convocatorias reservadas a MiPymes mercantiles carece de sustento legal y constituye una causal objetiva de investigación disciplinaria y fiscal."
+          texto: "Nota metodológica y jurídica sobre Entidades de Economía Solidaria: Cabe advertir que la presente investigación no entró a verificar ni a calificar si alguna de las personas jurídicas adjudicatarias ostentaba o no la condición de entidad de economía solidaria o mutualista amparada por la excepción del artículo 23 de la Ley 2069 de 2020 y el Decreto 1860 de 2021 (que asimila a las MiPymes únicamente a cooperativas y formas asociativas solidarias)."
+        },
+        {
+          tipo: "parrafo",
+          texto: "No obstante, aun frente a dicha salvedad legal, la irregularidad persiste de forma insalvable respecto de las fundaciones: de conformidad con la Ley 454 de 1998, el Sistema de Economía Solidaria está compuesto privativamente por organizaciones de base asociativa y autogestionaria (cooperativas, asociaciones mutuales y fondos de empleados); las fundaciones, al constituir patrimonios autónomos afectados a un fin de utilidad común sin base asociativa de reparto de servicios, están absoluta y legalmente excluidas de la economía solidaria. Por consiguiente, su participación y adjudicación en convocatorias reservadas a MiPymes constituye una abierta vulneración a las reglas de habilitación de la contratación estatal."
+        },
+        {
+          tipo: "bullet",
+          titulo: "El colador de la Mínima Cuantía:",
+          texto: "El 97,45% de los contratos de los contratistas críticos (20.399 contratos por $827.388 millones) se tramitaron mediante Mínima Cuantía. Procesos exprés con mínimas exigencias y baja vigilancia pública, con una tasa de único oferente del 83.15%."
         }
       ],
 
@@ -257,4 +243,3 @@ export const AUDITORIA_SECOP_DATA = {
     }
   ]
 };
-

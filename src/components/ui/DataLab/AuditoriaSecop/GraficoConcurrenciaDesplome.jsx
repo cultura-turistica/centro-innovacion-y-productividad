@@ -54,7 +54,7 @@ export default function GraficoConcurrenciaDesplome() {
           <div>
             <span className="text-xs font-mono uppercase tracking-widest text-rose-700 font-bold flex items-center gap-1.5">
               <Users className="w-3.5 h-3.5" />
-              Acto 02 • Desplome de la Concurrencia
+              Desplome de la Concurrencia
             </span>
             <h3 className="text-xl sm:text-2xl font-serif font-bold text-stone-900 mt-1">
               La Cancha Vacía

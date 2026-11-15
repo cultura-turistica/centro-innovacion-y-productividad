@@ -60,7 +60,7 @@ export default function CascadaAhorroFiscal() {
           <div>
             <span className="text-xs font-mono uppercase tracking-widest text-emerald-800 font-bold flex items-center gap-1.5">
               <DollarSign className="w-3.5 h-3.5 text-emerald-700" />
-              Acto 03 • Descuento y Eficiencia Fiscal
+              Descuento y Eficiencia Fiscal
             </span>
             <h3 className="text-xl sm:text-2xl font-serif font-bold text-stone-900 mt-1">
               El Muro del 100% de Presupuesto

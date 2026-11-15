@@ -10,8 +10,6 @@ import {
   Database, 
   FileText, 
   CheckCircle2,
-  AlertTriangle,
-  ArrowDown,
   ShieldCheck
 } from 'lucide-react';
 import { AUDITORIA_SECOP_DATA } from '../../../../data/laboratorios/auditoriaSecopData';
@@ -47,7 +45,7 @@ export default function StoryController() {
     <article className="w-full max-w-4xl lg:max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-stone-900">
       
       {/* =========================================================================
-          1. MASTHEAD EDITORIAL (Estilo The New York Times / Longform Investigative)
+          1. MASTHEAD EDITORIAL
           ========================================================================= */}
       <header className="mb-16 pb-12 border-b border-stone-300">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-stone-100 border border-stone-300 text-stone-700 text-xs font-mono font-semibold uppercase tracking-wider mb-6">
@@ -63,12 +61,8 @@ export default function StoryController() {
           {header.subtitle}
         </p>
 
-        {/* Byline y Metadatos de la Investigación */}
+        {/* Metadatos de la Investigación */}
         <div className="flex flex-wrap items-center justify-between gap-4 py-4 border-t border-b border-stone-200 text-xs text-stone-600 font-mono">
-          <div>
-            <span>Por: </span>
-            <strong className="text-stone-900">Unidad de Auditoría Forense y Ciencia de Datos • CIP</strong>
-          </div>
           <div className="flex items-center gap-4 text-stone-500">
             <span>Período: <strong>{header.meta.periodo}</strong></span>
             <span>Universo: <strong>{header.meta.universo}</strong></span>
@@ -105,7 +99,7 @@ export default function StoryController() {
       </header>
 
       {/* =========================================================================
-          2. NARRATIVA CONTINUA (LONGFORM): CADA ACTO CON SU HISTORIA Y SU GRÁFICA
+          2. NARRATIVA CONTINUA (LONGFORM): CADA SECCIÓN CON SU HISTORIA Y SU GRÁFICA
           ========================================================================= */}
       <div className="space-y-20 sm:space-y-28">
         {actos.map((acto) => {
@@ -118,11 +112,11 @@ export default function StoryController() {
               id={acto.id}
               className="scroll-mt-12 space-y-8"
             >
-              {/* Encabezado del Acto */}
+              {/* Encabezado de la Sección */}
               <div className="space-y-3 pb-3 border-b border-stone-200">
                 <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-amber-800 font-bold">
                   <Icon className="w-4 h-4 text-amber-700" />
-                  <span>Acto 0{acto.numero} • {acto.tag}</span>
+                  <span>{acto.tag}</span>
                 </div>
 
                 <h2 className="text-2xl sm:text-4xl font-serif font-bold text-stone-900 leading-tight">
@@ -134,7 +128,7 @@ export default function StoryController() {
                 </p>
               </div>
 
-              {/* Narrativa Ciudadana en Prosa */}
+              {/* Narrativa en Prosa */}
               <div className="space-y-4 text-stone-800 text-base sm:text-lg leading-relaxed font-sans">
                 {acto.narrativa.map((bloque, bIdx) => {
                   if (bloque.tipo === 'destacado') {
@@ -165,12 +159,12 @@ export default function StoryController() {
                 {VisualComponent && <VisualComponent />}
               </div>
 
-              {/* Ficha Técnica y Respaldo Pericial del Acto */}
+              {/* Ficha Técnica (solo si existe) */}
               {acto.fichaTecnica && (
                 <div className="p-6 bg-stone-100/70 rounded-2xl border border-stone-200 text-xs sm:text-sm text-stone-700 space-y-3">
                   <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-stone-600 font-bold pb-2 border-b border-stone-200">
                     <FileText className="w-4 h-4 text-stone-500" />
-                    <span>Ficha Técnica y Respaldo Pericial • Acto 0{acto.numero}</span>
+                    <span>Ficha Técnica</span>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
@@ -186,7 +180,7 @@ export default function StoryController() {
                 </div>
               )}
 
-              {/* Separador sutil entre actos */}
+              {/* Separador sutil */}
               <div className="pt-12 flex items-center justify-center">
                 <div className="w-24 h-px bg-stone-300" />
               </div>
@@ -217,7 +211,7 @@ export default function StoryController() {
         </p>
 
         <div className="pt-6 border-t border-stone-200 text-xs font-mono text-stone-500 flex flex-wrap justify-between items-center gap-4">
-          <span>Laboratorio de Auditoría Forense de Contratación Pública • CIP Cultura T</span>
+          <span>Laboratorio de Auditoría Forense de Contratación Pública • CIP</span>
           <span>Bogotá D.C., Colombia • 2026</span>
         </div>
       </footer>
