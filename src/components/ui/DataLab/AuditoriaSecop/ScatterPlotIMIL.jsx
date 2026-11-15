@@ -8,6 +8,7 @@ export default function ScatterPlotIMIL() {
   const casosEmblematicos = {
     manantial: {
       nit: "810.004.***-*",
+      labelBoton: "Caso A (107 contr.)",
       nombre: "Asociación M******* d* V***",
       tipo: "Entidad Sin Ánimo de Lucro (ESAL)",
       contratos: 107,
@@ -19,11 +20,13 @@ export default function ScatterPlotIMIL() {
       entidad: "Alcaldía Municipal A",
       municipio: "Valle del Cauca",
       modalidadDominante: "100% Mínima Cuantía",
-      cx: 420,
-      cy: 42
+      cx: 410,
+      cy: 50,
+      badgeY: 26
     },
     emnova: {
       nit: "901.122.***-*",
+      labelBoton: "Caso B (112 contr.)",
       nombre: "Sociedad E****** SAS",
       tipo: "Sociedad Mercantil (SAS)",
       contratos: 112,
@@ -35,11 +38,13 @@ export default function ScatterPlotIMIL() {
       entidad: "Alcaldía Municipal B",
       municipio: "Arauca",
       modalidadDominante: "87.5% Limitado a MiPyme",
-      cx: 485,
-      cy: 75
+      cx: 480,
+      cy: 80,
+      badgeY: 56
     },
     amicol: {
       nit: "900.945.***-*",
+      labelBoton: "Caso C (112 contr.)",
       nombre: "Multiservicios A***** SAS",
       tipo: "Sociedad Mercantil (SAS)",
       contratos: 112,
@@ -51,11 +56,13 @@ export default function ScatterPlotIMIL() {
       entidad: "Alcaldía Municipal C",
       municipio: "Antioquia",
       modalidadDominante: "92.0% Mínima Cuantía",
-      cx: 550,
-      cy: 115
+      cx: 545,
+      cy: 115,
+      badgeY: 91
     },
     fudeicop: {
       nit: "901.047.***-*",
+      labelBoton: "Caso D (140 contr.)",
       nombre: "Fundación F********",
       tipo: "Entidad Sin Ánimo de Lucro (ESAL)",
       contratos: 140,
@@ -67,18 +74,19 @@ export default function ScatterPlotIMIL() {
       entidad: "Alcaldía Municipal D",
       municipio: "Antioquia",
       modalidadDominante: "97.9% Mínima Cuantía",
-      cx: 620,
-      cy: 48
+      cx: 610,
+      cy: 60,
+      badgeY: 36
     }
   };
 
   const caso = casosEmblematicos[casoSeleccionado];
 
   return (
-    <div className="w-full flex flex-col justify-between p-6 sm:p-7 bg-white rounded-2xl border border-stone-200 shadow-sm text-stone-900">
+    <div className="w-full flex flex-col justify-between p-6 sm:p-8 bg-white rounded-2xl border border-stone-200 shadow-sm text-stone-900">
       {/* 1. Header Editorial */}
       <div>
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-stone-200">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-200">
           <div>
             <span className="text-xs font-mono uppercase tracking-widest text-rose-700 font-bold flex items-center gap-1.5">
               <Target className="w-3.5 h-3.5" />
@@ -89,21 +97,24 @@ export default function ScatterPlotIMIL() {
             </h3>
           </div>
 
-          {/* Selector de los 4 Casos Anonimizados */}
-          <div className="flex flex-wrap gap-1.5">
-            {Object.keys(casosEmblematicos).map((k) => (
-              <button
-                key={k}
-                onClick={() => setCasoSeleccionado(k)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all border ${
-                  casoSeleccionado === k
-                    ? 'bg-rose-700 text-white border-rose-800 shadow-sm font-semibold'
-                    : 'bg-stone-100 text-stone-700 border-stone-200 hover:bg-stone-200'
-                }`}
-              >
-                {casosEmblematicos[k].nombre.split(' ')[0]} {casosEmblematicos[k].contratos}c
-              </button>
-            ))}
+          {/* Selector de los 4 Casos con Alto Contraste Visible (Sin fondos blancos vacíos) */}
+          <div className="flex flex-wrap gap-2">
+            {Object.keys(casosEmblematicos).map((k) => {
+              const isSelected = casoSeleccionado === k;
+              return (
+                <button
+                  key={k}
+                  onClick={() => setCasoSeleccionado(k)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all border ${
+                    isSelected
+                      ? 'bg-stone-900 text-white border-stone-900 shadow-sm'
+                      : 'bg-stone-100 text-stone-800 border-stone-300 hover:bg-stone-200'
+                  }`}
+                >
+                  {casosEmblematicos[k].labelBoton}
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -113,17 +124,19 @@ export default function ScatterPlotIMIL() {
       </div>
 
       {/* 2. Dispersión 2D (Scatter Plot) Editorial en SVG Espacioso */}
-      <div className="my-4 p-4 sm:p-5 bg-stone-50 rounded-xl border border-stone-200 relative">
+      <div className="my-4 p-4 sm:p-6 bg-stone-50 rounded-xl border border-stone-200 relative">
         <div className="flex justify-between items-center text-xs text-stone-500 mb-3 font-mono">
           <span>Dispersión: Volumen de Contratos vs Índice IMIL</span>
-          <span className="text-rose-700 font-bold">Cuadrante Crítico: IMIL ≥ 0.80</span>
+          <span className="text-rose-700 font-bold">Umbral de Cautividad: IMIL ≥ 0.80</span>
         </div>
 
-        <div className="w-full aspect-[2.6/1] max-h-[230px]">
+        <div className="w-full aspect-[2.6/1] max-h-[240px]">
           <svg viewBox="0 0 680 230" className="w-full h-full overflow-visible">
             {/* Fondo Cuadrante Crítico */}
-            <rect x="250" y="20" width="415" height="110" fill="#fee2e2" opacity="0.55" rx="6" />
-            <text x="260" y="36" fill="#be123c" fontSize="10" fontWeight="bold" fontFamily="monospace">
+            <rect x="250" y="20" width="415" height="110" fill="#fee2e2" opacity="0.45" rx="6" />
+            
+            {/* Marca de la Zona colocada en la esquina inferior derecha para no solapar los puntos */}
+            <text x="655" y="122" textAnchor="end" fill="#be123c" fontSize="9" fontWeight="bold" fontFamily="monospace">
               ZONA DE MONOPOLIO LOCAL (IMIL ≥ 0.80)
             </text>
 
@@ -136,9 +149,9 @@ export default function ScatterPlotIMIL() {
             <text x="55" y="125" fill="#e11d48" fontSize="9" fontWeight="bold">IMIL = 0.80</text>
 
             {/* Nube de puntos de mercado competitivo (bajo IMIL y pocos contratos) */}
-            {Array.from({ length: 50 }).map((_, i) => {
-              const cx = 60 + (i * 3.6) + (Math.sin(i * 2) * 12);
-              const cy = 140 + (Math.cos(i * 1.8) * 45);
+            {Array.from({ length: 45 }).map((_, i) => {
+              const cx = 60 + (i * 3.8) + (Math.sin(i * 2) * 12);
+              const cy = 145 + (Math.cos(i * 1.8) * 40);
               return (
                 <circle
                   key={i}
@@ -146,28 +159,28 @@ export default function ScatterPlotIMIL() {
                   cy={Math.min(195, Math.max(135, cy))}
                   r="2.5"
                   fill="#94a3b8"
-                  opacity="0.45"
+                  opacity="0.4"
                 />
               );
             })}
 
-            {/* Nube de contratistas atípicos dispersos */}
-            {Array.from({ length: 20 }).map((_, i) => {
-              const cx = 270 + (i * 18) + (Math.sin(i) * 10);
-              const cy = 45 + (Math.cos(i * 1.5) * 35);
+            {/* Nube de contratistas atípicos dispersos en la zona crítica */}
+            {Array.from({ length: 18 }).map((_, i) => {
+              const cx = 270 + (i * 19) + (Math.sin(i * 10) * 12);
+              const cy = 40 + (Math.cos(i * 1.5) * 30);
               return (
                 <circle
                   key={`red-${i}`}
                   cx={cx}
-                  cy={Math.min(125, Math.max(35, cy))}
+                  cy={Math.min(115, Math.max(30, cy))}
                   r="3.5"
                   fill="#f43f5e"
-                  opacity="0.35"
+                  opacity="0.3"
                 />
               );
             })}
 
-            {/* Los 4 Casos Emblemáticos Grandes y Bien Espaciados */}
+            {/* Los 4 Casos Emblemáticos con Ubicaciones y Etiquetas Descongestionadas */}
             {Object.keys(casosEmblematicos).map((k) => {
               const c = casosEmblematicos[k];
               const isSelected = casoSeleccionado === k;
@@ -180,30 +193,30 @@ export default function ScatterPlotIMIL() {
                   <circle
                     cx={c.cx}
                     cy={c.cy}
-                    r={isSelected ? "9" : "6"}
+                    r={isSelected ? "8" : "5.5"}
                     fill={isSelected ? "#be123c" : "#e11d48"}
                     stroke="#ffffff"
-                    strokeWidth="2.5"
+                    strokeWidth="2"
                     className="transition-transform group-hover:scale-125"
                   />
                   
-                  {/* Etiqueta limpia encima del punto */}
+                  {/* Etiqueta limpia encima del punto con altura dedicada */}
                   <rect
-                    x={c.cx - 36}
-                    y={c.cy - 22}
-                    width="72"
-                    height="16"
-                    rx="3"
+                    x={c.cx - 38}
+                    y={c.badgeY}
+                    width="76"
+                    height="18"
+                    rx="4"
                     fill={isSelected ? "#be123c" : "#ffffff"}
                     stroke={isSelected ? "#be123c" : "#e11d48"}
-                    strokeWidth="1"
+                    strokeWidth="1.2"
                   />
                   <text
                     x={c.cx}
-                    y={c.cy - 11}
+                    y={c.badgeY + 13}
                     textAnchor="middle"
                     fill={isSelected ? "#ffffff" : "#be123c"}
-                    fontSize="9"
+                    fontSize="9.5"
                     fontWeight="bold"
                     fontFamily="monospace"
                   >
@@ -227,7 +240,7 @@ export default function ScatterPlotIMIL() {
           </svg>
         </div>
 
-        {/* Ficha Pericial del Caso Seleccionado (Con espaciado limpio y datos anonimizados) */}
+        {/* Ficha Pericial del Caso Seleccionado */}
         <div className="mt-3 p-4 bg-white rounded-xl border border-stone-200 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-stone-100">
             <div>
@@ -267,9 +280,9 @@ export default function ScatterPlotIMIL() {
       {/* 3. Indicadores del Acto */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
         <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
-          <span className="text-[11px] font-mono uppercase text-stone-500">Grupo Monopólico</span>
+          <span className="text-[11px] font-mono uppercase text-stone-500">Grupo en Alarma</span>
           <div className="text-xl font-bold font-serif text-stone-900 mt-0.5">2.994</div>
-          <span className="text-[11px] text-stone-500">Proveedores en Nivel Crítico</span>
+          <span className="text-[11px] text-stone-500">Proveedores en nivel atípico</span>
         </div>
 
         <div className="p-3 bg-rose-50 rounded-xl border border-rose-200">

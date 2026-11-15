@@ -29,15 +29,6 @@ const ACTOS_COMPONENTS = {
   "acto-6": DesgloseModalESAL,
 };
 
-const ACTOS_ICONS = {
-  1: Scale,
-  2: Users,
-  3: DollarSign,
-  4: BarChart3,
-  5: Target,
-  6: Layers,
-};
-
 export default function StoryController() {
   const { header, actos } = AUDITORIA_SECOP_DATA;
 
@@ -75,11 +66,11 @@ export default function StoryController() {
           <div className="p-5 bg-white rounded-2xl border border-stone-200 shadow-sm">
             <span className="text-[11px] font-mono uppercase tracking-wider text-stone-500 block">Convocatorias</span>
             <div className="text-2xl sm:text-3xl font-serif font-bold text-stone-900 mt-1">482.348</div>
-            <p className="text-xs text-stone-500 mt-1">Procesos analizados en SECOP II</p>
+            <p className="text-xs text-stone-500 mt-1">Procesos evaluados en SECOP II</p>
           </div>
 
           <div className="p-5 bg-white rounded-2xl border border-stone-200 shadow-sm">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-rose-700 font-bold block">Sin Ahorro</span>
+            <span className="text-[11px] font-mono uppercase tracking-wider text-rose-700 font-bold block">Sin Rebaja</span>
             <div className="text-2xl sm:text-3xl font-serif font-bold text-rose-700 mt-1">139.183</div>
             <p className="text-xs text-stone-500 mt-1">Contratos al 100% de presupuesto</p>
           </div>
@@ -91,7 +82,7 @@ export default function StoryController() {
           </div>
 
           <div className="p-5 bg-white rounded-2xl border border-stone-200 shadow-sm">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-rose-800 font-bold block">Fuga en ESAL</span>
+            <span className="text-[11px] font-mono uppercase tracking-wider text-rose-800 font-bold block">Fuga a ESAL</span>
             <div className="text-2xl sm:text-3xl font-serif font-bold text-rose-800 mt-1">$90.034M</div>
             <p className="text-xs text-stone-500 mt-1">Adjudicados a 401 fundaciones</p>
           </div>
@@ -104,7 +95,6 @@ export default function StoryController() {
       <div className="space-y-20 sm:space-y-28">
         {actos.map((acto) => {
           const VisualComponent = ACTOS_COMPONENTS[acto.id];
-          const Icon = ACTOS_ICONS[acto.numero] || Scale;
 
           return (
             <section 
@@ -112,13 +102,8 @@ export default function StoryController() {
               id={acto.id}
               className="scroll-mt-12 space-y-8"
             >
-              {/* Encabezado de la Sección */}
+              {/* Encabezado Único y Fluido (Sin títulos redundantes que rompan la lectura) */}
               <div className="space-y-3 pb-3 border-b border-stone-200">
-                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-amber-800 font-bold">
-                  <Icon className="w-4 h-4 text-amber-700" />
-                  <span>{acto.tag}</span>
-                </div>
-
                 <h2 className="text-2xl sm:text-4xl font-serif font-bold text-stone-900 leading-tight">
                   {acto.titulo}
                 </h2>
@@ -128,7 +113,7 @@ export default function StoryController() {
                 </p>
               </div>
 
-              {/* Narrativa en Prosa */}
+              {/* Narrativa en Prosa Continua */}
               <div className="space-y-4 text-stone-800 text-base sm:text-lg leading-relaxed font-sans">
                 {acto.narrativa.map((bloque, bIdx) => {
                   if (bloque.tipo === 'destacado') {
@@ -190,28 +175,28 @@ export default function StoryController() {
       </div>
 
       {/* =========================================================================
-          3. SÍNTESIS METODOLÓGICA Y ANEXO FORENSE AL FINAL DEL ARTÍCULO
+          3. SÍNTESIS METODOLÓGICA Y PROTOCOLO DE REPLICABILIDAD
           ========================================================================= */}
       <footer className="mt-20 pt-12 border-t-2 border-stone-300 text-stone-700 space-y-6">
         <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-800 font-bold">
           <ShieldCheck className="w-4 h-4 text-emerald-700" />
-          <span>Certificación de Reproducibilidad y Control Pericial</span>
+          <span>Protocolo de Replicabilidad e Inferencia de Datos</span>
         </div>
 
         <h3 className="text-2xl font-serif font-bold text-stone-900">
-          Garantía de Auditoría Forense y Protocolo de Inferencia
+          Investigación Exploratoria sobre Datos Abiertos de SECOP II
         </h3>
 
         <p className="text-sm sm:text-base leading-relaxed text-stone-600">
-          Esta investigación forense procesó la totalidad de registros brutos de SECOP II (2021–2026), contenidos en el dataset oficial del Estado colombiano. Todos los cálculos fueron sometidos a deduplicación estricta a nivel de proceso licitatorio para eliminar el sesgo de agregación detectado en los informes oficiales de Colombia Compra Eficiente (+24.72% de sobreestimación por efecto de lotes múltiples).
+          Esta investigación exploratoria procesó la totalidad de registros brutos de compras públicas en SECOP II (2021–2026). Todos los cálculos incorporan deduplicación a nivel de proceso de contratación para corregir el sesgo de agregación por efecto de lotes múltiples (+24,72% de sobreestimación observada en estadísticas no deduplicadas).
         </p>
 
         <p className="text-sm sm:text-base leading-relaxed text-stone-600">
-          Las pruebas estadísticas de significancia (Welch t-test con p = 6.11 × 10⁻¹¹, Mann-Whitney U con p = 3.77 × 10⁻³³, prueba Chi-cuadrado con p = 2.79 × 10⁻⁵³, y el Modelo Logit Multivariado con p &lt; 10⁻³⁰⁰) fueron calculadas con la semilla determinística <code className="font-mono bg-stone-200 px-1.5 py-0.5 rounded text-stone-900 font-bold">seed = 42</code>.
+          Las pruebas estadísticas de significancia (Welch t-test con p = 6,11 × 10⁻¹¹, Mann-Whitney U con p = 3,77 × 10⁻³³, prueba Chi-cuadrado con p = 2,79 × 10⁻⁵³, y el Modelo Logit Multivariado con p &lt; 10⁻³⁰⁰) fueron computadas con la semilla determinística <code className="font-mono bg-stone-200 px-1.5 py-0.5 rounded text-stone-900 font-bold">seed = 42</code> para asegurar reproducibilidad total.
         </p>
 
         <div className="pt-6 border-t border-stone-200 text-xs font-mono text-stone-500 flex flex-wrap justify-between items-center gap-4">
-          <span>Laboratorio de Auditoría Forense de Contratación Pública • CIP</span>
+          <span>Laboratorio de Contratación Pública y Territorio • CIP</span>
           <span>Bogotá D.C., Colombia • 2026</span>
         </div>
       </footer>
