@@ -75,13 +75,9 @@ export default function AuditoriaSecopPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Textura de fondo editorial: Trama técnica / Cuaderno de peritaje forense */}
-      <div 
-        className="fixed inset-0 pointer-events-none z-0"
-        style={{
-          backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(120, 113, 108, 0.22) 1.5px, transparent 0)',
-          backgroundSize: '28px 28px'
-        }}
+      {/* Textura de fondo editorial en Tailwind puro: Trama técnica de micropuntos */}
+      <div
+        className="fixed inset-0 pointer-events-none z-0 bg-[radial-gradient(circle_at_1px_1px,rgba(120,113,108,0.22)_1.5px,transparent_0)] [background-size:28px_28px]"
         aria-hidden="true"
       />
 

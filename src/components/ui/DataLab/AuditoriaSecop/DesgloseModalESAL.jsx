@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from 'react';
-import { Layers, AlertTriangle, ShieldAlert, ArrowDownRight, FileText, Ban } from 'lucide-react';
+import { Layers, Ban } from 'lucide-react';
 
 export default function DesgloseModalESAL() {
   const [vista, setVista] = useState('esal');
@@ -13,14 +13,14 @@ export default function DesgloseModalESAL() {
           <div>
             <span className="text-xs font-mono uppercase tracking-widest text-rose-700 font-bold flex items-center gap-1.5">
               <Layers className="w-3.5 h-3.5" />
-              Auditoría Modal y Desviación de Reservas
+              Análisis Modal y Desviación de Reservas
             </span>
             <h3 className="text-xl sm:text-2xl font-serif font-bold text-stone-900 mt-1">
               El Embudo de Mínima Cuantía y la Desviación a ESAL
             </h3>
           </div>
 
-          {/* Selector de Pestañas con Contraste Total y Texto Visible en Cualquier Navegador */}
+          {/* Selector de Pestañas con Contraste Total */}
           <div className="inline-flex p-1 rounded-xl bg-stone-200 border border-stone-300 text-xs font-medium">
             <button
               onClick={() => setVista('esal')}
@@ -30,7 +30,7 @@ export default function DesgloseModalESAL() {
                   : 'text-stone-700 hover:text-stone-900 hover:bg-stone-300/60 font-semibold'
               }`}
             >
-              ESAL en MiPyme ($90.000M)
+              ESAL en MiPyme ($90.034 M)
             </button>
             <button
               onClick={() => setVista('embudo')}
@@ -40,19 +40,19 @@ export default function DesgloseModalESAL() {
                   : 'text-stone-700 hover:text-stone-900 hover:bg-stone-300/60 font-semibold'
               }`}
             >
-              Embudo Mínima Cuantía (97.5%)
+              Embudo Mínima Cuantía (97,45%)
             </button>
           </div>
         </div>
 
         <p className="text-xs sm:text-sm text-stone-600 mt-3 leading-relaxed">
           {vista === 'esal'
-            ? "El artículo 12 de la Ley 1150 de 2007 y el Decreto 1860 de 2021 condicionan las convocatorias limitadas a MiPyme exclusivamente a empresas comerciales con ánimo de lucro. Sin embargo, 401 Fundaciones y Asociaciones fueron habilitadas bajo esta reserva mercantil."
+            ? "El artículo 12 de la Ley 1150 de 2007 y el Decreto 1860 de 2021 condicionan las convocatorias limitadas a MiPyme exclusivamente a empresas comerciales con ánimo de lucro. Sin embargo, 401 Fundaciones, Asociaciones y Corporaciones fueron habilitadas bajo esta reserva mercantil por $90.034 millones."
             : "La mayor vía de adjudicación de los contratistas atípicos no fueron las licitaciones públicas abiertas: el 97,45% de sus contratos se tramitaron por Mínima Cuantía con una tasa de único oferente del 83,15%."}
         </p>
       </div>
 
-      {/* 2. Visualización Gráfica: Embudo o Desglose ESAL (Sin duplicar la nota metodológica) */}
+      {/* 2. Visualización Gráfica: Embudo o Desglose ESAL */}
       <div className="my-4 p-5 sm:p-6 bg-stone-50 rounded-xl border border-stone-200">
         {vista === 'esal' ? (
           /* Vista 1: Patología Regulatoria ESAL */
@@ -81,7 +81,7 @@ export default function DesgloseModalESAL() {
 
               <div className="p-4 bg-white rounded-xl border border-stone-200 shadow-sm">
                 <span className="text-[11px] font-mono uppercase text-stone-500">Monto Comprometido</span>
-                <div className="text-2xl font-bold font-serif text-rose-800 mt-1">$90.034M</div>
+                <div className="text-2xl font-bold font-serif text-rose-800 mt-1">$90.034 M</div>
                 <span className="text-[11px] text-stone-500">Total en pesos colombianos</span>
               </div>
 
@@ -119,7 +119,7 @@ export default function DesgloseModalESAL() {
                   <div className="h-full bg-rose-600 rounded-full w-[97.45%]" />
                 </div>
                 <div className="flex justify-between text-[11px] text-rose-800 font-mono mt-2">
-                  <span>Monto Total: $827.388 Millones</span>
+                  <span>Monto Total: $827.388 millones</span>
                   <span>Tasa Único Oferente: 83,15%</span>
                 </div>
               </div>
@@ -156,19 +156,19 @@ export default function DesgloseModalESAL() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
         <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
           <span className="text-[11px] font-mono uppercase text-stone-500">Mínima Cuantía</span>
-          <div className="text-xl font-bold font-serif text-stone-900 mt-0.5">97.45%</div>
+          <div className="text-xl font-bold font-serif text-stone-900 mt-0.5">97,45%</div>
           <span className="text-[11px] text-stone-500">20.399 de 20.932 contratos</span>
         </div>
 
         <div className="p-3 bg-rose-50 rounded-xl border border-rose-200">
           <span className="text-[11px] font-mono uppercase text-rose-700 font-bold">Único Oferente</span>
-          <div className="text-xl font-bold font-serif text-rose-800 mt-0.5">83.15%</div>
+          <div className="text-xl font-bold font-serif text-rose-800 mt-0.5">83,15%</div>
           <span className="text-[11px] text-rose-900">En el segmento atípico</span>
         </div>
 
         <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
           <span className="text-[11px] font-mono uppercase text-stone-500">Desviación a ESAL</span>
-          <div className="text-xl font-bold font-serif text-slate-800 mt-0.5">$90.034M</div>
+          <div className="text-xl font-bold font-serif text-slate-800 mt-0.5">$90.034 M</div>
           <span className="text-[11px] text-stone-500">En reservas comerciales</span>
         </div>
       </div>

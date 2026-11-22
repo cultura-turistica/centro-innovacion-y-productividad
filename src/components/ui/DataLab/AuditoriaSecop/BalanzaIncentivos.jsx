@@ -6,11 +6,8 @@ export default function BalanzaIncentivos() {
   const [decretoActivo, setDecretoActivo] = useState(false);
 
   // Lógica física y narrativa:
-  // - SIN DECRETO: Las grandes empresas pesan más (músculo financiero y capital).
-  //   El platillo izquierdo BAJA y el platillo derecho (MiPymes) SUBE.
-  //   En SVG (origen 300,105), rotación antihoraria (-6 grados) baja el extremo izquierdo y sube el derecho.
-  // - CON DECRETO: La regulación promete nivelar la cancha (equilibrio perfecto: 0 grados).
-  //   Ambos platillos quedan exactamente a la misma altura.
+  // - SIN DECRETO: rotación antihoraria (-6°) baja el platillo izquierdo (Grandes Empresas) y sube el derecho (MiPymes).
+  // - CON DECRETO: equilibrio formal (0°), ambos platillos al mismo nivel.
   const beamAngle = decretoActivo ? 0 : -6;
 
   return (
@@ -185,7 +182,7 @@ export default function BalanzaIncentivos() {
 
         <div className="p-3.5 bg-stone-50 rounded-xl border border-stone-200">
           <span className="text-[11px] font-mono uppercase text-stone-500">Límite Cuantitativo</span>
-          <div className="text-xl font-bold font-serif text-stone-900 mt-0.5">&lt; USD 125k</div>
+          <div className="text-xl font-bold font-serif text-stone-900 mt-0.5">&lt; USD 125.000</div>
           <span className="text-[11px] text-stone-500">Menor cuantía territorial</span>
         </div>
       </div>

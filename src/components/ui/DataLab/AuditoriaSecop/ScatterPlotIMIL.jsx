@@ -1,10 +1,11 @@
 "use client";
 import React, { useState } from 'react';
-import { Target, MapPin, Building, ShieldAlert, Award } from 'lucide-react';
+import { Target } from 'lucide-react';
 
 export default function ScatterPlotIMIL() {
   const [casoSeleccionado, setCasoSeleccionado] = useState('manantial');
 
+  // Exactamente los 3 casos emblemáticos documentados (anonimizados)
   const casosEmblematicos = {
     manantial: {
       nit: "810.004.***-*",
@@ -12,15 +13,15 @@ export default function ScatterPlotIMIL() {
       nombre: "Asociación M******* d* V***",
       tipo: "Entidad Sin Ánimo de Lucro (ESAL)",
       contratos: 107,
-      monto: "$1.450 Millones",
+      monto: "$1.450 millones",
       imil: 1.00,
-      imilLabel: "100.0% Cautivo (IMIL = 1.00)",
-      unicoOferente: "86.0%",
-      sinAhorro: "90.7%",
+      imilLabel: "100,0% Cautivo (IMIL = 1,00)",
+      unicoOferente: "86,0%",
+      sinAhorro: "90,7%",
       entidad: "Alcaldía Municipal A",
       municipio: "Valle del Cauca",
       modalidadDominante: "100% Mínima Cuantía",
-      cx: 410,
+      cx: 425,
       cy: 50,
       badgeY: 26
     },
@@ -30,51 +31,33 @@ export default function ScatterPlotIMIL() {
       nombre: "Sociedad E****** SAS",
       tipo: "Sociedad Mercantil (SAS)",
       contratos: 112,
-      monto: "$4.251 Millones",
+      monto: "$4.251 millones",
       imil: 0.99,
-      imilLabel: "99.1% Cautivo (IMIL = 0.99)",
-      unicoOferente: "78.6%",
-      sinAhorro: "84.8%",
+      imilLabel: "99,1% Cautivo (IMIL = 0,99)",
+      unicoOferente: "78,6%",
+      sinAhorro: "84,8%",
       entidad: "Alcaldía Municipal B",
       municipio: "Arauca",
-      modalidadDominante: "87.5% Limitado a MiPyme",
-      cx: 480,
+      modalidadDominante: "87,5% Limitado a MiPyme",
+      cx: 510,
       cy: 80,
       badgeY: 56
     },
-    amicol: {
-      nit: "900.945.***-*",
-      labelBoton: "Caso C (112 contr.)",
-      nombre: "Multiservicios A***** SAS",
-      tipo: "Sociedad Mercantil (SAS)",
-      contratos: 112,
-      monto: "$4.194 Millones",
-      imil: 0.82,
-      imilLabel: "82.1% Cautivo (IMIL = 0.82)",
-      unicoOferente: "73.2%",
-      sinAhorro: "77.7%",
-      entidad: "Alcaldía Municipal C",
-      municipio: "Antioquia",
-      modalidadDominante: "92.0% Mínima Cuantía",
-      cx: 545,
-      cy: 115,
-      badgeY: 91
-    },
     fudeicop: {
       nit: "901.047.***-*",
-      labelBoton: "Caso D (140 contr.)",
+      labelBoton: "Caso C (140 contr.)",
       nombre: "Fundación F********",
       tipo: "Entidad Sin Ánimo de Lucro (ESAL)",
       contratos: 140,
-      monto: "$5.120 Millones",
+      monto: "$5.120 millones",
       imil: 0.97,
-      imilLabel: "97.1% Cautivo (IMIL = 0.97)",
-      unicoOferente: "76.4%",
-      sinAhorro: "82.1%",
-      entidad: "Alcaldía Municipal D",
+      imilLabel: "97,1% Cautivo (IMIL = 0,97)",
+      unicoOferente: "76,4%",
+      sinAhorro: "82,1%",
+      entidad: "Alcaldía Municipal C",
       municipio: "Antioquia",
-      modalidadDominante: "97.9% Mínima Cuantía",
-      cx: 610,
+      modalidadDominante: "97,9% Mínima Cuantía",
+      cx: 605,
       cy: 60,
       badgeY: 36
     }
@@ -97,7 +80,7 @@ export default function ScatterPlotIMIL() {
             </h3>
           </div>
 
-          {/* Selector de los 4 Casos con Alto Contraste Visible (Sin fondos blancos vacíos) */}
+          {/* Selector de los 3 Casos Documentados con Alto Contraste */}
           <div className="flex flex-wrap gap-2">
             {Object.keys(casosEmblematicos).map((k) => {
               const isSelected = casoSeleccionado === k;
@@ -119,38 +102,37 @@ export default function ScatterPlotIMIL() {
         </div>
 
         <p className="text-xs sm:text-sm text-stone-600 mt-3 leading-relaxed">
-          El Índice IMIL mide la proporción de contratos que un proveedor gana en un solo despacho municipal. Cuando el IMIL supera el 80% y el volumen es alto, el contratista no compite en el mercado nacional: opera como un proveedor cautivo.
+          Seleccione cualquiera de los 3 casos emblemáticos en los botones superiores o directamente sobre el gráfico de dispersión para inspeccionar su concentración contractual, tasa de único oferente y modalidad dominante.
         </p>
       </div>
 
-      {/* 2. Dispersión 2D (Scatter Plot) Editorial en SVG Espacioso */}
+      {/* 2. Dispersión 2D (Scatter Plot) Editorial en SVG */}
       <div className="my-4 p-4 sm:p-6 bg-stone-50 rounded-xl border border-stone-200 relative">
-        <div className="flex justify-between items-center text-xs text-stone-500 mb-3 font-mono">
-          <span>Dispersión: Volumen de Contratos vs Índice IMIL</span>
-          <span className="text-rose-700 font-bold">Umbral de Cautividad: IMIL ≥ 0.80</span>
+        <div className="flex flex-wrap justify-between items-center gap-2 text-xs text-stone-500 mb-3 font-mono">
+          <span>Dispersión: Volumen de Contratos vs. Índice IMIL</span>
+          <span className="text-rose-700 font-bold">Cuadrante Crítico: K ≥ 30 e IMIL ≥ 0,80</span>
         </div>
 
         <div className="w-full aspect-[2.6/1] max-h-[240px]">
           <svg viewBox="0 0 680 230" className="w-full h-full overflow-visible">
-            {/* Fondo Cuadrante Crítico */}
-            <rect x="250" y="20" width="415" height="110" fill="#fee2e2" opacity="0.45" rx="6" />
+            {/* Fondo Cuadrante Crítico (K >= 30 e IMIL >= 0,80) */}
+            <rect x="220" y="20" width="445" height="110" fill="#fee2e2" opacity="0.45" rx="6" />
             
-            {/* Marca de la Zona colocada en la esquina inferior derecha para no solapar los puntos */}
             <text x="655" y="122" textAnchor="end" fill="#be123c" fontSize="9" fontWeight="bold" fontFamily="monospace">
-              ZONA DE MONOPOLIO LOCAL (IMIL ≥ 0.80)
+              ZONA DE MONOPOLIO LOCAL (K ≥ 30 | IMIL ≥ 0,80)
             </text>
 
             {/* Ejes */}
             <line x1="50" y1="200" x2="665" y2="200" stroke="#a8a29e" strokeWidth="1.5" />
             <line x1="50" y1="20" x2="50" y2="200" stroke="#a8a29e" strokeWidth="1.5" />
 
-            {/* Línea divisoria IMIL = 0.80 */}
+            {/* Línea divisoria IMIL = 0,80 */}
             <line x1="50" y1="130" x2="665" y2="130" stroke="#e11d48" strokeWidth="1" strokeDasharray="4 4" />
-            <text x="55" y="125" fill="#e11d48" fontSize="9" fontWeight="bold">IMIL = 0.80</text>
+            <text x="55" y="125" fill="#e11d48" fontSize="9" fontWeight="bold">IMIL = 0,80</text>
 
-            {/* Nube de puntos de mercado competitivo (bajo IMIL y pocos contratos) */}
+            {/* Nube de puntos de mercado competitivo */}
             {Array.from({ length: 45 }).map((_, i) => {
-              const cx = 60 + (i * 3.8) + (Math.sin(i * 2) * 12);
+              const cx = 60 + (i * 3.4) + (Math.sin(i * 2) * 10);
               const cy = 145 + (Math.cos(i * 1.8) * 40);
               return (
                 <circle
@@ -166,7 +148,7 @@ export default function ScatterPlotIMIL() {
 
             {/* Nube de contratistas atípicos dispersos en la zona crítica */}
             {Array.from({ length: 18 }).map((_, i) => {
-              const cx = 270 + (i * 19) + (Math.sin(i * 10) * 12);
+              const cx = 245 + (i * 20) + (Math.sin(i * 10) * 12);
               const cy = 40 + (Math.cos(i * 1.5) * 30);
               return (
                 <circle
@@ -180,13 +162,13 @@ export default function ScatterPlotIMIL() {
               );
             })}
 
-            {/* Los 4 Casos Emblemáticos con Ubicaciones y Etiquetas Descongestionadas */}
+            {/* Los 3 Casos Emblemáticos Documentados */}
             {Object.keys(casosEmblematicos).map((k) => {
               const c = casosEmblematicos[k];
               const isSelected = casoSeleccionado === k;
               return (
-                <g 
-                  key={k} 
+                <g
+                  key={k}
                   className="cursor-pointer group"
                   onClick={() => setCasoSeleccionado(k)}
                 >
@@ -200,7 +182,6 @@ export default function ScatterPlotIMIL() {
                     className="transition-transform group-hover:scale-125"
                   />
                   
-                  {/* Etiqueta limpia encima del punto con altura dedicada */}
                   <rect
                     x={c.cx - 38}
                     y={c.badgeY}
@@ -228,19 +209,19 @@ export default function ScatterPlotIMIL() {
 
             {/* Eje X */}
             <text x="50" y="215" fill="#78716c" fontSize="10" textAnchor="middle">0</text>
-            <text x="250" y="215" fill="#78716c" fontSize="10" textAnchor="middle">40</text>
+            <text x="220" y="215" fill="#be123c" fontSize="10" fontWeight="bold" textAnchor="middle">30</text>
             <text x="450" y="215" fill="#78716c" fontSize="10" textAnchor="middle">100</text>
-            <text x="650" y="215" fill="#78716c" fontSize="10" textAnchor="end">140+ Contratos →</text>
+            <text x="655" y="215" fill="#78716c" fontSize="10" textAnchor="end">140+ Contratos →</text>
 
             {/* Eje Y */}
-            <text x="45" y="195" fill="#78716c" fontSize="9" textAnchor="end">0.0</text>
-            <text x="45" y="150" fill="#78716c" fontSize="9" textAnchor="end">0.5</text>
-            <text x="45" y="130" fill="#be123c" fontSize="9" fontWeight="bold" textAnchor="end">0.8</text>
-            <text x="45" y="35" fill="#78716c" fontSize="9" textAnchor="end">1.0 IMIL</text>
+            <text x="45" y="195" fill="#78716c" fontSize="9" textAnchor="end">0,0</text>
+            <text x="45" y="150" fill="#78716c" fontSize="9" textAnchor="end">0,5</text>
+            <text x="45" y="130" fill="#be123c" fontSize="9" fontWeight="bold" textAnchor="end">0,8</text>
+            <text x="45" y="35" fill="#78716c" fontSize="9" textAnchor="end">1,0 IMIL</text>
           </svg>
         </div>
 
-        {/* Ficha Pericial del Caso Seleccionado */}
+        {/* Ficha del Caso Seleccionado */}
         <div className="mt-3 p-4 bg-white rounded-xl border border-stone-200 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-stone-100">
             <div>
@@ -271,7 +252,7 @@ export default function ScatterPlotIMIL() {
             <div>
               <span className="text-stone-500 block">Modalidad Clave:</span>
               <strong className="text-stone-900">{caso.modalidadDominante}</strong>
-              <div className="text-[11px] text-stone-500">{caso.sinAhorro} al 100% de tope</div>
+              <div className="text-[11px] text-stone-500">{caso.sinAhorro} al tope oficial</div>
             </div>
           </div>
         </div>
@@ -286,14 +267,14 @@ export default function ScatterPlotIMIL() {
         </div>
 
         <div className="p-3 bg-rose-50 rounded-xl border border-rose-200">
-          <span className="text-[11px] font-mono uppercase text-rose-700 font-bold">Umbral IMIL</span>
-          <div className="text-xl font-bold font-serif text-rose-800 mt-0.5">≥ 0.80</div>
+          <span className="text-[11px] font-mono uppercase text-rose-700 font-bold">Umbral Crítico</span>
+          <div className="text-xl font-bold font-serif text-rose-800 mt-0.5">K ≥ 30 | IMIL ≥ 0,80</div>
           <span className="text-[11px] text-rose-900">Concentración en 1 alcaldía</span>
         </div>
 
         <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
           <span className="text-[11px] font-mono uppercase text-stone-500">Concentración Extrema</span>
-          <div className="text-xl font-bold font-serif text-slate-800 mt-0.5">IMIL = 1.00</div>
+          <div className="text-xl font-bold font-serif text-slate-800 mt-0.5">IMIL = 1,00</div>
           <span className="text-[11px] text-stone-500">107 contratos con 1 despacho</span>
         </div>
       </div>

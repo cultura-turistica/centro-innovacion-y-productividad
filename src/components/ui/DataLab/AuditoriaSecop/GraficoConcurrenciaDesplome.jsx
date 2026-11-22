@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from 'react';
-import { Users, TrendingDown, MapPin, AlertTriangle, ArrowDownRight, Layers } from 'lucide-react';
+import { Users, MapPin } from 'lucide-react';
 
 export default function GraficoConcurrenciaDesplome() {
   const [modalidadSeleccionada, setModalidadSeleccionada] = useState('meritos');
@@ -8,45 +8,45 @@ export default function GraficoConcurrenciaDesplome() {
   const datosPorModalidad = {
     meritos: {
       nombre: "Concurso de Méritos",
-      abiertoValor: 10.75,
+      abiertoValor: "10,75",
       abiertoLabel: "10,75 oferentes promedio",
       abiertoPct: 95,
-      mipymeValor: 5.42,
+      mipymeValor: "5,42",
       mipymeLabel: "5,42 oferentes promedio",
       mipymePct: 48,
-      cambio: "-49.6% en concurrencia",
+      cambio: "-49,6% en concurrencia",
       tipoCambio: "caida",
       interpretacion: "En convocatorias abiertas se presentan más de 10 propuestas de ingeniería y consultoría. Al limitarse a MiPymes, la competencia se corta a la mitad.",
-      unicoAbierto: "14.6%",
-      unicoMiPyme: "21.5%"
+      unicoAbierto: "14,6%",
+      unicoMiPyme: "21,5%"
     },
     minima: {
       nombre: "Mínima Cuantía",
-      abiertoValor: 34.16,
-      abiertoLabel: "34.2% con único oferente",
+      abiertoValor: "34,16%",
+      abiertoLabel: "34,16% con único oferente",
       abiertoPct: 68,
-      mipymeValor: 37.48,
-      mipymeLabel: "37.5% con único oferente",
+      mipymeValor: "37,48%",
+      mipymeLabel: "37,48% con único oferente",
       mipymePct: 75,
-      cambio: "+3.3 pp más soledad",
+      cambio: "+3,32 pp más soledad",
       tipoCambio: "alza_riesgo",
-      interpretacion: "En casi 4 de cada 10 procesos de Mínima Cuantía solo se presenta una única empresa. El cerramiento eliminó la disputa de precios.",
-      unicoAbierto: "34.2%",
-      unicoMiPyme: "37.5%"
+      interpretacion: "Sobre el total de convocatorias de Mínima Cuantía (incluyendo desiertos en el denominador), el cerramiento eleva la tasa de único proponente de 34,16% a 37,48%.",
+      unicoAbierto: "34,16%",
+      unicoMiPyme: "37,48%"
     },
     abreviada: {
       nombre: "Selección Abreviada Menor Cuantía",
-      abiertoValor: 3.19,
-      abiertoLabel: "3,19 oferentes",
+      abiertoValor: "3,19",
+      abiertoLabel: "3,19 oferentes promedio",
       abiertoPct: 64,
-      mipymeValor: 2.84,
-      mipymeLabel: "2,84 oferentes",
+      mipymeValor: "2,84",
+      mipymeLabel: "2,84 oferentes promedio",
       mipymePct: 57,
-      cambio: "-11.0% en oferentes",
+      cambio: "-11,0% en oferentes",
       tipoCambio: "caida",
-      interpretacion: "El riesgo de que una obra quede en manos de un único proponente se eleva del 13.8% al 17.0% cuando se cierra la licitación.",
-      unicoAbierto: "13.8%",
-      unicoMiPyme: "17.0%"
+      interpretacion: "El riesgo de que una obra quede en manos de un único proponente se eleva del 13,8% al 17,0% cuando se cierra la licitación.",
+      unicoAbierto: "13,8%",
+      unicoMiPyme: "17,0%"
     }
   };
 
@@ -101,10 +101,10 @@ export default function GraficoConcurrenciaDesplome() {
         </p>
       </div>
 
-      {/* 2. Visualización Gráfica Comparativa: Barras y Lollipop Editorial */}
+      {/* 2. Visualización Gráfica Comparativa */}
       <div className="my-4 p-5 bg-stone-50 rounded-xl border border-stone-200">
         <div className="flex justify-between items-center text-xs text-stone-500 mb-4 font-mono">
-          <span>Comparativa: Abierto vs Limitado a MiPyme</span>
+          <span>Comparativa: Abierto vs. Limitado a MiPyme</span>
           <span className="font-bold text-rose-700">{actual.cambio}</span>
         </div>
 
@@ -125,7 +125,7 @@ export default function GraficoConcurrenciaDesplome() {
               style={{ width: `${actual.abiertoPct}%` }}
             >
               <span className="text-[10px] text-white font-mono font-bold">
-                {modalidadSeleccionada === 'meritos' ? '10.75' : `${actual.abiertoValor}%`}
+                {actual.abiertoValor}
               </span>
             </div>
           </div>
@@ -148,23 +148,23 @@ export default function GraficoConcurrenciaDesplome() {
               style={{ width: `${actual.mipymePct}%` }}
             >
               <span className="text-[10px] text-white font-mono font-bold">
-                {modalidadSeleccionada === 'meritos' ? '5.42' : `${actual.mipymeValor}%`}
+                {actual.mipymeValor}
               </span>
             </div>
           </div>
         </div>
 
-        {/* Tarjeta de Hallazgo Territorial Ley 617 */}
+        {/* Tarjeta de Hallazgo Territorial Ley 617 (Interpretación rigurosa de Odds Ratio) */}
         <div className="mt-5 p-3.5 bg-amber-50 rounded-lg border border-amber-200 flex items-start gap-3">
           <div className="p-1 rounded bg-amber-100 text-amber-800 shrink-0 mt-0.5">
             <MapPin className="w-4 h-4" />
           </div>
           <div className="text-xs">
             <strong className="text-amber-900 block font-serif text-sm">
-              El Multiplicador en Municipios 4ª, 5ª y 6ª Categoría
+              El Multiplicador en Municipios de 4ª, 5ª y 6ª Categoría
             </strong>
             <p className="text-stone-700 mt-1 leading-snug">
-              El modelo econométrico Logit demostró que pertenecer a un municipio pequeño eleva en <strong>+133.4%</strong> el riesgo de que el contrato quede en manos de un único proponente (Odds Ratio = 2.3344, p &lt; 10⁻³⁰⁰).
+              En municipios de 4ª, 5ª y 6ª categoría, la razón de momios (Odds Ratio) de terminar con un único proponente <strong>se más que duplica (OR = 2,33)</strong> frente a las grandes capitales.
             </p>
           </div>
         </div>
@@ -180,14 +180,14 @@ export default function GraficoConcurrenciaDesplome() {
 
         <div className="p-3 bg-rose-50 rounded-xl border border-rose-200">
           <span className="text-[11px] font-mono uppercase text-rose-700 font-bold">Tasa Único Oferente</span>
-          <div className="text-xl font-bold font-serif text-rose-800 mt-0.5">37.5%</div>
-          <span className="text-[11px] text-rose-900">En Mínima Cuantía MiPyme</span>
+          <div className="text-xl font-bold font-serif text-rose-800 mt-0.5">37,48%</div>
+          <span className="text-[11px] text-rose-900">Mínima Cuantía MiPyme (total)</span>
         </div>
 
         <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
           <span className="text-[11px] font-mono uppercase text-stone-500">Significancia</span>
           <div className="text-xl font-bold font-serif text-slate-800 mt-0.5">p &lt; 10⁻¹⁰</div>
-          <span className="text-[11px] text-stone-500">t-Welch: t = -6.54</span>
+          <span className="text-[11px] text-stone-500">t-Welch: t = -6,54</span>
         </div>
       </div>
     </div>
