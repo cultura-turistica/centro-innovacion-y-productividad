@@ -22,7 +22,7 @@ export default function LabCatalog({ researches }) {
     }
     
     // Ordenar: Primero los 'Explorar', al final los 'En Desarrollo'
-    return [...result].sort((a, b) => {
+    return result.toSorted((a, b) => {
       if (a.status === 'Explorar' && b.status !== 'Explorar') return -1;
       if (a.status !== 'Explorar' && b.status === 'Explorar') return 1;
       return 0;

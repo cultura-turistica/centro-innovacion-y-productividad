@@ -18,11 +18,11 @@ export default function CascadaAhorroFiscal() {
       notaControl: "Comparativa de control: Mínima Cuantía Abierta (N = 197.212): 47,31% al tope y 0,73% de descuento mediano vs. MiPyme (N = 29.197): 50,96% al tope y 0,13% de descuento mediano.",
       mostrarPluralidad: true,
       barras: [
-        { rango: "< 80%", pct: 15.3, count: 4471 },
-        { rango: "80–90%", pct: 11.6, count: 3384 },
-        { rango: "90–95%", pct: 6.0, count: 1749 },
-        { rango: "95–99%", pct: 16.2, count: 4715 },
-        { rango: "100% (Tope oficial)", pct: 51.0, count: 14878, highlight: true }
+        { rango: "< 80%", pct: 15.3, heightClass: "h-[15.3%]", count: 4471 },
+        { rango: "80–90%", pct: 11.6, heightClass: "h-[11.6%]", count: 3384 },
+        { rango: "90–95%", pct: 6.0, heightClass: "h-[6%]", count: 1749 },
+        { rango: "95–99%", pct: 16.2, heightClass: "h-[16.2%]", count: 4715 },
+        { rango: "100% (Tope oficial)", pct: 51.0, heightClass: "h-[51%]", count: 14878, highlight: true }
       ]
     },
     abreviada_mipyme: {
@@ -34,11 +34,11 @@ export default function CascadaAhorroFiscal() {
       notaControl: "Comparativa de control: Selección Abreviada Abierta (51,8% al tope) vs. Selección Abreviada MiPyme (57,80% al tope).",
       mostrarPluralidad: false,
       barras: [
-        { rango: "< 80%", pct: 7.8, count: 1108 },
-        { rango: "80–90%", pct: 14.1, count: 2003 },
-        { rango: "90–95%", pct: 9.3, count: 1321 },
-        { rango: "95–99%", pct: 11.0, count: 1563 },
-        { rango: "100% (Tope oficial)", pct: 57.8, count: 8215, highlight: true }
+        { rango: "< 80%", pct: 7.8, heightClass: "h-[7.8%]", count: 1108 },
+        { rango: "80–90%", pct: 14.1, heightClass: "h-[14.1%]", count: 2003 },
+        { rango: "90–95%", pct: 9.3, heightClass: "h-[9.3%]", count: 1321 },
+        { rango: "95–99%", pct: 11.0, heightClass: "h-[11%]", count: 1563 },
+        { rango: "100% (Tope oficial)", pct: 57.8, heightClass: "h-[57.8%]", count: 8215, highlight: true }
       ]
     },
     nacional: {
@@ -50,11 +50,11 @@ export default function CascadaAhorroFiscal() {
       notaControl: "Nota metodológica: se excluye del análisis de descuento el Concurso de Méritos, ya que por ley el valor de la oferta no otorga puntaje en dicha modalidad.",
       mostrarPluralidad: false,
       barras: [
-        { rango: "< 80%", pct: 11.2, count: 31134 },
-        { rango: "80–90%", pct: 16.4, count: 45589 },
-        { rango: "90–95%", pct: 10.3, count: 28632 },
-        { rango: "95–99%", pct: 12.0, count: 33358 },
-        { rango: "100% (Tope oficial)", pct: 50.1, count: 139183, highlight: true }
+        { rango: "< 80%", pct: 11.2, heightClass: "h-[11.2%]", count: 31134 },
+        { rango: "80–90%", pct: 16.4, heightClass: "h-[16.4%]", count: 45589 },
+        { rango: "90–95%", pct: 10.3, heightClass: "h-[10.3%]", count: 28632 },
+        { rango: "95–99%", pct: 12.0, heightClass: "h-[12%]", count: 33358 },
+        { rango: "100% (Tope oficial)", pct: 50.1, heightClass: "h-[50.1%]", count: 139183, highlight: true }
       ]
     }
   };
@@ -79,6 +79,8 @@ export default function CascadaAhorroFiscal() {
           {/* Selector de Segmento (Modalidades con competencia por precio) */}
           <div className="inline-flex flex-wrap p-1 rounded-xl bg-stone-100 border border-stone-200 text-xs font-medium gap-1">
             <button
+              type="button"
+              aria-pressed={segmento === 'minima_mipyme'}
               onClick={() => setSegmento('minima_mipyme')}
               className={`px-3 py-1.5 rounded-lg transition-all ${
                 segmento === 'minima_mipyme' ? 'bg-white text-stone-900 shadow-sm font-semibold' : 'text-stone-600 hover:text-stone-900'
@@ -87,6 +89,8 @@ export default function CascadaAhorroFiscal() {
               Mínima Cuantía MiPyme
             </button>
             <button
+              type="button"
+              aria-pressed={segmento === 'abreviada_mipyme'}
               onClick={() => setSegmento('abreviada_mipyme')}
               className={`px-3 py-1.5 rounded-lg transition-all ${
                 segmento === 'abreviada_mipyme' ? 'bg-white text-stone-900 shadow-sm font-semibold' : 'text-stone-600 hover:text-stone-900'
@@ -95,6 +99,8 @@ export default function CascadaAhorroFiscal() {
               Sel. Abreviada MiPyme
             </button>
             <button
+              type="button"
+              aria-pressed={segmento === 'nacional'}
               onClick={() => setSegmento('nacional')}
               className={`px-3 py-1.5 rounded-lg transition-all ${
                 segmento === 'nacional' ? 'bg-white text-stone-900 shadow-sm font-semibold' : 'text-stone-600 hover:text-stone-900'
@@ -128,12 +134,11 @@ export default function CascadaAhorroFiscal() {
               </span>
               <div className="w-full bg-stone-200 rounded-t-lg overflow-hidden flex items-end h-full">
                 <div
-                  className={`w-full rounded-t-lg transition-all duration-700 ${
+                  className={`w-full rounded-t-lg motion-safe:transition-all motion-safe:duration-700 ${b.heightClass} ${
                     b.highlight
                       ? 'bg-rose-600 group-hover:bg-rose-700'
                       : 'bg-emerald-600 group-hover:bg-emerald-700'
                   }`}
-                  style={{ height: `${Math.max(b.pct, 4)}%` }}
                 />
               </div>
               <span className={`text-[10px] font-mono mt-2 text-center leading-tight ${

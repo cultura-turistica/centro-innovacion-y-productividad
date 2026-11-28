@@ -8,7 +8,8 @@ export default function BalanzaIncentivos() {
   // Lógica física y narrativa:
   // - SIN DECRETO: rotación antihoraria (-6°) baja el platillo izquierdo (Grandes Empresas) y sube el derecho (MiPymes).
   // - CON DECRETO: equilibrio formal (0°), ambos platillos al mismo nivel.
-  const beamAngle = decretoActivo ? 0 : -6;
+  const beamRotationClass = decretoActivo ? "[transform:rotate(0deg)]" : "[transform:rotate(-6deg)]";
+  const panCounterRotationClass = decretoActivo ? "[transform:rotate(0deg)]" : "[transform:rotate(6deg)]";
 
   return (
     <div className="w-full flex flex-col justify-between p-6 sm:p-8 bg-white rounded-2xl border border-stone-200 shadow-sm text-stone-900">
@@ -17,7 +18,7 @@ export default function BalanzaIncentivos() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-200">
           <div>
             <span className="text-xs font-mono uppercase tracking-widest text-amber-800 font-bold flex items-center gap-1.5">
-              <Scale className="w-3.5 h-3.5 text-amber-700" />
+              <Scale className="w-3.5 h-3.5 text-amber-700" aria-hidden="true" />
               Simulación Vectorial del Mecanismo
             </span>
             <h3 className="text-xl sm:text-2xl font-serif font-bold text-stone-900 mt-1">
@@ -27,6 +28,8 @@ export default function BalanzaIncentivos() {
 
           {/* Botón de Interacción */}
           <button
+            type="button"
+            aria-pressed={decretoActivo}
             onClick={() => setDecretoActivo(!decretoActivo)}
             className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all duration-300 flex items-center justify-center gap-2 border shadow-sm active:scale-95 ${
               decretoActivo
@@ -34,7 +37,7 @@ export default function BalanzaIncentivos() {
                 : "bg-stone-100 text-stone-800 hover:bg-stone-200 border-stone-300"
             }`}
           >
-            {decretoActivo ? <CheckCircle2 className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
+            {decretoActivo ? <CheckCircle2 className="w-4 h-4" aria-hidden="true" /> : <ArrowRight className="w-4 h-4" aria-hidden="true" />}
             {decretoActivo ? "Decreto 1860 Activado" : "Activar Decreto 1860 (Reserva MiPyme)"}
           </button>
         </div>
@@ -48,7 +51,12 @@ export default function BalanzaIncentivos() {
 
       {/* 2. Vector Editorial de la Balanza SVG de Alta Fidelidad */}
       <div className="relative w-full h-[300px] sm:h-[340px] flex items-center justify-center my-4 overflow-hidden select-none bg-stone-50 rounded-xl border border-stone-200">
-        <svg viewBox="0 0 600 320" className="w-full h-full max-w-[560px]">
+        <svg viewBox="0 0 600 320" role="img" className="w-full h-full max-w-[560px]">
+          <title>
+            {decretoActivo
+              ? "Balanza nivelada en equilibrio formal tras activar el Decreto 1860 de reserva MiPyme"
+              : "Balanza inclinada hacia Grandes Empresas frente a MiPymes Locales sin reserva territorial"}
+          </title>
           <defs>
             <linearGradient id="metalBeam" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="#78716c" />
@@ -73,13 +81,9 @@ export default function BalanzaIncentivos() {
           {/* Pivote Central Fijo */}
           <circle cx="300" cy="105" r="11" fill="url(#brassGold)" stroke="#78350f" strokeWidth="1.5" />
 
-          {/* Conjunto Móvil del Brazo y Platillos */}
+          {/* Conjunto Móvil del Brazo y Platillos (Tailwind puro, sin estilos en línea) */}
           <g
-            style={{
-              transformOrigin: "300px 105px",
-              transform: `rotate(${beamAngle}deg)`,
-              transition: "transform 750ms cubic-bezier(0.34, 1.25, 0.64, 1)"
-            }}
+            className={`[transform-origin:300px_105px] motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.34,1.25,0.64,1)] ${beamRotationClass}`}
           >
             {/* Viga Horizontal */}
             <rect x="90" y="101" width="420" height="8" rx="4" fill="url(#metalBeam)" filter="url(#subtleDrop)" />
@@ -98,10 +102,7 @@ export default function BalanzaIncentivos() {
                ------------------------------------------------------------------- */}
             <g transform="translate(120, 105)">
               <g
-                style={{
-                  transform: `rotate(${-beamAngle}deg)`,
-                  transition: "transform 750ms cubic-bezier(0.34, 1.25, 0.64, 1)"
-                }}
+                className={`[transform-origin:0px_0px] motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.34,1.25,0.64,1)] ${panCounterRotationClass}`}
               >
                 {/* Varillas de suspensión estilizadas (conectadas de forma continua y limpia) */}
                 <line x1="0" y1="0" x2="-45" y2="65" stroke="#78716c" strokeWidth="1.5" strokeLinecap="round" />
@@ -130,10 +131,7 @@ export default function BalanzaIncentivos() {
                ------------------------------------------------------------------- */}
             <g transform="translate(480, 105)">
               <g
-                style={{
-                  transform: `rotate(${-beamAngle}deg)`,
-                  transition: "transform 750ms cubic-bezier(0.34, 1.25, 0.64, 1)"
-                }}
+                className={`[transform-origin:0px_0px] motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.34,1.25,0.64,1)] ${panCounterRotationClass}`}
               >
                 {/* Varillas de suspensión estilizadas */}
                 <line x1="0" y1="0" x2="-45" y2="65" stroke="#78716c" strokeWidth="1.5" strokeLinecap="round" />

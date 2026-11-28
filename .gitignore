@@ -110,4 +110,8 @@ datalab-secop/data/02_interim/*
 datalab-secop/data/03_processed/*
 !datalab-secop/data/*/.gitkeep
 
+# External reference tools
+modern-web-guidance/
+
+
 

@@ -62,8 +62,8 @@ export default function SaeScrollytelling() {
     const cleanData = colombiaData.filter((thing, index, self) =>
       index === self.findIndex((t) => t.municipio === thing.municipio)
     );
-    const top10 = [...cleanData]
-      .sort((a, b) => a.luz_satelital - b.luz_satelital)
+    const top10 = cleanData
+      .toSorted((a, b) => a.luz_satelital - b.luz_satelital)
       .slice(0, 10)
       .map(d => ({ ...d, label: d.municipio.substring(0, 12) }));
 

@@ -40,7 +40,7 @@ export default function PairMatchGame({ data, themeColor = "#8b5cf6" }) {
   // Mezclar definiciones
   const [shuffledDefs, setShuffledDefs] = useState([]);
   useEffect(() => {
-    setShuffledDefs([...pairs].sort(() => Math.random() - 0.5));
+    setShuffledDefs(pairs.toSorted(() => Math.random() - 0.5));
   }, [pairs]);
 
   return (

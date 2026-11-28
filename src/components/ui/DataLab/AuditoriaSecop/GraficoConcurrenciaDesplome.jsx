@@ -10,10 +10,10 @@ export default function GraficoConcurrenciaDesplome() {
       nombre: "Concurso de Méritos",
       abiertoValor: "10,75",
       abiertoLabel: "10,75 oferentes promedio",
-      abiertoPct: 95,
+      abiertoWidthClass: "w-[95%]",
       mipymeValor: "5,42",
       mipymeLabel: "5,42 oferentes promedio",
-      mipymePct: 48,
+      mipymeWidthClass: "w-[48%]",
       cambio: "-49,6% en concurrencia",
       tipoCambio: "caida",
       interpretacion: "En convocatorias abiertas se presentan más de 10 propuestas de ingeniería y consultoría. Al limitarse a MiPymes, la competencia se corta a la mitad.",
@@ -24,10 +24,10 @@ export default function GraficoConcurrenciaDesplome() {
       nombre: "Mínima Cuantía",
       abiertoValor: "34,16%",
       abiertoLabel: "34,16% con único oferente",
-      abiertoPct: 68,
+      abiertoWidthClass: "w-[68%]",
       mipymeValor: "37,48%",
       mipymeLabel: "37,48% con único oferente",
-      mipymePct: 75,
+      mipymeWidthClass: "w-[75%]",
       cambio: "+3,32 pp más soledad",
       tipoCambio: "alza_riesgo",
       interpretacion: "Sobre el total de convocatorias de Mínima Cuantía (incluyendo desiertos en el denominador), el cerramiento eleva la tasa de único proponente de 34,16% a 37,48%.",
@@ -38,10 +38,10 @@ export default function GraficoConcurrenciaDesplome() {
       nombre: "Selección Abreviada Menor Cuantía",
       abiertoValor: "3,19",
       abiertoLabel: "3,19 oferentes promedio",
-      abiertoPct: 64,
+      abiertoWidthClass: "w-[64%]",
       mipymeValor: "2,84",
       mipymeLabel: "2,84 oferentes promedio",
-      mipymePct: 57,
+      mipymeWidthClass: "w-[57%]",
       cambio: "-11,0% en oferentes",
       tipoCambio: "caida",
       interpretacion: "El riesgo de que una obra quede en manos de un único proponente se eleva del 13,8% al 17,0% cuando se cierra la licitación.",
@@ -70,6 +70,8 @@ export default function GraficoConcurrenciaDesplome() {
           {/* Selector de Modalidad */}
           <div className="inline-flex p-1 rounded-xl bg-stone-100 border border-stone-200 text-xs font-medium">
             <button
+              type="button"
+              aria-pressed={modalidadSeleccionada === 'meritos'}
               onClick={() => setModalidadSeleccionada('meritos')}
               className={`px-3 py-1.5 rounded-lg transition-all ${
                 modalidadSeleccionada === 'meritos' ? 'bg-white text-stone-900 shadow-sm font-semibold' : 'text-stone-600 hover:text-stone-900'
@@ -78,6 +80,8 @@ export default function GraficoConcurrenciaDesplome() {
               Concurso Méritos
             </button>
             <button
+              type="button"
+              aria-pressed={modalidadSeleccionada === 'minima'}
               onClick={() => setModalidadSeleccionada('minima')}
               className={`px-3 py-1.5 rounded-lg transition-all ${
                 modalidadSeleccionada === 'minima' ? 'bg-white text-stone-900 shadow-sm font-semibold' : 'text-stone-600 hover:text-stone-900'
@@ -86,6 +90,8 @@ export default function GraficoConcurrenciaDesplome() {
               Mínima Cuantía
             </button>
             <button
+              type="button"
+              aria-pressed={modalidadSeleccionada === 'abreviada'}
               onClick={() => setModalidadSeleccionada('abreviada')}
               className={`px-3 py-1.5 rounded-lg transition-all ${
                 modalidadSeleccionada === 'abreviada' ? 'bg-white text-stone-900 shadow-sm font-semibold' : 'text-stone-600 hover:text-stone-900'
@@ -121,8 +127,7 @@ export default function GraficoConcurrenciaDesplome() {
           </div>
           <div className="w-full h-7 bg-stone-200 rounded-lg overflow-hidden p-0.5">
             <div
-              className="h-full bg-slate-700 rounded transition-all duration-700 flex items-center justify-end pr-2"
-              style={{ width: `${actual.abiertoPct}%` }}
+              className={`h-full bg-slate-700 rounded motion-safe:transition-all motion-safe:duration-700 flex items-center justify-end pr-2 ${actual.abiertoWidthClass}`}
             >
               <span className="text-[10px] text-white font-mono font-bold">
                 {actual.abiertoValor}
@@ -144,8 +149,7 @@ export default function GraficoConcurrenciaDesplome() {
           </div>
           <div className="w-full h-7 bg-stone-200 rounded-lg overflow-hidden p-0.5">
             <div
-              className="h-full bg-rose-600 rounded transition-all duration-700 flex items-center justify-end pr-2"
-              style={{ width: `${actual.mipymePct}%` }}
+              className={`h-full bg-rose-600 rounded motion-safe:transition-all motion-safe:duration-700 flex items-center justify-end pr-2 ${actual.mipymeWidthClass}`}
             >
               <span className="text-[10px] text-white font-mono font-bold">
                 {actual.mipymeValor}
