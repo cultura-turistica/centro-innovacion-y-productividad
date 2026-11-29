@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect } from 'react';
 import { BookOpen, Lightbulb, Landmark, RefreshCw, Car, Trash2, PieChart, Plus, Sparkles, Lock, Unlock } from 'lucide-react';
-import { CALCULADORA_DATA } from '@/data/academia/calculadoraData';
+import { CALCULADORA_DATA } from '@/data/cursos/calculadora-costeo/calculadoraData';
 
 export default function CalculadoraCosteo() {
   const { initialState, modals, uiLabels } = CALCULADORA_DATA;

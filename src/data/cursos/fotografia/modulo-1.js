@@ -11,9 +11,10 @@ export const modulo1Data = {
     ],
     quote: "Tu cámara es un lienzo estéril. La luz es la pintura. El lente es el pincel."
   },
-  gridBlock: {
+  gridBlock1: {
     badge: "Anatomía Básica",
     title: "Las dos piezas fundamentales",
+    columns: 2,
     items: [
       {
         id: "lente",

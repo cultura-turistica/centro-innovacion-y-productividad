@@ -1,5 +1,3 @@
-import { Scale, MessageCircle, AlertTriangle } from 'lucide-react';
-
 export const modulo5Data = {
   header: {
     label: "Módulo 5",

@@ -5,6 +5,7 @@ import { MapChart } from 'echarts/charts';
 import { TooltipComponent, GeoComponent } from 'echarts/components';
 import { CanvasRenderer } from 'echarts/renderers';
 import * as topojson from 'topojson-client';
+import { loadColombiaGeoJson } from '@/lib/geoColombia';
 
 echarts.use([MapChart, TooltipComponent, GeoComponent, CanvasRenderer]);
 
@@ -44,11 +45,8 @@ export default function TerritorialMap({ proyectos, onProjectClick }) {
       })
       .catch(err => {
         console.warn("Falla al cargar colombia-municipios.topo.json, intentando fallback departamental...", err);
-        fetch('/data/sae/co-all.topo.json')
-          .then(res => res.json())
-          .then(topoJsonData => {
-            const objectKey = Object.keys(topoJsonData.objects)[0];
-            const geoJsonData = topojson.feature(topoJsonData, topoJsonData.objects[objectKey]);
+        loadColombiaGeoJson()
+          .then(geoJsonData => {
             if (geoJsonData.features) {
               geoJsonData.features.forEach(f => {
                 const divipola = String(f.id);
@@ -92,7 +90,7 @@ export default function TerritorialMap({ proyectos, onProjectClick }) {
       if (!mapaImpacto || !mapaImpacto.activo) return;
 
       const { municipiosEjecutados = [], municipiosEnDesarrollo = [] } = mapaImpacto;
-      
+
       const colorEjecutado = '#10b981'; // bg-emerald-500
       const colorDesarrollo = '#fbbf24'; // bg-amber-400
 
@@ -202,7 +200,7 @@ export default function TerritorialMap({ proyectos, onProjectClick }) {
     chart.on('click', function (params) {
       const divipola = params.data?.divipola;
       if (divipola && munToProjects[divipola] && onProjectClick) {
-        onProjectClick(divipola); 
+        onProjectClick(divipola);
       }
     });
 
@@ -228,9 +226,9 @@ export default function TerritorialMap({ proyectos, onProjectClick }) {
           Error cargando la topología.
         </div>
       )}
-      <div 
-        ref={mapContainerRef} 
-        style={{ width: '100%', height: '100%', minHeight: '550px', visibility: isMapLoaded ? 'visible' : 'hidden' }} 
+      <div
+        ref={mapContainerRef}
+        style={{ width: '100%', height: '100%', minHeight: '550px', visibility: isMapLoaded ? 'visible' : 'hidden' }}
       />
     </div>
   );

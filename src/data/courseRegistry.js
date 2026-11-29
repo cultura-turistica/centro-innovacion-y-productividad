@@ -1,5 +1,6 @@
 // Catalog data for syllabus/certification rendering
-import { catalogoData } from './cursos/catalogo';
+import { catalogoData } from './cursos/catalogo.js';
+import { dataRegistry } from './moduleRegistry.js';
 
 export const courseRegistry = {
   'marca': {
@@ -113,16 +114,21 @@ export const courseRegistry = {
 export function getCourseConfig(slug) {
   const catalogEntry = catalogoData.courses.find(c => c.slug === slug);
   const theme = courseRegistry[slug] || { themeColor: '#334155' };
+  const courseModules = dataRegistry[slug] || {};
+  const modules = Object.entries(courseModules).map(([modSlug, modData], index) => {
+    const header = modData?.header || modData?.photoHeader || {};
+    const title = header.title || [header.titlePart1, header.titlePart2].filter(Boolean).join(' ') || `Módulo ${index + 1}`;
+    return {
+      id: modSlug.replace('modulo-', ''),
+      slug: modSlug,
+      title,
+      description: header.description || `Módulo ${index + 1}`
+    };
+  });
+
   return {
     ...catalogEntry,
     ...theme,
-    // Add default modules array for the syllabus if not present (since catalogo doesn't have it, we should mock it or get it elsewhere)
-    modules: [
-      { id: '1', title: 'Introducción', description: 'Módulo 1' },
-      { id: '2', title: 'Fundamentos', description: 'Módulo 2' },
-      { id: '3', title: 'Desarrollo', description: 'Módulo 3' },
-      { id: '4', title: 'Aplicación', description: 'Módulo 4' },
-      { id: '5', title: 'Cierre', description: 'Módulo 5' }
-    ]
+    modules
   };
 }

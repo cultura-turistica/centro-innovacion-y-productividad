@@ -113,5 +113,13 @@ datalab-secop/data/03_processed/*
 # External reference tools
 modern-web-guidance/
 
+# Documentación privada en la raíz (NO afecta a /public/assets/docs/)
+/docs/
+/datalab-secop/
+**/MEMORY_STATE.md
+public/assets/certificados/
+!functions/assets/*.pdf
+
+
 
 

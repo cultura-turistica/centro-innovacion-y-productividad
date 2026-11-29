@@ -16,7 +16,63 @@ export const AUDITORIA_SECOP_DATA = {
       contratos: "290.590",
       contratistas: "49.434 Proveedores Únicos",
       periodo: "2021 – 2026 (SECOP II)"
-    }
+    },
+    kpis: [
+      {
+        etiqueta: "Convocatorias",
+        valor: "482.348",
+        desc: "Procesos deduplicados en SECOP II",
+        labelClass: "text-stone-500",
+        valueClass: "text-stone-900"
+      },
+      {
+        etiqueta: "Sin Rebaja",
+        valor: "139.183",
+        desc: "50,07% al 100% del tope oficial",
+        labelClass: "text-rose-700 font-bold",
+        valueClass: "text-rose-700"
+      },
+      {
+        etiqueta: "Riesgo Municipal",
+        valor: "OR = 2,33",
+        desc: "Momios de único oferente en cat. 4ª, 5ª y 6ª",
+        labelClass: "text-amber-800 font-bold",
+        valueClass: "text-amber-800"
+      },
+      {
+        etiqueta: "Desviación a ESAL",
+        valor: "$90.034 M",
+        desc: "Adjudicados a 401 ESAL en reserva MiPyme",
+        labelClass: "text-rose-800 font-bold",
+        valueClass: "text-rose-800"
+      }
+    ]
+  },
+
+  fichaTecnicaLabels: {
+    marcoNormativo: "Marco normativo",
+    oficioMincit: "Oficio MINCIT",
+    universoBase: "Universo base",
+    muestraEfectiva: "Muestra efectiva",
+    pruebaParametrica: "Prueba paramétrica",
+    pruebaNoParametrica: "Prueba no paramétrica",
+    modeloEconometrico: "Modelo econométrico",
+    ratioPresupuestal: "Ratio presupuestal (RAP)",
+    banderaAdjudicacionTope: "Criterio de adjudicación al tope",
+    universoEvaluado: "Universo evaluado",
+    hallazgoFiscal: "Hallazgo fiscal",
+    poblacionEvaluada: "Población evaluada",
+    algoritmoMAD: "Algoritmo MAD",
+    umbralAnomalia: "Umbral de anomalía",
+    divergenciaTukey: "Divergencia de Tukey",
+    formulaIMIL: "Fórmula IMIL",
+    cuadranteCritico: "Cuadrante crítico",
+    casosEvaluados: "Casos evaluados",
+    evidenciaEstadistica: "Evidencia estadística",
+    universoESAL: "Universo ESAL",
+    desgloseModalESAL: "Desglose modal ESAL",
+    contingenciaChiCuadrado: "Contingencia Chi-cuadrado",
+    violacionLegal: "Inconsistencia normativa"
   },
 
   actos: [

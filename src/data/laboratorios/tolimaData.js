@@ -68,3 +68,21 @@ export const NARRATIVA = {
     conclusionFinal: "El acercamiento teórico al CO2 (modelos Nivel 1) no busca vender bonos hoy, sino comprobar internamente la robustez del ecosistema. Es el primer paso ineludible: demostrar con datos remotos que el tejido forestal soporta el cambio, antes de justificar la inversión en certificaciones terrestres oficiales."
   }
 };
+
+export const TOLIMA_CHART_SERIES = {
+  lulc: [
+    { name: 'Bosque', dataKey: 'Bosque', color: '#22c55e' },
+    { name: 'Matorral', dataKey: 'Matorral', color: '#f97316' },
+    { name: 'Pastizal', dataKey: 'Pastizal', color: '#eab308' },
+    { name: 'Agua', dataKey: 'Agua', color: '#3b82f6' }
+  ],
+  carbon: {
+    stock: { name: 'Capacidad Stock', dataKey: 'Calculo_Stock_CO2e', color: '#10b981' },
+    captura: { name: 'Posible Captura Anual', dataKey: 'Calculo_Captura_Anual', color: '#0ea5e9' }
+  },
+  health: [
+    { name: 'NDVI (Vigor)', dataKey: 'salud_vegetacion_ndvi', color: '#4ade80', width: 3 },
+    { name: 'NDMI (Humedad)', dataKey: 'humedad_dosel_ndmi', color: '#38bdf8', width: 2 },
+    { name: 'NDWI (Agua)', dataKey: 'indice_agua_ndwi', color: '#60a5fa', width: 2, type: 'dashed' }
+  ]
+};

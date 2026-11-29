@@ -61,3 +61,29 @@ export const CARBONO_SANDBOX_DATA = {
   ],
   placeholder: "Busca una Nación Autónoma..."
 };
+
+export const CARBONO_CHART_CONFIG = {
+  axes: {
+    timelineX: 'Línea de Tiempo (Años)',
+    emissionsY: 'Emisiones CO₂ (M Ton)',
+    wealthX: 'Riqueza Per Cápita (PIB USD)',
+    perCapitaY: 'CO₂ Per Cápita (Ton)'
+  },
+  step0Series: [
+    { dataKey: 'North America', label: 'Norteamérica', color: '#2563eb' },
+    { dataKey: 'Europe', label: 'Europa', color: '#db2777' }
+  ],
+  step1Series: [
+    { dataKey: 'United States', label: 'Estados Unidos', color: '#2563eb' },
+    { dataKey: 'China', label: 'China', color: '#dc2626' }
+  ],
+  crossingMarker: {
+    year: 2006,
+    label: 'Cruce OMC 2006',
+    color: '#ef4444'
+  },
+  scatterStyle: {
+    color: '#10b981',
+    borderColor: '#047857'
+  }
+};

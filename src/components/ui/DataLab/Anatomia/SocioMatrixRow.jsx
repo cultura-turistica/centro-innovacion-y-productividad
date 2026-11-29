@@ -1,14 +1,6 @@
 import React from 'react';
 
 export default function SocioMatrixRow({ row, AltoIcon, BajoIcon }) {
-  // Convertimos los valores a números para calcular los anchos de las barras
-  const altoNum = parseInt(row.altoValue, 10);
-  const bajoNum = parseInt(row.bajoValue, 10);
-  const maxVal = Math.max(altoNum, bajoNum) + 10; 
-  
-  const altoWidth = `${(altoNum / maxVal) * 100}%`;
-  const bajoWidth = `${(bajoNum / maxVal) * 100}%`;
-
   return (
     <div className="flex flex-col md:flex-row items-stretch md:items-center w-full group py-4 md:py-2 border-b border-slate-100 last:border-0 hover:bg-slate-50 transition-colors rounded-xl px-2">
       
@@ -20,7 +12,7 @@ export default function SocioMatrixRow({ row, AltoIcon, BajoIcon }) {
         
         {/* Barra Visual Derecha a Izquierda */}
         <div className="w-24 md:w-32 h-2 bg-slate-100 rounded-full flex justify-end overflow-hidden shrink-0">
-          <div className="h-full bg-slate-400 group-hover:bg-slate-600 transition-all duration-700 ease-out" style={{ width: altoWidth }}></div>
+          <div className={`h-full bg-slate-400 group-hover:bg-slate-600 motion-safe:transition-all motion-safe:duration-700 ease-out ${row.altoWidthClass || 'w-1/2'}`}></div>
         </div>
 
         <div className="w-10 h-10 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center shrink-0 group-hover:bg-slate-200 transition-colors">
@@ -43,7 +35,7 @@ export default function SocioMatrixRow({ row, AltoIcon, BajoIcon }) {
         
         {/* Barra Visual Izquierda a Derecha */}
         <div className="w-24 md:w-32 h-2 bg-slate-100 rounded-full flex justify-start overflow-hidden shrink-0">
-          <div className="h-full bg-orange-400 group-hover:bg-orange-500 transition-all duration-700 ease-out" style={{ width: bajoWidth }}></div>
+          <div className={`h-full bg-orange-400 group-hover:bg-orange-500 motion-safe:transition-all motion-safe:duration-700 ease-out ${row.bajoWidthClass || 'w-1/2'}`}></div>
         </div>
 
         <div className="text-left flex-grow">

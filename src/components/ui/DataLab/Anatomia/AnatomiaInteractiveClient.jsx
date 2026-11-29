@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from 'react';
 import { Info, MapPin, TrendingUp, CheckCircle2, PieChart, Users, Compass, Activity, Smartphone, PhoneCall, Plane, Bus, Building, Home, ShieldCheck, AlertCircle } from 'lucide-react';
-import { ANATOMY_DATA, SINTESIS_TEXT, REGIONAL_DATA, MATRIX_DATA, DIRECTRICES_DATA } from '../../../../data/laboratorios/anatomia';
+import { HEADER_DATA, ANATOMY_DATA, SINTESIS_TEXT, REGIONAL_DATA, MATRIX_DATA, DIRECTRICES_DATA } from '../../../../data/laboratorios/anatomia';
 import AnatomyNode from './AnatomyNode';
 import AnatomyCard from './AnatomyCard';
 import RegionPillar from './RegionPillar';
@@ -33,12 +33,11 @@ export default function AnatomiaInteractiveClient() {
       {/* HEADER */}
       <header className="mb-12 text-center max-w-4xl mx-auto px-4">
         <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight mt-4 mb-4 bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500">
-          Anatomía del Turista
+          {HEADER_DATA.title}
         </h1>
         <p className="text-slate-500 text-lg md:text-xl leading-relaxed">
-          Una radiografía interactiva del viajero colombiano en 2024. 
-          Basado en los hallazgos reales de la Encuesta de Turistas.
-          <strong className="block text-indigo-600 mt-2">Interactúa con el cuerpo para explorar el diagnóstico.</strong>
+          {HEADER_DATA.description}
+          <strong className="block text-indigo-600 mt-2">{HEADER_DATA.cta}</strong>
         </p>
       </header>
 
@@ -70,14 +69,8 @@ export default function AnatomiaInteractiveClient() {
         {/* CARTA DE DIRECTRIZ (Debajo de la imagen) */}
         {activePart && ANATOMY_DATA[activePart] && (
           <div className="bg-slate-900 text-white rounded-3xl p-6 md:p-8 shadow-xl relative overflow-hidden flex-grow flex flex-col justify-center animate-in fade-in duration-500">
-            {/* Theming based on active part */}
-            <div className="absolute top-0 left-0 w-1.5 h-full" style={{
-               backgroundColor: ANATOMY_DATA[activePart].colorTheme === 'purple' ? '#9333ea' :
-                                ANATOMY_DATA[activePart].colorTheme === 'red' ? '#dc2626' :
-                                ANATOMY_DATA[activePart].colorTheme === 'sky' ? '#0284c7' :
-                                ANATOMY_DATA[activePart].colorTheme === 'blue' ? '#2563eb' :
-                                ANATOMY_DATA[activePart].colorTheme === 'emerald' ? '#059669' : '#d97706'
-            }}></div>
+            {/* Theming based on active part (Tailwind puro, sin estilos en línea) */}
+            <div className={`absolute top-0 left-0 w-1.5 h-full ${ANATOMY_DATA[activePart].themeAccentClass || 'bg-amber-600'}`}></div>
             <h4 className="text-sm font-bold text-white mb-3 uppercase tracking-wider">
                Directriz Estratégica
             </h4>

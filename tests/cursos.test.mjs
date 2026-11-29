@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { catalogoData } from '../src/data/cursos/catalogo.js';
-import { CALCULADORA_DATA } from '../src/data/academia/calculadoraData.js';
+import { CALCULADORA_DATA } from '../src/data/cursos/calculadora-costeo/calculadoraData.js';
 
 test('Mi Academia - Catálogo de formación continua', () => {
   assert.ok(catalogoData.courses, 'Debe existir la lista de cursos');

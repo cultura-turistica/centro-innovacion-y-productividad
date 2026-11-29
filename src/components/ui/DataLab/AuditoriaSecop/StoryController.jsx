@@ -25,38 +25,8 @@ const ACTOS_COMPONENTS = {
   "acto-6": DesgloseModalESAL,
 };
 
-/**
- * Diccionario explícito de etiquetas en español correcto para las Fichas Técnicas
- * (Evita el renderizado crudo de claves camelCase).
- */
-const FICHA_TECNICA_LABELS = {
-  marcoNormativo: "Marco normativo",
-  oficioMincit: "Oficio MINCIT",
-  universoBase: "Universo base",
-  muestraEfectiva: "Muestra efectiva",
-  pruebaParametrica: "Prueba paramétrica",
-  pruebaNoParametrica: "Prueba no paramétrica",
-  modeloEconometrico: "Modelo econométrico",
-  ratioPresupuestal: "Ratio presupuestal (RAP)",
-  banderaAdjudicacionTope: "Criterio de adjudicación al tope",
-  universoEvaluado: "Universo evaluado",
-  hallazgoFiscal: "Hallazgo fiscal",
-  poblacionEvaluada: "Población evaluada",
-  algoritmoMAD: "Algoritmo MAD",
-  umbralAnomalia: "Umbral de anomalía",
-  divergenciaTukey: "Divergencia de Tukey",
-  formulaIMIL: "Fórmula IMIL",
-  cuadranteCritico: "Cuadrante crítico",
-  casosEvaluados: "Casos evaluados",
-  evidenciaEstadistica: "Evidencia estadística",
-  universoESAL: "Universo ESAL",
-  desgloseModalESAL: "Desglose modal ESAL",
-  contingenciaChiCuadrado: "Contingencia Chi-cuadrado",
-  violacionLegal: "Inconsistencia normativa",
-};
-
 export default function StoryController() {
-  const { header, actos } = AUDITORIA_SECOP_DATA;
+  const { header, actos, fichaTecnicaLabels } = AUDITORIA_SECOP_DATA;
 
   return (
     <article className="w-full max-w-4xl lg:max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-stone-900">
@@ -87,31 +57,19 @@ export default function StoryController() {
           </div>
         </div>
 
-        {/* 4 KPIs de Alto Impacto Ciudadano (Formato numérico español unificado) */}
+        {/* 4 KPIs de Alto Impacto Ciudadano (Data-Driven desde auditoriaSecopData.js) */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
-          <div className="p-5 bg-white rounded-2xl border border-stone-200 shadow-sm">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-stone-500 block">Convocatorias</span>
-            <div className="text-2xl sm:text-3xl font-serif font-bold text-stone-900 mt-1">482.348</div>
-            <p className="text-xs text-stone-500 mt-1">Procesos deduplicados en SECOP II</p>
-          </div>
-
-          <div className="p-5 bg-white rounded-2xl border border-stone-200 shadow-sm">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-rose-700 font-bold block">Sin Rebaja</span>
-            <div className="text-2xl sm:text-3xl font-serif font-bold text-rose-700 mt-1">139.183</div>
-            <p className="text-xs text-stone-500 mt-1">50,07% al 100% del tope oficial</p>
-          </div>
-
-          <div className="p-5 bg-white rounded-2xl border border-stone-200 shadow-sm">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-amber-800 font-bold block">Riesgo Municipal</span>
-            <div className="text-2xl sm:text-3xl font-serif font-bold text-amber-800 mt-1">OR = 2,33</div>
-            <p className="text-xs text-stone-500 mt-1">Momios de único oferente en cat. 4ª, 5ª y 6ª</p>
-          </div>
-
-          <div className="p-5 bg-white rounded-2xl border border-stone-200 shadow-sm">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-rose-800 font-bold block">Desviación a ESAL</span>
-            <div className="text-2xl sm:text-3xl font-serif font-bold text-rose-800 mt-1">$90.034 M</div>
-            <p className="text-xs text-stone-500 mt-1">Adjudicados a 401 ESAL en reserva MiPyme</p>
-          </div>
+          {header.kpis.map((kpi) => (
+            <div key={kpi.etiqueta} className="p-5 bg-white rounded-2xl border border-stone-200 shadow-sm">
+              <span className={`text-[11px] font-mono uppercase tracking-wider block ${kpi.labelClass}`}>
+                {kpi.etiqueta}
+              </span>
+              <div className={`text-2xl sm:text-3xl font-serif font-bold mt-1 ${kpi.valueClass}`}>
+                {kpi.valor}
+              </div>
+              <p className="text-xs text-stone-500 mt-1">{kpi.desc}</p>
+            </div>
+          ))}
         </div>
       </header>
 
@@ -204,7 +162,7 @@ export default function StoryController() {
                     {Object.entries(acto.fichaTecnica).map(([k, v]) => (
                       <div key={k}>
                         <span className="font-mono text-[11px] uppercase font-bold text-stone-500 block mb-0.5">
-                          {FICHA_TECNICA_LABELS[k] || k}:
+                          {fichaTecnicaLabels[k] || k}:
                         </span>
                         <span className="text-stone-800 leading-snug font-mono text-xs">{v}</span>
                       </div>

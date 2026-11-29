@@ -1,6 +1,7 @@
+"use client";
 import React, { useState, useEffect, useRef } from 'react';
 import { Factory, TrendingUp, Scale } from 'lucide-react';
-import { CARBONO_SCROLLY_STEPS } from '../../../../data/laboratorios/carbono';
+import { CARBONO_SCROLLY_STEPS, CARBONO_CHART_CONFIG } from '../../../../data/laboratorios/carbono';
 import EChartsCore from '../../EChartsCore';
 
 const ICON_MAP = { Factory, TrendingUp, Scale };
@@ -77,66 +78,46 @@ export default function CarbonoScrollytelling() {
       };
 
       if (activeStep === 0) {
-        // Area Chart: NA vs Europe
+        // Area Chart: Norteamérica vs Europa
         option = {
           tooltip: { trigger: 'axis' },
           grid: commonGrid,
-          xAxis: { ...commonXAxis, name: 'Línea de Tiempo (Años)', nameLocation: 'middle', nameGap: 30, min: 'dataMin', max: 'dataMax' },
-          yAxis: { ...commonYAxis, name: 'Emisiones CO2 (M Tons)' },
-          series: [
-            {
-              name: 'North America',
-              type: 'line',
-              areaStyle: { opacity: 0.6 },
-              data: data.map(d => [d.year, d['North America']]),
-              smooth: true,
-              showSymbol: false,
-              itemStyle: { color: '#2563eb' }
-            },
-            {
-              name: 'Europe',
-              type: 'line',
-              areaStyle: { opacity: 0.6 },
-              data: data.map(d => [d.year, d['Europe']]),
-              smooth: true,
-              showSymbol: false,
-              itemStyle: { color: '#db2777' }
-            }
-          ]
+          xAxis: { ...commonXAxis, name: CARBONO_CHART_CONFIG.axes.timelineX, nameLocation: 'middle', nameGap: 30, min: 'dataMin', max: 'dataMax' },
+          yAxis: { ...commonYAxis, name: CARBONO_CHART_CONFIG.axes.emissionsY },
+          series: CARBONO_CHART_CONFIG.step0Series.map((s) => ({
+            name: s.label,
+            type: 'line',
+            areaStyle: { opacity: 0.6 },
+            data: data.map(d => [d.year, d[s.dataKey]]),
+            smooth: true,
+            showSymbol: false,
+            itemStyle: { color: s.color }
+          }))
         };
       } else if (activeStep === 1) {
-        // Line Chart: US vs China
+        // Line Chart: Estados Unidos vs China
         option = {
           tooltip: { trigger: 'axis' },
           grid: commonGrid,
-          xAxis: { ...commonXAxis, name: 'Línea de Tiempo (Años)', nameLocation: 'middle', nameGap: 30, min: 'dataMin', max: 'dataMax' },
-          yAxis: { ...commonYAxis, name: 'Emisiones CO2 (M Tons)' },
+          xAxis: { ...commonXAxis, name: CARBONO_CHART_CONFIG.axes.timelineX, nameLocation: 'middle', nameGap: 30, min: 'dataMin', max: 'dataMax' },
+          yAxis: { ...commonYAxis, name: CARBONO_CHART_CONFIG.axes.emissionsY },
           series: [
-            {
-              name: 'United States',
+            ...CARBONO_CHART_CONFIG.step1Series.map((s) => ({
+              name: s.label,
               type: 'line',
-              data: data.map(d => [d.year, d['United States']]),
+              data: data.map(d => [d.year, d[s.dataKey]]),
               smooth: true,
               showSymbol: false,
               lineStyle: { width: 4 },
-              itemStyle: { color: '#2563eb' }
-            },
-            {
-              name: 'China',
-              type: 'line',
-              data: data.map(d => [d.year, d['China']]),
-              smooth: true,
-              showSymbol: false,
-              lineStyle: { width: 4 },
-              itemStyle: { color: '#dc2626' }
-            },
+              itemStyle: { color: s.color }
+            })),
             {
               type: 'line',
               markLine: {
                 symbol: ['none', 'none'],
-                label: { formatter: 'Cruce OMC 2006', color: '#ef4444', fontWeight: 'bold' },
-                lineStyle: { color: '#ef4444', type: 'dashed', width: 2 },
-                data: [{ xAxis: 2006 }]
+                label: { formatter: CARBONO_CHART_CONFIG.crossingMarker.label, color: CARBONO_CHART_CONFIG.crossingMarker.color, fontWeight: 'bold' },
+                lineStyle: { color: CARBONO_CHART_CONFIG.crossingMarker.color, type: 'dashed', width: 2 },
+                data: [{ xAxis: CARBONO_CHART_CONFIG.crossingMarker.year }]
               }
             }
           ]
@@ -157,8 +138,8 @@ export default function CarbonoScrollytelling() {
             }
           },
           grid: commonGrid,
-          xAxis: { ...commonXAxis, type: 'log', name: 'Riqueza Per Cápita (PIB USD)', nameLocation: 'middle', nameGap: 30 },
-          yAxis: { ...commonYAxis, type: 'log', name: 'CO2 Per Cápita (Ton)' },
+          xAxis: { ...commonXAxis, type: 'log', name: CARBONO_CHART_CONFIG.axes.wealthX, nameLocation: 'middle', nameGap: 30 },
+          yAxis: { ...commonYAxis, type: 'log', name: CARBONO_CHART_CONFIG.axes.perCapitaY },
           dataset: {
             source: data.map(d => [d.gdp_per_capita, d.co2_per_capita, d.population, d.country])
           },
@@ -168,7 +149,7 @@ export default function CarbonoScrollytelling() {
               large: true,
               largeThreshold: 2000,
               progressive: 400,
-              itemStyle: { color: '#10b981', opacity: 0.6, borderColor: '#047857', borderWidth: 1 },
+              itemStyle: { color: CARBONO_CHART_CONFIG.scatterStyle.color, opacity: 0.6, borderColor: CARBONO_CHART_CONFIG.scatterStyle.borderColor, borderWidth: 1 },
               encode: {
                 x: 0,
                 y: 1,

@@ -1,36 +1,36 @@
-import { modulo1Data as marcaMod1 } from './cursos/marca/modulo-1';
-import { modulo2Data as marcaMod2 } from './cursos/marca/modulo-2';
-import { modulo3Data as marcaMod3 } from './cursos/marca/modulo-3';
-import { modulo4Data as marcaMod4 } from './cursos/marca/modulo-4';
-import { modulo5Data as marcaMod5 } from './cursos/marca/modulo-5';
+import { modulo1Data as marcaMod1 } from './cursos/marca/modulo-1.js';
+import { modulo2Data as marcaMod2 } from './cursos/marca/modulo-2.js';
+import { modulo3Data as marcaMod3 } from './cursos/marca/modulo-3.js';
+import { modulo4Data as marcaMod4 } from './cursos/marca/modulo-4.js';
+import { modulo5Data as marcaMod5 } from './cursos/marca/modulo-5.js';
 
-import { modulo1Data as turismoMod1 } from './cursos/turismo-comunitario/modulo-1';
-import { modulo2Data as turismoMod2 } from './cursos/turismo-comunitario/modulo-2';
-import { modulo3Data as turismoMod3 } from './cursos/turismo-comunitario/modulo-3';
-import { modulo4Data as turismoMod4 } from './cursos/turismo-comunitario/modulo-4';
-import { modulo5Data as turismoMod5 } from './cursos/turismo-comunitario/modulo-5';
-import { modulo6Data as turismoMod6 } from './cursos/turismo-comunitario/modulo-6';
+import { modulo1Data as turismoMod1 } from './cursos/turismo-comunitario/modulo-1.js';
+import { modulo2Data as turismoMod2 } from './cursos/turismo-comunitario/modulo-2.js';
+import { modulo3Data as turismoMod3 } from './cursos/turismo-comunitario/modulo-3.js';
+import { modulo4Data as turismoMod4 } from './cursos/turismo-comunitario/modulo-4.js';
+import { modulo5Data as turismoMod5 } from './cursos/turismo-comunitario/modulo-5.js';
+import { modulo6Data as turismoMod6 } from './cursos/turismo-comunitario/modulo-6.js';
 
-import { modulo1Data as fotoMod1 } from './cursos/fotografia/modulo-1';
-import { modulo2Data as fotoMod2 } from './cursos/fotografia/modulo-2';
-import { modulo3Data as fotoMod3 } from './cursos/fotografia/modulo-3';
-import { modulo4Data as fotoMod4 } from './cursos/fotografia/modulo-4';
-import { modulo5Data as fotoMod5 } from './cursos/fotografia/modulo-5';
-import { modulo6Data as fotoMod6 } from './cursos/fotografia/modulo-6';
+import { modulo1Data as fotoMod1 } from './cursos/fotografia/modulo-1.js';
+import { modulo2Data as fotoMod2 } from './cursos/fotografia/modulo-2.js';
+import { modulo3Data as fotoMod3 } from './cursos/fotografia/modulo-3.js';
+import { modulo4Data as fotoMod4 } from './cursos/fotografia/modulo-4.js';
+import { modulo5Data as fotoMod5 } from './cursos/fotografia/modulo-5.js';
+import { modulo6Data as fotoMod6 } from './cursos/fotografia/modulo-6.js';
 
-import { modulo1Data as disenoMod1 } from './cursos/diseno-producto/modulo-1';
-import { modulo2Data as disenoMod2 } from './cursos/diseno-producto/modulo-2';
-import { modulo3Data as disenoMod3 } from './cursos/diseno-producto/modulo-3';
-import { modulo4Data as disenoMod4 } from './cursos/diseno-producto/modulo-4';
-import { modulo5Data as disenoMod5 } from './cursos/diseno-producto/modulo-5';
-import { modulo6Data as disenoMod6 } from './cursos/diseno-producto/modulo-6';
-import { modulo7Data as disenoMod7 } from './cursos/diseno-producto/modulo-7';
+import { modulo1Data as disenoMod1 } from './cursos/diseno-producto/modulo-1.js';
+import { modulo2Data as disenoMod2 } from './cursos/diseno-producto/modulo-2.js';
+import { modulo3Data as disenoMod3 } from './cursos/diseno-producto/modulo-3.js';
+import { modulo4Data as disenoMod4 } from './cursos/diseno-producto/modulo-4.js';
+import { modulo5Data as disenoMod5 } from './cursos/diseno-producto/modulo-5.js';
+import { modulo6Data as disenoMod6 } from './cursos/diseno-producto/modulo-6.js';
+import { modulo7Data as disenoMod7 } from './cursos/diseno-producto/modulo-7.js';
 
-import { modulo1Data as expMod1 } from './cursos/experiencias-privadas/modulo-1';
-import { modulo2Data as expMod2 } from './cursos/experiencias-privadas/modulo-2';
-import { modulo3Data as expMod3 } from './cursos/experiencias-privadas/modulo-3';
-import { modulo4Data as expMod4 } from './cursos/experiencias-privadas/modulo-4';
-import { modulo5Data as expMod5 } from './cursos/experiencias-privadas/modulo-5';
+import { modulo1Data as expMod1 } from './cursos/experiencias-privadas/modulo-1.js';
+import { modulo2Data as expMod2 } from './cursos/experiencias-privadas/modulo-2.js';
+import { modulo3Data as expMod3 } from './cursos/experiencias-privadas/modulo-3.js';
+import { modulo4Data as expMod4 } from './cursos/experiencias-privadas/modulo-4.js';
+import { modulo5Data as expMod5 } from './cursos/experiencias-privadas/modulo-5.js';
 
 export const dataRegistry = {
   'marca': {

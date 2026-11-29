@@ -3,6 +3,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import Scrollyteller from '../Scrollyteller';
 import EChartsCore from '../../EChartsCore';
 import TolimaMapWrapper from './TolimaMapWrapper';
+import { TOLIMA_CHART_SERIES } from '@/data/laboratorios/tolimaData';
 
 export default function TolimaScrollytelling({ narrativa }) {
   const [data, setData] = useState(null);
@@ -10,7 +11,7 @@ export default function TolimaScrollytelling({ narrativa }) {
 
   useEffect(() => {
     // Cargar los datos maestros oficiales
-    fetch('/data/PROSPERIDAD_MASTER_DATA_CULTURAT.json')
+    fetch('/data/tolima/prosperidad.json')
       .then(res => res.json())
       .then(d => setData(d))
       .catch(e => console.error("Error loading master data:", e));
@@ -38,12 +39,15 @@ export default function TolimaScrollytelling({ narrativa }) {
         splitLine: { lineStyle: { color: '#292524', type: 'dashed' } },
         axisLabel: { color: '#a8a29e', formatter: '{value} Ha' }
       },
-      series: [
-        { name: 'Bosque', type: 'line', stack: 'Total', areaStyle: {}, showSymbol: false, data: transicion_uso_suelo.map(d => d.Bosque), itemStyle: { color: '#22c55e' } },
-        { name: 'Matorral', type: 'line', stack: 'Total', areaStyle: {}, showSymbol: false, data: transicion_uso_suelo.map(d => d.Matorral), itemStyle: { color: '#f97316' } },
-        { name: 'Pastizal', type: 'line', stack: 'Total', areaStyle: {}, showSymbol: false, data: transicion_uso_suelo.map(d => d.Pastizal), itemStyle: { color: '#eab308' } },
-        { name: 'Agua', type: 'line', stack: 'Total', areaStyle: {}, showSymbol: false, data: transicion_uso_suelo.map(d => d.Agua), itemStyle: { color: '#3b82f6' } }
-      ]
+      series: TOLIMA_CHART_SERIES.lulc.map((s) => ({
+        name: s.name,
+        type: 'line',
+        stack: 'Total',
+        areaStyle: {},
+        showSymbol: false,
+        data: transicion_uso_suelo.map(d => d[s.dataKey]),
+        itemStyle: { color: s.color }
+      }))
     };
   };
 
@@ -81,20 +85,20 @@ export default function TolimaScrollytelling({ narrativa }) {
       ],
       series: [
         { 
-          name: 'Capacidad Stock', 
+          name: TOLIMA_CHART_SERIES.carbon.stock.name, 
           type: 'line', 
           yAxisIndex: 0,
           areaStyle: { opacity: 0.2 }, 
-          data: transicion_uso_suelo.map(d => d.Calculo_Stock_CO2e), 
-          itemStyle: { color: '#10b981' } 
+          data: transicion_uso_suelo.map(d => d[TOLIMA_CHART_SERIES.carbon.stock.dataKey]), 
+          itemStyle: { color: TOLIMA_CHART_SERIES.carbon.stock.color } 
         },
         { 
-          name: 'Posible Captura Anual', 
+          name: TOLIMA_CHART_SERIES.carbon.captura.name, 
           type: 'bar', 
           yAxisIndex: 1,
           barWidth: '40%',
-          data: transicion_uso_suelo.map(d => d.Calculo_Captura_Anual), 
-          itemStyle: { color: '#0ea5e9', borderRadius: [4, 4, 0, 0] } 
+          data: transicion_uso_suelo.map(d => d[TOLIMA_CHART_SERIES.carbon.captura.dataKey]), 
+          itemStyle: { color: TOLIMA_CHART_SERIES.carbon.captura.color, borderRadius: [4, 4, 0, 0] } 
         }
       ]
     };
@@ -127,11 +131,14 @@ export default function TolimaScrollytelling({ narrativa }) {
         splitLine: { lineStyle: { color: '#292524', type: 'dashed' } },
         axisLabel: { color: '#a8a29e' }
       },
-      series: [
-        { name: 'NDVI (Vigor)', type: 'line', showSymbol: false, data: monitoreo_salud_mensual.map(d => d.salud_vegetacion_ndvi), itemStyle: { color: '#4ade80' }, lineStyle: { width: 3 } },
-        { name: 'NDMI (Humedad)', type: 'line', showSymbol: false, data: monitoreo_salud_mensual.map(d => d.humedad_dosel_ndmi), itemStyle: { color: '#38bdf8' }, lineStyle: { width: 2 } },
-        { name: 'NDWI (Agua)', type: 'line', showSymbol: false, data: monitoreo_salud_mensual.map(d => d.indice_agua_ndwi), itemStyle: { color: '#60a5fa' }, lineStyle: { width: 2, type: 'dashed' } }
-      ]
+      series: TOLIMA_CHART_SERIES.health.map((s) => ({
+        name: s.name,
+        type: 'line',
+        showSymbol: false,
+        data: monitoreo_salud_mensual.map(d => d[s.dataKey]),
+        itemStyle: { color: s.color },
+        lineStyle: s.type ? { width: s.width, type: s.type } : { width: s.width }
+      }))
     };
   };
 

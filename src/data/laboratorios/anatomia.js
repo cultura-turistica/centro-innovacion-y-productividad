@@ -1,3 +1,9 @@
+export const HEADER_DATA = {
+  title: 'Anatomía del Turista',
+  description: 'Una radiografía interactiva del viajero colombiano en 2024. Basado en los hallazgos reales de la Encuesta de Turistas.',
+  cta: 'Interactúa con el cuerpo para explorar el diagnóstico.'
+};
+
 export const ANATOMY_DATA = {
   cabeza: {
     id: 'cabeza',
@@ -6,6 +12,9 @@ export const ANATOMY_DATA = {
     subtitle: '¿Cómo piensa, planifica y elige su destino?',
     iconName: 'Brain',
     colorTheme: 'purple',
+    themeHex: '#9333ea',
+    themeAccentClass: 'bg-purple-600',
+    positionClass: 'left-[50%] top-[6%]',
     coordinates: {
       desktop: { x: 50, y: 6 },
       mobile: { x: 50, y: 4 }
@@ -26,6 +35,9 @@ export const ANATOMY_DATA = {
     subtitle: '¿Qué hace latir el deseo de viajar?',
     iconName: 'Heart',
     colorTheme: 'red',
+    themeHex: '#dc2626',
+    themeAccentClass: 'bg-red-600',
+    positionClass: 'left-[50%] top-[30%]',
     coordinates: {
       desktop: { x: 50, y: 30 },
       mobile: { x: 50, y: 30 }
@@ -45,6 +57,9 @@ export const ANATOMY_DATA = {
     subtitle: '¿Hacia dónde dirige su mirada?',
     iconName: 'Eye',
     colorTheme: 'sky',
+    themeHex: '#0284c7',
+    themeAccentClass: 'bg-sky-600',
+    positionClass: 'left-[58%] top-[14%]',
     coordinates: {
       desktop: { x: 58, y: 14 },
       mobile: { x: 62, y: 14 }
@@ -63,6 +78,9 @@ export const ANATOMY_DATA = {
     subtitle: '¿Cómo se desplaza por el territorio?',
     iconName: 'Footprints',
     colorTheme: 'blue',
+    themeHex: '#2563eb',
+    themeAccentClass: 'bg-blue-600',
+    positionClass: 'left-[50%] top-[88%]',
     coordinates: {
       desktop: { x: 50, y: 88 },
       mobile: { x: 50, y: 88 }
@@ -82,6 +100,9 @@ export const ANATOMY_DATA = {
     subtitle: '¿Qué tan sensible es al entorno?',
     iconName: 'Leaf',
     colorTheme: 'emerald',
+    themeHex: '#059669',
+    themeAccentClass: 'bg-emerald-600',
+    positionClass: 'left-[25%] top-[45%]',
     coordinates: {
       desktop: { x: 25, y: 45 },
       mobile: { x: 22, y: 45 }
@@ -102,6 +123,9 @@ export const ANATOMY_DATA = {
     subtitle: '¿Cuál es su soporte socioeconómico?',
     iconName: 'Wallet',
     colorTheme: 'amber',
+    themeHex: '#d97706',
+    themeAccentClass: 'bg-amber-600',
+    positionClass: 'left-[35%] top-[62%]',
     coordinates: {
       desktop: { x: 35, y: 62 },
       mobile: { x: 32, y: 62 }
@@ -171,8 +195,10 @@ export const MATRIX_DATA = [
     altoIconName: "Smartphone",
     bajoIconName: "PhoneCall",
     altoValue: "36",
+    altoWidthClass: "w-[47.4%]",
     altoLabel: "Uso de Aplicaciones y OTA",
     bajoValue: "66",
+    bajoWidthClass: "w-[86.8%]",
     bajoLabel: "Reserva vía Teléfono o Chat",
     bajoBadge: null
   },
@@ -181,8 +207,10 @@ export const MATRIX_DATA = [
     altoIconName: "Plane",
     bajoIconName: "Bus",
     altoValue: "32",
+    altoWidthClass: "w-[69.6%]",
     altoLabel: "Viaja en transporte Aéreo",
     bajoValue: "36",
+    bajoWidthClass: "w-[78.3%]",
     bajoLabel: "Dependencia del Bus Intermunicipal",
     bajoBadge: "Crítica"
   },
@@ -191,8 +219,10 @@ export const MATRIX_DATA = [
     altoIconName: "Building",
     bajoIconName: "Home",
     altoValue: "64",
+    altoWidthClass: "w-[86.5%]",
     altoLabel: "Prefiere Hotelería Formal",
     bajoValue: "36",
+    bajoWidthClass: "w-[48.6%]",
     bajoLabel: "Alojamiento de Familiares y Amigos",
     bajoBadge: null
   },
@@ -201,8 +231,10 @@ export const MATRIX_DATA = [
     altoIconName: "ShieldCheck",
     bajoIconName: "AlertCircle",
     altoValue: "57",
+    altoWidthClass: "w-[85.1%]",
     altoLabel: "Exige iniciativas demostrables",
     bajoValue: "36",
+    bajoWidthClass: "w-[53.7%]",
     bajoLabel: "La tiene en consideración",
     bajoBadge: null
   }

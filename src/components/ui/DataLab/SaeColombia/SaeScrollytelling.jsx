@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import * as echarts from 'echarts';
-import * as topojson from 'topojson-client';
+import { loadAndRegisterColombiaMap } from '@/lib/geoColombia';
 import EChartsCore from '../../EChartsCore';
 import { SAE_NARRATIVA } from '../../../../data/laboratorios/sae';
 
@@ -36,17 +36,12 @@ export default function SaeScrollytelling() {
     return () => observer.disconnect();
   }, []);
 
-  // Carga asíncrona de datos y registro de mapa TopoJSON
+  // Carga asíncrona de datos y registro de mapa TopoJSON compartido
   useEffect(() => {
     Promise.all([
       fetch('/data/sae/dataset.json').then(res => res.json()),
-      fetch('/data/sae/co-all.topo.json').then(res => res.json())
-    ]).then(([dataset, topoJsonData]) => {
-      const objectKey = Object.keys(topoJsonData.objects)[0];
-      const geoJsonData = topojson.feature(topoJsonData, topoJsonData.objects[objectKey]);
-      
-      // ECharts v5 soporta TopoJSON nativamente al registrar el mapa
-      echarts.registerMap('colombia', geoJsonData);
+      loadAndRegisterColombiaMap(echarts)
+    ]).then(([dataset]) => {
       setColombiaData(dataset);
       setIsDataLoaded(true);
     }).catch(err => console.error("Error cargando datos SAE:", err));

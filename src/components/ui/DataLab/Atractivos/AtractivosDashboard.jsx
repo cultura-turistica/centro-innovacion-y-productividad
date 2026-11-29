@@ -1,7 +1,6 @@
 "use client";
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import * as echarts from 'echarts';
-import * as topojson from 'topojson-client';
 import { 
   X, 
   Map as MapIcon, 
@@ -14,6 +13,7 @@ import {
   CheckCircle,
   HelpCircle
 } from 'lucide-react';
+import { DEPARTAMENTO_CENTROIDS, loadAndRegisterColombiaMap } from '@/lib/geoColombia';
 import EChartsCore from '../../EChartsCore';
 import FichaTecnicaViewer from '../../conocimiento/FichaTecnicaViewer';
 
@@ -29,76 +29,12 @@ export default function AtractivosDashboard({ data, onSwitchToStory }) {
 
   const chartRef = useRef(null);
 
-  // Diccionario de centroides departamentales para zoom inteligente
-  const DEPARTAMENTO_CENTROIDS = useMemo(() => ({
-    'ANTIOQUIA': [-75.404, 6.741],
-    'ATLÁNTICO': [-75.018, 10.94],
-    'BOGOTÁ D.C.': [-74.159, 4.396],
-    'BOLÍVAR': [-74.163, 7.951],
-    'BOYACÁ': [-72.777, 5.671],
-    'CALDAS': [-75.412, 5.325],
-    'CAQUETÁ': [-74.058, 0.879],
-    'CASANARE': [-71.816, 5.309],
-    'CAUCA': [-76.974, 2.707],
-    'CESAR': [-73.503, 10.038],
-    'CHOCÓ': [-76.797, 5.497],
-    'CÓRDOBA': [-75.741, 8.509],
-    'CUNDINAMARCA': [-74.411, 5.084],
-    'GUANÍA': [-69.163, 2.642],
-    'GUAVIARE': [-72.204, 1.92],
-    'HUILA': [-75.779, 2.254],
-    'LA GUAJIRA': [-72.511, 11.434],
-    'MAGDALENA': [-74.185, 10.517],
-    'META': [-72.519, 3.505],
-    'NARIÑO': [-78.0, 1.723],
-    'NORTE DE SANTANDER': [-72.84, 8.136],
-    'PUTUMAYO': [-76.227, 0.715],
-    'QUINDÍO': [-75.715, 4.467],
-    'RISARALDA': [-75.955, 5.016],
-    'ARCHIPIÉLAGO DE SAN ANDRÉS PROVIDENCIA Y SANTA CATALINA': [-81.707, 12.55],
-    'SANTANDER': [-73.336, 6.698],
-    'SUCRE': [-74.924, 8.69],
-    'TOLIMA': [-75.22, 4.175],
-    'VALLE DEL CAUCA': [-76.587, 3.736],
-    'VAUPÉS': [-70.701, 0.832],
-    'VICHADA': [-69.467, 4.695],
-    'AMAZONAS': [-71.417, -1.224],
-    'ARAUCA': [-70.797, 6.652]
-  }), []);
-
-  // 1. Cargar TopoJSON oficial de Colombia (WGS84) y registrar mapa con nombres exactos
+  // 1. Cargar TopoJSON oficial de Colombia (WGS84) y registrar mapa con nombres normalizados
   useEffect(() => {
-    fetch('/data/sae/co-all.topo.json')
-      .then(res => res.json())
-      .then(topoData => {
-        const objectKey = Object.keys(topoData.objects)[0];
-        const geoJsonData = topojson.feature(topoData, topoData.objects[objectKey]);
-
-        const cleanStr = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z]/g, '');
-
-        geoJsonData.features.forEach(f => {
-          const tName = f.properties.name || (f.id === 'CO.3653' ? 'Isla Malpelo' : '');
-          const tKey = cleanStr(tName);
-          
-          let matched = null;
-          if (tKey.includes('BOGOTA')) matched = 'BOGOTÁ D.C.';
-          else if (tKey.includes('ANDRES')) matched = 'ARCHIPIÉLAGO DE SAN ANDRÉS PROVIDENCIA Y SANTA CATALINA';
-          else if (tKey.includes('GUAINIA')) matched = 'GUANÍA';
-          else {
-            matched = Object.keys(DEPARTAMENTO_CENTROIDS).find(d => cleanStr(d) === tKey);
-          }
-          if (matched) {
-            f.properties.name = matched;
-          } else {
-            f.properties.name = tName || 'Isla Malpelo';
-          }
-        });
-
-        echarts.registerMap('colombia', geoJsonData);
-        setMapRegistered(true);
-      })
+    loadAndRegisterColombiaMap(echarts, { normalizeNames: true })
+      .then(() => setMapRegistered(true))
       .catch(err => console.error("Error al cargar TopoJSON departamental:", err));
-  }, [DEPARTAMENTO_CENTROIDS]);
+  }, []);
 
   // 2. Extracción dinámica de Departamentos y Ciudades
   const departamentos = useMemo(() => {

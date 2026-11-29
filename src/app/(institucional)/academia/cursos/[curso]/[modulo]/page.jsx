@@ -170,6 +170,24 @@ export default async function DynamicModulePage({ params }) {
         <MentorGuide data={moduloData.content.mentor} themeColor={themeColor} />
       )}
 
+      {moduloData.content?.sections?.length > 0 && (
+        <section className="max-w-5xl mx-auto my-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+          {moduloData.content.sections.map((section, idx) => (
+            <div
+              key={section.title || idx}
+              className="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-sm"
+            >
+              <h3 className="text-xl font-black text-slate-900 mb-3">
+                {section.title}
+              </h3>
+              <p className="text-slate-600 leading-relaxed">
+                {section.content}
+              </p>
+            </div>
+          ))}
+        </section>
+      )}
+
       {moduloData.content?.comparisonData && (
         <ComparisonCards data={moduloData.content.comparisonData} />
       )}

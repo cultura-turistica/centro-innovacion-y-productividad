@@ -15,19 +15,27 @@ const THEME_COLORS = {
   amber: 'text-amber-600 bg-amber-100 ring-amber-300',
 };
 
+// Posicionamiento responsivo en clases estáticas Tailwind (100% escaneables por Tailwind v4)
+const NODE_POSITIONS = {
+  cabeza: 'left-1/2 top-[6%]',
+  corazon: 'left-1/2 top-[30%]',
+  ojos: 'left-[58%] top-[14%]',
+  piernas: 'left-1/2 top-[88%]',
+  piel: 'left-[25%] top-[45%]',
+  bolsillo: 'left-[35%] top-[62%]',
+};
+
 export default function AnatomyNode({ node, isActive, onClick }) {
   const Icon = ICON_MAP[node.iconName] || Brain;
   const themeClasses = THEME_COLORS[node.colorTheme] || THEME_COLORS.purple;
-  
-  // Calculate positioning
-  const left = `${node.coordinates.desktop.x}%`;
-  const top = `${node.coordinates.desktop.y}%`;
+  const positionClasses = NODE_POSITIONS[node.id] || node.positionClass || 'left-1/2 top-1/2';
 
   return (
     <button
+      type="button"
+      aria-pressed={isActive}
       onClick={onClick}
-      className={`absolute flex flex-col items-center justify-center transform -translate-x-1/2 -translate-y-1/2 group z-20 cursor-pointer transition-all duration-300 ${isActive ? 'scale-110 z-30' : 'hover:scale-110'}`}
-      style={{ left, top }}
+      className={`absolute flex flex-col items-center justify-center -translate-x-1/2 -translate-y-1/2 group z-20 cursor-pointer transition-all duration-300 ${positionClasses} ${isActive ? 'scale-110 z-30' : 'hover:scale-110'}`}
       aria-label={`Seleccionar ${node.bodyPart}`}
     >
       {/* Etiqueta flotante superior */}
