@@ -56,7 +56,19 @@ import ValueFormulaBuilder from '@/components/ui/interactivos/ValueFormulaBuilde
 import { dataRegistry } from '@/data/moduleRegistry';
 import { getCourseConfig } from '@/data/courseRegistry';
 
-// SEO Metadatos Dinámicos
+// Helpers para resolver títulos y descripciones temáticas reales de cada cápsula
+function resolveModuleSeo(moduloData, modulo) {
+  const headerObj = moduloData.header || moduloData.photoHeader || {};
+  const rawTitle =
+    headerObj.title ||
+    [headerObj.titlePart1, headerObj.titlePart2].filter(Boolean).join(' ').replace(/\s+/g, ' ') ||
+    `Módulo ${modulo.split('-')[1]}`;
+  const cleanTitle = rawTitle.replace(/^Módulo\s+\d+\s*:\s*/i, '').trim();
+  const rawDesc = (headerObj.description || '').replace(/<[^>]*>?/gm, '').replace(/\s+/g, ' ').trim();
+  return { rawTitle, cleanTitle, rawDesc };
+}
+
+// SEO Metadatos Dinámicos Orientados a Búsqueda Estudiantil
 export async function generateMetadata({ params }) {
   const { curso, modulo } = await params;
   const courseData = dataRegistry[curso];
@@ -67,11 +79,30 @@ export async function generateMetadata({ params }) {
   
   const moduloData = courseData[modulo];
   const config = getCourseConfig(curso);
-  const moduleTitle = moduloData.header?.title || `Módulo ${modulo.split('-')[1]}`;
+  const { cleanTitle, rawDesc } = resolveModuleSeo(moduloData, modulo);
+  const canonicalUrl = `https://cip.cultura-t.com/academia/cursos/${curso}/${modulo}`;
+  const seoTitle = `${cleanTitle} — ${config.title}`;
+  const seoDescription = rawDesc || `Cápsula práctica sobre ${cleanTitle} del curso ${config.title} para estudiantes y gestores turísticos en Colombia.`;
   
   return {
-    title: `${moduleTitle} | ${config.title} - CIP Next`,
-    description: moduloData.header?.description?.replace(/<[^>]*>?/gm, '') || `Estudia el ${moduleTitle} del curso ${config.title}.`
+    title: seoTitle,
+    description: seoDescription,
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      title: `${seoTitle} | CIP Cultura T`,
+      description: seoDescription,
+      url: canonicalUrl,
+      siteName: 'Centro de Innovación y Productividad Cultura T',
+      locale: 'es_CO',
+      type: 'article',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${seoTitle} | CIP Cultura T`,
+      description: seoDescription,
+    },
   };
 }
 
@@ -103,14 +134,55 @@ export default async function DynamicModulePage({ params }) {
 
   const themeColor = config.themeColor || "#e11d48";
   const courseTitle = config.title || curso.replace(/-/g, ' ').toUpperCase();
+  const { cleanTitle, rawDesc } = resolveModuleSeo(moduloData, modulo);
+  const canonicalUrl = `https://cip.cultura-t.com/academia/cursos/${curso}/${modulo}`;
+
+  const moduleJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'LearningResource',
+        name: cleanTitle,
+        description: rawDesc || `Cápsula formativa sobre ${cleanTitle} del curso ${courseTitle}.`,
+        url: canonicalUrl,
+        inLanguage: 'es-CO',
+        learningResourceType: 'Interactive Module',
+        educationalLevel: 'Formación Continua en Turismo y Desarrollo Territorial',
+        isAccessibleForFree: true,
+        isPartOf: {
+          '@type': 'Course',
+          name: courseTitle,
+          url: `https://cip.cultura-t.com/academia/cursos/${curso}`,
+          provider: {
+            '@type': 'EducationalOrganization',
+            name: 'Centro de Innovación y Productividad Cultura T',
+            url: 'https://cip.cultura-t.com',
+          },
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://cip.cultura-t.com' },
+          { '@type': 'ListItem', position: 2, name: 'Academia', item: 'https://cip.cultura-t.com/academia' },
+          { '@type': 'ListItem', position: 3, name: courseTitle, item: `https://cip.cultura-t.com/academia/cursos/${curso}` },
+          { '@type': 'ListItem', position: 4, name: cleanTitle, item: canonicalUrl },
+        ],
+      },
+    ],
+  };
 
   return (
     <CourseModuleLayout 
       breadcrumbCourseTitle={courseTitle}
       breadcrumbCourseUrl={`/academia/cursos/${curso}`}
-      moduleTitle={moduloData.header?.title || `Módulo ${moduloNumber}`}
+      moduleTitle={cleanTitle}
       themeColor={themeColor}
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(moduleJsonLd) }}
+      />
       {/* 1. Header (Resolviendo colisión ModuleHero vs PhotoHero explícitamente sin duck-typing de JSON) */}
       {moduloData.photoHeader && (
         <PhotoHero data={moduloData.photoHeader} themeColor={themeColor} />

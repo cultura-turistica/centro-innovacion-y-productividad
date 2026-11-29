@@ -20,7 +20,7 @@ export async function generateMetadata({ params }) {
   const coverImage = syllabusData?.sidebar?.video?.coverImage || '/assets/images/portada_propuesta.webp';
 
   return {
-    title: `${config.title} | CIP`,
+    title: config.title,
     description: config.description,
     alternates: {
       canonical: `https://cip.cultura-t.com/academia/cursos/${curso}`,

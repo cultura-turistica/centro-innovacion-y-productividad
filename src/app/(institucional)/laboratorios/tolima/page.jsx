@@ -3,8 +3,19 @@ import { NARRATIVA } from '@/data/laboratorios/tolimaData';
 import TolimaScrollytelling from '@/components/ui/DataLab/Tolima/TolimaScrollytelling';
 
 export const metadata = {
-  title: 'Conservación Ecosistémica Tolima | Laboratorio de Datos',
-  description: 'Monitoreo satelital mensual y preservación del Bosque Seco Tropical evaluando la resiliencia ante la ganadería adaptativa.',
+  title: 'Conservación del Bosque Seco Tropical y Ganadería Regenerativa en Tolima',
+  description: 'Monitoreo satelital NDVI mensual y evaluación ecológica de conservación del Bosque Seco Tropical frente a ganadería adaptativa en La Prosperidad (Tolima, Colombia).',
+  alternates: {
+    canonical: 'https://cip.cultura-t.com/laboratorios/tolima',
+  },
+  openGraph: {
+    title: 'Conservación del Bosque Seco Tropical en Tolima | DataLab CIP',
+    description: 'Monitoreo satelital mensual y preservación del Bosque Seco Tropical en Colombia.',
+    url: 'https://cip.cultura-t.com/laboratorios/tolima',
+    siteName: 'Centro de Innovación y Productividad Cultura T',
+    locale: 'es_CO',
+    type: 'article',
+  },
 };
 
 export default function TolimaLabPage() {

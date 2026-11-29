@@ -9,8 +9,15 @@ export async function generateMetadata({ params }) {
   if (!config) return { title: 'Certificación no encontrada' };
   
   return {
-    title: `Certificación: ${config.title} | CIP Next`,
-    description: `Obtén tu certificado oficial del curso ${config.title}.`
+    title: `Certificación Oficial: ${config.title}`,
+    description: `Evaluación y emisión de certificado verificable del curso ${config.title} en el Centro de Innovación y Productividad Cultura T.`,
+    alternates: {
+      canonical: `https://cip.cultura-t.com/academia/cursos/${curso}/certificacion`,
+    },
+    robots: {
+      index: false,
+      follow: true,
+    },
   };
 }
 

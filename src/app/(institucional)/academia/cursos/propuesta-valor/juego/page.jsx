@@ -3,7 +3,7 @@ import { COURSE_VIDEOS, toSchemaVideoObjects } from '@/config/site';
 import PropuestaValorGame from '@/components/ui/Academia/PropuestaValor/PropuestaValorGame';
 
 export const metadata = {
-  title: 'Juego Interactivo: Diseñando la Propuesta de Valor | CIP',
+  title: 'Juego Interactivo: Diseñando la Propuesta de Valor en Turismo',
   description: 'Aprende jugando con la metodología oficial de Alexander Osterwalder (Strategyzer). Descubre los trabajos y dolores del cliente, diseña los 3 encajes, experimenta sin quebrar y pivotea tu modelo de negocio en turismo y cultura. Curso 100% certificable.',
   alternates: {
     canonical: 'https://cip.cultura-t.com/academia/cursos/propuesta-valor/juego',

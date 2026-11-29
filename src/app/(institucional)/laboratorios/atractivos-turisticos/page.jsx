@@ -5,30 +5,52 @@ import AtractivosNoSSRWrapper from '@/components/ui/DataLab/Atractivos/Atractivo
 import { ATRACTIVOS_HERO_DATA } from '@/data/laboratorios/atractivos';
 
 export const metadata = {
-  title: 'Inventario Turístico de Colombia | DataLab Cultura T',
-  description: 'Evaluación y análisis de 8,345 registros del Inventario Turístico de Colombia bajo la metodología oficial MinCIT 2020.',
+  title: 'Inventario de Atractivos Turísticos de Colombia (Metodología MinCIT)',
+  description: 'Atlas interactivo y evaluación analítica de 8.345 atractivos del Inventario Turístico de Colombia bajo la metodología oficial del Ministerio de Comercio, Industria y Turismo (MinCIT).',
+  alternates: {
+    canonical: 'https://cip.cultura-t.com/laboratorios/atractivos-turisticos',
+  },
   openGraph: {
-    title: 'Inventario Turístico de Colombia | DataLab Cultura T',
-    description: 'Evaluación y análisis de 8,345 registros del Inventario Turístico de Colombia bajo la metodología oficial MinCIT 2020.',
+    title: 'Inventario de Atractivos Turísticos de Colombia | DataLab CIP',
+    description: 'Evaluación y análisis espacial de 8.345 registros del Inventario Turístico de Colombia bajo la metodología oficial MinCIT.',
     url: 'https://cip.cultura-t.com/laboratorios/atractivos-turisticos',
     siteName: 'Centro de Innovación y Productividad Cultura T',
     locale: 'es_CO',
     type: 'article',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Inventario de Atractivos Turísticos de Colombia | DataLab CIP',
+    description: 'Análisis espacial de 8.345 atractivos culturales y naturales bajo metodología MinCIT.',
   },
 };
 
 export default function AtractivosTuristicosPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'ResearchProject',
-    name: 'Inventario Turístico de Colombia',
-    description: ATRACTIVOS_HERO_DATA.subtitle,
-    url: 'https://cip.cultura-t.com/laboratorios/atractivos-turisticos',
-    parentOrganization: {
-      '@type': 'ResearchOrganization',
-      name: 'Centro de Innovación y Productividad Cultura T',
-      url: 'https://cip.cultura-t.com'
-    }
+    '@graph': [
+      {
+        '@type': 'Dataset',
+        name: 'Evaluación Espacial del Inventario de Atractivos Turísticos de Colombia (MinCIT)',
+        description: ATRACTIVOS_HERO_DATA.subtitle,
+        url: 'https://cip.cultura-t.com/laboratorios/atractivos-turisticos',
+        inLanguage: 'es-CO',
+        isAccessibleForFree: true,
+        creator: {
+          '@type': 'ResearchOrganization',
+          name: 'Centro de Innovación y Productividad Cultura T',
+          url: 'https://cip.cultura-t.com',
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://cip.cultura-t.com' },
+          { '@type': 'ListItem', position: 2, name: 'Laboratorio de Datos', item: 'https://cip.cultura-t.com/laboratorio' },
+          { '@type': 'ListItem', position: 3, name: 'Inventario Turístico de Colombia', item: 'https://cip.cultura-t.com/laboratorios/atractivos-turisticos' },
+        ],
+      },
+    ],
   };
 
   return (
@@ -87,6 +109,16 @@ export default function AtractivosTuristicosPage() {
 
       {/* ISLA DINÁMICA DE CLIENTE (DATA STORY + ATLAS EXPLORATORIO) */}
       <AtractivosNoSSRWrapper />
+
+      <section aria-label="Marco metodológico del inventario turístico" className="max-w-5xl mx-auto px-4 md:px-8 mt-14 pt-10 border-t border-slate-200 text-slate-600 text-sm leading-relaxed space-y-4">
+        <h2 className="text-lg font-bold text-slate-900">Metodología de Valoración de Atractivos Turísticos en Colombia (MinCIT)</h2>
+        <p>
+          La elaboración del <strong>Inventario de Atractivos Turísticos</strong> constituye el instrumento técnico oficial del <strong>Ministerio de Comercio, Industria y Turismo (MinCIT)</strong> para identificar, clasificar y puntuar el patrimonio cultural (material, inmaterial, festividades y grupos de especial interés) y los sitios naturales de los municipios colombianos según sus criterios de <strong>calidad y significado</strong> (local, regional, nacional o internacional).
+        </p>
+        <p>
+          Este laboratorio georreferencia y audita <strong>8.345 registros departamentales y municipales</strong>, facilitando a estudiantes de turismo, investigadores, consultores de ordenamiento territorial y alcaldías analizar la concentración geográfica de recursos turísticos, brechas de conectividad y potencialidades para estructurar rutas y productos turísticos competitivos.
+        </p>
+      </section>
     </main>
   );
 }

@@ -4,8 +4,19 @@ import { CARBONO_HERO_DATA, CARBONO_TRANSPARENCIA_DATA, CARBONO_SANDBOX_DATA } f
 import CarbonoNoSSRWrapper from '@/components/ui/DataLab/Carbono/CarbonoNoSSRWrapper';
 
 export const metadata = {
-  title: `${CARBONO_HERO_DATA.title} | CIP`,
-  description: CARBONO_HERO_DATA.description,
+  title: 'Emisiones de Carbono y Desigualdad Climática Global (CO2 vs CH4)',
+  description: CARBONO_HERO_DATA.description.replace(/\*\*/g, ''),
+  alternates: {
+    canonical: 'https://cip.cultura-t.com/laboratorios/carbono',
+  },
+  openGraph: {
+    title: 'Carbono y Clase: Desigualdad Climática Global | DataLab CIP',
+    description: 'Auditoría interactiva sobre emisiones históricas de CO2, metano (CH4) y huella per cápita global.',
+    url: 'https://cip.cultura-t.com/laboratorios/carbono',
+    siteName: 'Centro de Innovación y Productividad Cultura T',
+    locale: 'es_CO',
+    type: 'article',
+  },
 };
 
 // Helper for bold text

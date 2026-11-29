@@ -73,12 +73,14 @@ export default function CourseSyllabusLayout({ data, themeColor = "#10b981", the
                 <div className="w-16 h-1 rounded-full mb-8" style={{ backgroundColor: themeColor }}></div>
 
                 <div className="space-y-6">
-                  {(syllabus || data.modules || []).map((modulo, index) => (
+                  {(syllabus || data.modules || []).map((modulo, index) => {
+                    const moduleHref = modulo.url || (baseUrl ? `${baseUrl}/${modulo.path}` : `/academia/cursos/turismo-comunitario/${modulo.path}`);
+                    return (
                     <div key={index} className="group flex gap-4 md:gap-6 relative">
                       <div className="flex flex-col items-center">
                         <div
-                          className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-white shadow-md z-10 ${modulo.status === 'locked' ? 'bg-slate-400' : ''}`}
-                          style={modulo.status === 'locked' ? undefined : { backgroundColor: themeColor }}
+                          className="w-10 h-10 rounded-full flex items-center justify-center font-bold text-white shadow-md z-10"
+                          style={{ backgroundColor: themeColor }}
                         >
                           {index + 1}
                         </div>
@@ -89,21 +91,15 @@ export default function CourseSyllabusLayout({ data, themeColor = "#10b981", the
 
                       <div className="flex-1 pb-8">
                         <div className="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 group-hover:shadow-md transition-shadow relative overflow-hidden">
-                          {modulo.status === 'locked' && (
-                            <div className="absolute inset-0 bg-slate-50/80 backdrop-blur-[1px] z-10 flex items-center justify-center">
-                              <div className="bg-white px-4 py-2 rounded-full text-slate-500 font-bold text-sm shadow-sm flex items-center gap-2">
-                                <Lock size={16} /> Módulo Bloqueado
-                              </div>
-                            </div>
-                          )}
-
                           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                             <div>
                               <span className="text-xs font-bold uppercase tracking-wider mb-1 block" style={{ color: themeColor }}>
                                 {modulo.module || `Módulo ${modulo.id}`}
                               </span>
                               <h3 className="text-lg font-bold text-slate-800 mb-2 group-hover:text-slate-900">
-                                {modulo.title}
+                                <Link href={moduleHref} className="hover:underline focus:outline-none focus:underline">
+                                  {modulo.title}
+                                </Link>
                               </h3>
                               <p className="text-slate-600 text-sm leading-relaxed max-w-2xl">
                                 {modulo.description}
@@ -112,25 +108,25 @@ export default function CourseSyllabusLayout({ data, themeColor = "#10b981", the
 
                             <div className="flex items-center gap-4">
                               <div className="flex items-center gap-1.5 text-sm font-semibold text-slate-400 bg-slate-50 px-3 py-1.5 rounded-full">
-                                <Clock size={14} />
+                                <Clock size={14} aria-hidden="true" />
                                 {modulo.time || modulo.duration}
                               </div>
 
-                              {modulo.status !== 'locked' && (
-                                <Link
-                                  href={modulo.url || (baseUrl ? `${baseUrl}/${modulo.path}` : `/academia/cursos/turismo-comunitario/${modulo.path}`)}
-                                  className="w-10 h-10 rounded-full flex items-center justify-center text-white shadow-sm hover:shadow-md transition-all hover:scale-105"
-                                  style={{ backgroundColor: themeColor }}
-                                >
-                                  <PlayCircle size={20} />
-                                </Link>
-                              )}
+                              <Link
+                                href={moduleHref}
+                                aria-label={`Estudiar módulo: ${modulo.title}`}
+                                className="w-10 h-10 rounded-full flex items-center justify-center text-white shadow-sm hover:shadow-md transition-all hover:scale-105 shrink-0"
+                                style={{ backgroundColor: themeColor }}
+                              >
+                                <PlayCircle size={20} aria-hidden="true" />
+                              </Link>
                             </div>
                           </div>
                         </div>
                       </div>
                     </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             </div>

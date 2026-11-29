@@ -13,7 +13,8 @@ export const LAB_CATALOG_DATA = {
       category: "Economía y Tecnología",
       desc: "Investigación econométrica sobre 482.348 procesos en SECOP II (2021–2026). Análisis de competencia, deserción y concentración en administraciones municipales.",
       action: "Ver Investigación",
-      href: "/laboratorios/auditoria-secop"
+      href: "/laboratorios/auditoria-secop",
+      updatedAt: "2026-11-28"
     },
     {
       status: "Explorar",
@@ -22,7 +23,8 @@ export const LAB_CATALOG_DATA = {
       category: "Desarrollo Social y Territorio",
       desc: "Análisis demográfico y de comportamiento del turista en Colombia, extraído del estudio oficial de Fontur y MinComercio.",
       action: "Ver Investigación",
-      href: "/laboratorios/anatomia-del-turista"
+      href: "/laboratorios/anatomia-del-turista",
+      updatedAt: "2026-10-15"
     },
     {
       status: "Explorar",
@@ -31,7 +33,8 @@ export const LAB_CATALOG_DATA = {
       category: "Desarrollo Social y Territorio",
       desc: "Cruzamos microdatos del DANE con pixeles satelitales empíricos para inferir bayesianamente las vulnerabilidades del territorio a nivel municipal.",
       action: "Ver Investigación",
-      href: "/laboratorios/sae-colombia"
+      href: "/laboratorios/sae-colombia",
+      updatedAt: "2026-10-20"
     },
     {
       status: "Explorar",
@@ -40,7 +43,8 @@ export const LAB_CATALOG_DATA = {
       category: "Desarrollo Social y Territorio",
       desc: "Caso de estudio y evaluación analítica sobre 8,345 registros del Inventario Turístico de Colombia bajo la metodología oficial MinCIT 2020.",
       action: "Ver Investigación",
-      href: "/laboratorios/atractivos-turisticos"
+      href: "/laboratorios/atractivos-turisticos",
+      updatedAt: "2026-10-25"
     },
     {
       status: "En Desarrollo",
@@ -57,7 +61,8 @@ export const LAB_CATALOG_DATA = {
       category: "Sostenibilidad y Medio Ambiente",
       desc: "Monitoreo satelital mensual y preservación del Bosque Seco Tropical evaluando la resiliencia ante la ganadería adaptativa.",
       action: "Ver Investigación",
-      href: "/laboratorios/tolima"
+      href: "/laboratorios/tolima",
+      updatedAt: "2026-10-18"
     },
     {
       status: "Explorar",
@@ -66,7 +71,8 @@ export const LAB_CATALOG_DATA = {
       category: "Sostenibilidad y Medio Ambiente",
       desc: "Auditoría macroeconómica sobre la hegemonía global de emisiones. Una disección visual de la deuda climática, el calentamiento (CO2 vs CH4), y la brutal desigualdad estructural 'Per Cápita'.",
       action: "Ver Investigación",
-      href: "/laboratorios/carbono"
+      href: "/laboratorios/carbono",
+      updatedAt: "2026-10-22"
     },
     {
       status: "En Desarrollo",

@@ -7,12 +7,20 @@ import FichaTecnicaViewer from '@/components/ui/conocimiento/FichaTecnicaViewer'
 import TerritorialMapWrapper from '@/components/ui/conocimiento/TerritorialMapWrapper';
 import { X } from 'lucide-react';
 
+const INITIAL_PROYECTOS = Object.values(registroIdi).filter(item => item.tipoIDI === 'i');
+const INITIAL_CATEGORIES = [
+  'Todos',
+  ...Array.from(
+    new Set(INITIAL_PROYECTOS.map(p => p.fichaTecnica?.Sector).filter(Boolean))
+  ),
+];
+
 export default function ProyectosHubPage() {
-  const [proyectos, setProyectos] = useState([]);
+  const [proyectos] = useState(INITIAL_PROYECTOS);
   const [activeRegionId, setActiveRegionId] = useState(null);
   const [activeCategory, setActiveCategory] = useState('Todos');
   const [searchQuery, setSearchQuery] = useState('');
-  const [categories, setCategories] = useState([]);
+  const [categories] = useState(INITIAL_CATEGORIES);
   
   // Estado para el Modal nativo (<dialog>)
   const [selectedProject, setSelectedProject] = useState(null);
@@ -30,21 +38,6 @@ export default function ProyectosHubPage() {
       dialog.close();
     }
   }, [selectedProject]);
-
-  useEffect(() => {
-    // Filtrar solo los proyectos tipo 'i'
-    const projList = Object.values(registroIdi).filter(item => item.tipoIDI === 'i');
-    setProyectos(projList);
-
-    // Extraer categorías únicas
-    const cats = new Set();
-    projList.forEach(p => {
-      if (p.fichaTecnica?.Sector) {
-        cats.add(p.fichaTecnica.Sector);
-      }
-    });
-    setCategories(['Todos', ...Array.from(cats)]);
-  }, []);
 
   const handleRegionClick = React.useCallback((regionId) => {
     setActiveRegionId(regionId);
