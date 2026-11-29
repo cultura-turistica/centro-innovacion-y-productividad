@@ -112,6 +112,7 @@ modern-web-guidance/
 **/MEMORY_STATE.md
 public/assets/certificados/
 !functions/assets/*.pdf
+!functions/pnpm-workspace.yaml
 !public/assets/docs/*.xlsx
 
 
