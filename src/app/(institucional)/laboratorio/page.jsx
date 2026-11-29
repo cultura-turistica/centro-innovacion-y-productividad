@@ -5,6 +5,27 @@ import BrowserWarningBanner from '@/components/BrowserWarningBanner';
 import { ChevronRight } from 'lucide-react';
 import { LAB_CATALOG_DATA } from '@/data/laboratorios/catalogoData';
 
+export const metadata = {
+  title: 'DataLab: Inteligencia de Datos Territoriales',
+  description: 'Laboratorios de investigación aplicada, modelación econométrica, analítica territorial y herramientas abiertas para el turismo y la productividad.',
+  alternates: {
+    canonical: 'https://cip.cultura-t.com/laboratorio',
+  },
+  openGraph: {
+    title: 'DataLab: Inteligencia de Datos Territoriales | CIP',
+    description: 'Laboratorios de datos abiertos, modelos espaciales e inferencia territorial para el desarrollo regional.',
+    url: 'https://cip.cultura-t.com/laboratorio',
+    siteName: 'Centro de Innovación y Productividad Cultura T',
+    locale: 'es_CO',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'DataLab: Inteligencia de Datos Territoriales | CIP',
+    description: 'Laboratorios de investigación aplicada y datos territoriales.',
+  },
+};
+
 export default function LaboratorioPage() {
   const { header, researches } = LAB_CATALOG_DATA;
 

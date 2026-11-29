@@ -20,7 +20,7 @@ export const modulo6Data = {
   audioPodcast: {
     title: "El Presupuesto y las Utilidades",
     subtitle: "Audio Instructor",
-    audioSrc: "/assets/audios/Modulo1-A3.wav",
+    audioSrc: "/assets/audios/Modulo1-A3.m4a",
     transcript: `
       <p>Para terminar, vamos a ver cómo funciona el tema financiero en estos modelos organizativos. Cuando un proyecto comunitario genera utilidades, el objetivo de esos excedentes va más allá del beneficio individual.</p>
       <br />

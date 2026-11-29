@@ -1,9 +1,29 @@
 import React from 'react';
-import Navbar from '@/components/layout/Navbar';
 import CourseCatalog from '@/components/academia/CourseCatalog';
 import { ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import { catalogoData } from '@/data/cursos/catalogo';
+
+export const metadata = {
+  title: 'Academia de Innovación Turística',
+  description: 'Cursos formativos, metodologías prácticas y simuladores interactivos para el desarrollo de competencias turísticas y productivas en Colombia.',
+  alternates: {
+    canonical: 'https://cip.cultura-t.com/academia',
+  },
+  openGraph: {
+    title: 'Academia de Innovación Turística | CIP',
+    description: 'Cursos formativos y metodologías prácticas para el turismo sostenible y la productividad regional.',
+    url: 'https://cip.cultura-t.com/academia',
+    siteName: 'Centro de Innovación y Productividad Cultura T',
+    locale: 'es_CO',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Academia de Innovación Turística | CIP',
+    description: 'Cursos formativos y simuladores interactivos para el turismo regional.',
+  },
+};
 
 export default function AcademiaPage() {
   const { header, courses } = catalogoData;

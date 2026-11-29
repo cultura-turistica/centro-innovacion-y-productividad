@@ -19,7 +19,7 @@ export const modulo1Data = {
   audioPodcast: {
     title: "¿Qué es el turismo comunitario y la gobernanza?",
     subtitle: "Audio Instructor",
-    audioSrc: "/assets/audios/Modulo1-A1.wav",
+    audioSrc: "/assets/audios/Modulo1-A1.m4a",
     transcript: `
       <p>Hola a todos. Vamos a empezar entendiendo qué es el turismo comunitario. No existe un solo modelo ni una sola forma de hacerlo. El turismo comunitario ocurre cuando los actores locales de un territorio —ya sean asociaciones, cooperativas, empresas locales, o grupos de la comunidad— se organizan para gestionar y ofrecer servicios turísticos. Lo que lo hace diferente es que el control y las decisiones importantes se toman en conjunto por la comunidad, no por un solo dueño externo.</p>
       <br/>

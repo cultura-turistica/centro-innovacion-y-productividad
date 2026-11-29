@@ -7,7 +7,7 @@ export const modulo3Data = {
   },
   audioPodcast: {
     title: "El error de gastar antes de validar",
-    audioSrc: "/assets/audios/C6-M3.wav",
+    audioSrc: "/assets/audios/C6-M3.m4a",
     transcript: "El mayor error al crear una nueva experiencia es gastar nuestros ahorros antes de saber si a alguien realmente le interesa. ¡No mandes a imprimir cientos de brochures, no pagues por una página web, ni inviertas en videos promocionales antes de probar tu idea! Aquí es donde entra el 'Producto Mínimo Viable', o MVP. Se llama 'Mínimo' porque construyes solo lo esencial para empezar sin gastar dinero extra, y se llama 'Viable' porque, a pesar de ser sencillo, cumple la promesa de valor que le haces al turista. Falla barato, aprende rápido, y gasta dinero solo cuando ya tengas clientes enamorados de lo que ofreces."
   },
   infoBlock1: {

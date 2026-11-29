@@ -7,7 +7,7 @@ export const modulo5Data = {
   },
   audioPodcast: {
     title: "El Producto Vivo",
-    audioSrc: "/assets/audios/C6-M5.wav",
+    audioSrc: "/assets/audios/C6-M5.m4a",
     transcript: "El trabajo no termina cuando lanzas tu experiencia; de hecho, ahí apenas empieza. Uno de los mayores errores es creer que tu servicio debe salir perfecto y con todos los detalles desde el primer día. Al igual que en la televisión donde puedes comprar un plan básico y luego sumarle canales, tus servicios también se pueden versionar. Aquí entra la palabra clave: 'Iterar'. Iterar es probar diferentes soluciones al menor costo posible y aprender a fallar rápido. Mantén firme el corazón de tu experiencia, y concéntrate en hacer mejoras rápidas y baratas sobre eso. Escucha, prueba y ajusta, pero sin perder tu esencia."
   },
   comparisonBlock: {

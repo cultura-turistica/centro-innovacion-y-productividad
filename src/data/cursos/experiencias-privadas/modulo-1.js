@@ -7,7 +7,7 @@ export const modulo1Data = {
   },
   audioPodcast: {
     title: "Empatía pura en terreno",
-    audioSrc: "/assets/audios/C6-M1.wav",
+    audioSrc: "/assets/audios/C6-M1.m4a",
     transcript: "La verdadera empatía no se logra enviando un formulario de Google de 20 preguntas por WhatsApp. Se logra observando a tu cliente en su hábitat natural, cuando está frustrado y tratando de resolver un problema real. Observar el lenguaje no verbal te dará hallazgos (insights) que ninguna encuesta cuantitativa te revelará. Sal de la oficina y habla con ellos."
   },
   infoBlock1: {

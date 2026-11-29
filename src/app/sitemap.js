@@ -15,7 +15,6 @@ export default function sitemap() {
     { url: `${baseUrl}/laboratorio`, lastModified: currentDate, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/centro-conocimiento`, lastModified: currentDate, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/centro-conocimiento/proyectos`, lastModified: currentDate, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${baseUrl}/centro-conocimiento/publicaciones`, lastModified: currentDate, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/verificar`, lastModified: currentDate, changeFrequency: 'monthly', priority: 0.7 },
   ];
 

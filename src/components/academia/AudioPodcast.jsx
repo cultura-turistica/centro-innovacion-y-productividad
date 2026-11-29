@@ -1,6 +1,6 @@
 "use client";
 import { sanitizeHTML } from '@/utils/sanitize';
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useId } from 'react';
 import { Play, Pause, Headphones } from 'lucide-react';
 
 export default function AudioPodcast({ 
@@ -21,6 +21,7 @@ export default function AudioPodcast({
   const [duration, setDuration] = useState(0);
   const [showTranscript, setShowTranscript] = useState(false);
   const audioRef = useRef(null);
+  const transcriptId = useId();
 
   // Audio setup
   useEffect(() => {
@@ -85,14 +86,17 @@ export default function AudioPodcast({
           
           {/* Play Button */}
           <button 
+            type="button"
             onClick={togglePlay}
-            className="w-20 h-20 rounded-full flex items-center justify-center text-white shadow-lg shadow-indigo-200 transition-transform hover:scale-105 active:scale-95 flex-shrink-0"
+            aria-label={isPlaying ? `Pausar audio: ${actualTitle}` : `Reproducir audio: ${actualTitle}`}
+            aria-pressed={isPlaying}
+            className="w-20 h-20 rounded-full flex items-center justify-center text-white shadow-lg shadow-indigo-200 transition-transform hover:scale-105 active:scale-95 flex-shrink-0 focus:outline-none focus:ring-4 focus:ring-indigo-300"
             style={{ backgroundColor: themeColor, boxShadow: `0 10px 25px -5px ${themeColor}60` }}
           >
             {isPlaying ? (
-              <Pause className="w-8 h-8 fill-current" />
+              <Pause className="w-8 h-8 fill-current" aria-hidden="true" />
             ) : (
-              <Play className="w-8 h-8 fill-current translate-x-1" />
+              <Play className="w-8 h-8 fill-current translate-x-1" aria-hidden="true" />
             )}
           </button>
 
@@ -100,7 +104,7 @@ export default function AudioPodcast({
           <div className="flex-1 w-full">
             <div className="mb-4 text-center md:text-left">
               <div className="flex items-center justify-center md:justify-start gap-2 mb-1">
-                <Headphones className="w-4 h-4 text-slate-400" />
+                <Headphones className="w-4 h-4 text-slate-400" aria-hidden="true" />
                 <span className="text-xs font-bold uppercase tracking-widest text-slate-400">
                   {actualSubtitle}
                 </span>
@@ -125,6 +129,11 @@ export default function AudioPodcast({
                   max="100" 
                   value={progress}
                   onChange={handleSeek}
+                  aria-label={`Progreso de reproducción: ${actualTitle}`}
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow={Math.round(progress)}
+                  aria-valuetext={`${formatTime(audioRef.current ? audioRef.current.currentTime : 0)} de ${formatTime(duration)}`}
                   className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                 />
               </div>
@@ -139,14 +148,20 @@ export default function AudioPodcast({
         {actualTranscript && (
           <div className="border-t border-slate-50 bg-slate-50/50">
             <button 
+              type="button"
               onClick={() => setShowTranscript(!showTranscript)}
-              className="w-full px-10 py-4 flex items-center justify-between text-sm font-semibold text-slate-500 hover:text-slate-800 transition-colors"
+              aria-expanded={showTranscript}
+              aria-controls={transcriptId}
+              className="w-full px-10 py-4 flex items-center justify-between text-sm font-semibold text-slate-500 hover:text-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-300"
             >
               <span>{showTranscript ? "Ocultar Transcripción" : "Leer Transcripción"}</span>
-              <span className={`transition-transform duration-300 ${showTranscript ? 'rotate-180' : ''}`}>▼</span>
+              <span className={`transition-transform duration-300 ${showTranscript ? 'rotate-180' : ''}`} aria-hidden="true">▼</span>
             </button>
             
-            <div className={`overflow-hidden transition-all duration-500 ease-in-out ${showTranscript ? 'max-h-[800px] opacity-100' : 'max-h-0 opacity-0'}`}>
+            <div 
+              id={transcriptId}
+              className={`overflow-hidden transition-all duration-500 ease-in-out ${showTranscript ? 'max-h-[800px] opacity-100' : 'max-h-0 opacity-0'}`}
+            >
               <div 
                 className="px-10 pb-8 text-slate-600 leading-relaxed text-sm overflow-y-auto max-h-80 custom-scrollbar prose prose-slate"
                 dangerouslySetInnerHTML={{ __html: sanitizeHTML(actualTranscript) }}

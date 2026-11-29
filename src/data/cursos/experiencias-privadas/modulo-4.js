@@ -7,7 +7,7 @@ export const modulo4Data = {
   },
   audioPodcast: {
     title: "La Funcionalidad Primero",
-    audioSrc: "/assets/audios/C6-M4.wav",
+    audioSrc: "/assets/audios/C6-M4.m4a",
     transcript: "Para diseñar una gran experiencia, primero debes cumplir lo básico. Piensa en Crepes & Waffles. Todo el mundo sabe que contratan a mujeres cabeza de familia, pero ese es un atributo social, no su promesa central. Su verdadera promesa de valor funcional es que la gente coma rico y a un precio justo. Si la comida fuera fea, por más labor social que hicieran, la gente no volvería. Lo funcional es tu Producto Mínimo Viable: si vas a ofrecer gastronomía local, asegúrate primero de que sepa delicioso y el lugar esté impecable. Una vez que cumples eso, le vas sumando la magia."
   },
   infoBlock1: {

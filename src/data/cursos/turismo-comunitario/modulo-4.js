@@ -24,7 +24,7 @@ export const modulo4Data = {
   audioPodcast: {
     title: "La Red Asociativa y los Roles",
     subtitle: "Audio Instructor",
-    audioSrc: "/assets/audios/Modulo1-A2.wav",
+    audioSrc: "/assets/audios/Modulo1-A2.m4a",
     transcript: `
       <p>Pasemos ahora al concepto de la “red asociativa”. En una iniciativa de turismo, una sola persona, o incluso un solo negocio, rara vez puede hacerlo todo solo. Una red asociativa es cuando los diferentes actores del territorio se unen y se reparten las tareas según lo que cada uno sabe hacer mejor, formando una cadena.</p>
       <br />
