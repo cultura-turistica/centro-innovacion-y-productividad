@@ -1,3 +1,4 @@
+import { sanitizeHTML } from '@/utils/sanitize';
 import React from 'react';
 import Image from 'next/image';
 
@@ -15,6 +16,7 @@ export default function PhotoHero({ data, themeColor = "#4f46e5" }) {
             fill 
             className="object-cover"
             priority
+            fetchPriority="high"
           />
           {/* Subtle gradient overlay for text legibility */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10"></div>
@@ -28,7 +30,7 @@ export default function PhotoHero({ data, themeColor = "#4f46e5" }) {
         {description && (
           <p 
           className="text-xl md:text-2xl text-slate-200 font-light leading-relaxed drop-shadow"
-          dangerouslySetInnerHTML={{ __html: description }}
+          dangerouslySetInnerHTML={{ __html: sanitizeHTML(description) }}
         />
         )}
       </div>

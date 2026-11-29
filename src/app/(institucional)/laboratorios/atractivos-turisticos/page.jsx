@@ -1,8 +1,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { ChevronRight, ShieldCheck, Database, Info } from 'lucide-react';
-import AtractivosNoSSRWrapper from '../../../components/ui/DataLab/Atractivos/AtractivosNoSSRWrapper';
-import { ATRACTIVOS_HERO_DATA } from '../../../data/laboratorios/atractivos';
+import AtractivosNoSSRWrapper from '@/components/ui/DataLab/Atractivos/AtractivosNoSSRWrapper';
+import { ATRACTIVOS_HERO_DATA } from '@/data/laboratorios/atractivos';
 
 export const metadata = {
   title: 'Inventario Turístico de Colombia | DataLab Cultura T',

@@ -1,4 +1,5 @@
 "use client";
+import { sanitizeHTML } from '@/utils/sanitize';
 import React, { useState } from 'react';
 import { BookOpen, MapPin, XCircle, CheckCircle, Lightbulb, ChevronRight } from 'lucide-react';
 
@@ -21,7 +22,7 @@ export default function CaseStudyViewer({ data }) {
         </h2>
         <p 
           className="text-slate-500 text-lg"
-          dangerouslySetInnerHTML={{ __html: description }}
+          dangerouslySetInnerHTML={{ __html: sanitizeHTML(description) }}
         />
       </div>
 
@@ -83,7 +84,7 @@ export default function CaseStudyViewer({ data }) {
                     <CheckCircle className="w-6 h-6" />
                     <h4 className="font-bold">Acierto</h4>
                   </div>
-                  <p className="text-sm text-slate-700 leading-relaxed" dangerouslySetInnerHTML={{ __html: activeCase.success }}></p>
+                  <p className="text-sm text-slate-700 leading-relaxed" dangerouslySetInnerHTML={{ __html: sanitizeHTML(activeCase.success) }}></p>
                 </div>
 
                 {/* Errores */}
@@ -103,7 +104,7 @@ export default function CaseStudyViewer({ data }) {
                 </div>
                 <div>
                   <h4 className="font-bold uppercase tracking-widest text-teal-100 text-xs mb-2">Lección Aprendida</h4>
-                  <p className="text-lg font-medium leading-relaxed" dangerouslySetInnerHTML={{ __html: activeCase.lesson }}></p>
+                  <p className="text-lg font-medium leading-relaxed" dangerouslySetInnerHTML={{ __html: sanitizeHTML(activeCase.lesson) }}></p>
                 </div>
               </div>
             </div>

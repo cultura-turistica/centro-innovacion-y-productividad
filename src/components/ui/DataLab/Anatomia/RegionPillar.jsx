@@ -1,3 +1,4 @@
+import { sanitizeHTML } from '@/utils/sanitize';
 import React from 'react';
 
 const THEME_COLORS = {
@@ -30,12 +31,12 @@ export default function RegionPillar({ region, Icon }) {
       <div className="w-full space-y-4 bg-white/60 p-4 rounded-2xl">
          <div>
             <div className="text-3xl font-black">{region.stat1}%</div>
-            <div className="text-xs font-semibold opacity-70 uppercase tracking-wider mt-1" dangerouslySetInnerHTML={{ __html: region.label1 }}></div>
+            <div className="text-xs font-semibold opacity-70 uppercase tracking-wider mt-1" dangerouslySetInnerHTML={{ __html: sanitizeHTML(region.label1) }}></div>
          </div>
          <div className="h-px w-full bg-black/5"></div>
          <div>
             <div className="text-3xl font-black">{region.stat2}%</div>
-            <div className="text-xs font-semibold opacity-70 uppercase tracking-wider mt-1" dangerouslySetInnerHTML={{ __html: region.label2 }}></div>
+            <div className="text-xs font-semibold opacity-70 uppercase tracking-wider mt-1" dangerouslySetInnerHTML={{ __html: sanitizeHTML(region.label2) }}></div>
          </div>
       </div>
     </div>

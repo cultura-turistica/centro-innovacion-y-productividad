@@ -1,6 +1,6 @@
 'use client';
+import { sanitizeHTML } from '@/utils/sanitize';
 import React, { useState } from 'react';
-import Navbar from './Navbar';
 import CourseEvaluation from '../ui/interactivos/CourseEvaluation';
 import { ChevronRight, Award, Home } from 'lucide-react';
 import Link from 'next/link';
@@ -20,8 +20,6 @@ export default function CourseCertificationLayout({
       ></div>
       
       <div className="relative z-10">
-        <Navbar />
-        
         <main className="max-w-7xl mx-auto px-6 pt-32 pb-24 space-y-16">
           
           {/* Breadcrumb */}
@@ -46,7 +44,7 @@ export default function CourseCertificationLayout({
                   <Award className="w-4 h-4" />
                   <span>{data.badge}</span>
                 </div>
-                <h1 className="text-4xl md:text-5xl font-black mb-6 leading-tight" dangerouslySetInnerHTML={{ __html: data.title }} />
+                <h1 className="text-4xl md:text-5xl font-black mb-6 leading-tight" dangerouslySetInnerHTML={{ __html: sanitizeHTML(data.title) }} />
                 <p className={`${theme.textLight} text-lg md:text-xl leading-relaxed`}>
                   {data.description}
                 </p>

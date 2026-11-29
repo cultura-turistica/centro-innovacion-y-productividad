@@ -1,3 +1,4 @@
+import { sanitizeHTML } from '@/utils/sanitize';
 import React from 'react';
 import Image from 'next/image';
 
@@ -34,7 +35,7 @@ export default function MentorGuide({ data, themeColor = "#e11d48" }) {
                   className="absolute -left-3 top-0 w-0 h-0 border-t-[12px] border-t-slate-50 border-l-[12px] border-l-transparent"
                 ></div>
               )}
-              <div dangerouslySetInnerHTML={{ __html: dialogue }} />
+              <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(dialogue) }} />
             </div>
           ))}
         </div>

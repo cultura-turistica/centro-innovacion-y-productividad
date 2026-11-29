@@ -8,8 +8,8 @@ export default function BalanzaIncentivos() {
   // Lógica física y narrativa:
   // - SIN DECRETO: rotación antihoraria (-6°) baja el platillo izquierdo (Grandes Empresas) y sube el derecho (MiPymes).
   // - CON DECRETO: equilibrio formal (0°), ambos platillos al mismo nivel.
-  const beamRotationClass = decretoActivo ? "[transform:rotate(0deg)]" : "[transform:rotate(-6deg)]";
-  const panCounterRotationClass = decretoActivo ? "[transform:rotate(0deg)]" : "[transform:rotate(6deg)]";
+  const beamRotationClass = decretoActivo ? "rotate-0" : "-rotate-6";
+  const panCounterRotationClass = decretoActivo ? "rotate-0" : "rotate-6";
 
   return (
     <div className="w-full flex flex-col justify-between p-6 sm:p-8 bg-white rounded-2xl border border-stone-200 shadow-sm text-stone-900">
@@ -81,9 +81,9 @@ export default function BalanzaIncentivos() {
           {/* Pivote Central Fijo */}
           <circle cx="300" cy="105" r="11" fill="url(#brassGold)" stroke="#78350f" strokeWidth="1.5" />
 
-          {/* Conjunto Móvil del Brazo y Platillos (Tailwind puro, sin estilos en línea) */}
+          {/* Conjunto Móvil del Brazo y Platillos (Tailwind puro con transform-box: view-box para SVG) */}
           <g
-            className={`[transform-origin:300px_105px] motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.34,1.25,0.64,1)] ${beamRotationClass}`}
+            className={`[transform-box:view-box] origin-[300px_105px] transition-[rotate,transform] duration-700 ease-[cubic-bezier(0.34,1.25,0.64,1)] ${beamRotationClass}`}
           >
             {/* Viga Horizontal */}
             <rect x="90" y="101" width="420" height="8" rx="4" fill="url(#metalBeam)" filter="url(#subtleDrop)" />
@@ -102,7 +102,7 @@ export default function BalanzaIncentivos() {
                ------------------------------------------------------------------- */}
             <g transform="translate(120, 105)">
               <g
-                className={`[transform-origin:0px_0px] motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.34,1.25,0.64,1)] ${panCounterRotationClass}`}
+                className={`[transform-box:view-box] origin-[0px_0px] transition-[rotate,transform] duration-700 ease-[cubic-bezier(0.34,1.25,0.64,1)] ${panCounterRotationClass}`}
               >
                 {/* Varillas de suspensión estilizadas (conectadas de forma continua y limpia) */}
                 <line x1="0" y1="0" x2="-45" y2="65" stroke="#78716c" strokeWidth="1.5" strokeLinecap="round" />
@@ -131,7 +131,7 @@ export default function BalanzaIncentivos() {
                ------------------------------------------------------------------- */}
             <g transform="translate(480, 105)">
               <g
-                className={`[transform-origin:0px_0px] motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.34,1.25,0.64,1)] ${panCounterRotationClass}`}
+                className={`[transform-box:view-box] origin-[0px_0px] transition-[rotate,transform] duration-700 ease-[cubic-bezier(0.34,1.25,0.64,1)] ${panCounterRotationClass}`}
               >
                 {/* Varillas de suspensión estilizadas */}
                 <line x1="0" y1="0" x2="-45" y2="65" stroke="#78716c" strokeWidth="1.5" strokeLinecap="round" />

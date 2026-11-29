@@ -1,58 +1,55 @@
 import React from 'react';
+import dynamic from 'next/dynamic';
 import { notFound } from 'next/navigation';
 
-// Layout and Navigation
+// Layout and Navigation (críticos above-the-fold)
 import CourseModuleLayout from '@/components/layout/CourseModuleLayout';
 import ModuleHero from '@/components/ui/interactivos/ModuleHero';
 import ModuleNavigation from '@/components/ui/interactivos/ModuleNavigation';
 import PhotoHero from '@/components/ui/interactivos/PhotoHero';
 
-// Components (Marca specific components for Phase 1)
-import MentorGuide from '@/components/ui/interactivos/MentorGuide';
-import ComparisonCards from '@/components/ui/interactivos/ComparisonCards';
-import ArchetypeMatcher from '@/components/ui/interactivos/ArchetypeMatcher';
-import ArtQuote from '@/components/ui/interactivos/ArtQuote';
-import GridBlock from '@/components/ui/interactivos/GridBlock';
-import ColorPsychologyLab from '@/components/ui/interactivos/ColorPsychologyLab';
-import TypographyTester from '@/components/ui/interactivos/TypographyTester';
-import ToneBuilder from '@/components/ui/interactivos/ToneBuilder';
+// Code-splitting dinámico de componentes interactivos por módulo
+const MentorGuide = dynamic(() => import('@/components/ui/interactivos/MentorGuide'));
+const ComparisonCards = dynamic(() => import('@/components/ui/interactivos/ComparisonCards'));
+const ArchetypeMatcher = dynamic(() => import('@/components/ui/interactivos/ArchetypeMatcher'));
+const ArtQuote = dynamic(() => import('@/components/ui/interactivos/ArtQuote'));
+const GridBlock = dynamic(() => import('@/components/ui/interactivos/GridBlock'));
+const ColorPsychologyLab = dynamic(() => import('@/components/ui/interactivos/ColorPsychologyLab'));
+const TypographyTester = dynamic(() => import('@/components/ui/interactivos/TypographyTester'));
+const ToneBuilder = dynamic(() => import('@/components/ui/interactivos/ToneBuilder'));
 
-// Components (Fotografía Phase 3)
-import InfoBlock from '@/components/ui/interactivos/InfoBlock';
-import PhotoGallery from '@/components/ui/interactivos/PhotoGallery';
-import BeforeAfterSlider from '@/components/ui/interactivos/BeforeAfterSlider';
-import PhoneMockupBlock from '@/components/ui/interactivos/PhoneMockupBlock';
-import CameraSimulator from '@/components/ui/interactivos/CameraSimulator';
+const InfoBlock = dynamic(() => import('@/components/ui/interactivos/InfoBlock'));
+const PhotoGallery = dynamic(() => import('@/components/ui/interactivos/PhotoGallery'));
+const BeforeAfterSlider = dynamic(() => import('@/components/ui/interactivos/BeforeAfterSlider'));
+const PhoneMockupBlock = dynamic(() => import('@/components/ui/interactivos/PhoneMockupBlock'));
+const CameraSimulator = dynamic(() => import('@/components/ui/interactivos/CameraSimulator'));
 
-// Componentes de Turismo Comunitario (Phase 2)
-import InteractivePillars from '@/components/ui/interactivos/InteractivePillars';
-import ReflectionTabs from '@/components/ui/interactivos/ReflectionTabs';
-import AudioPodcast from '@/components/academia/AudioPodcast';
-import ActionAccordion from '@/components/ui/interactivos/ActionAccordion';
-import TheoryIntro from '@/components/ui/interactivos/TheoryIntro';
-import MatchGame from '@/components/ui/interactivos/MatchGame';
-import NodeChain from '@/components/ui/interactivos/NodeChain';
-import DecisionSimulator from '@/components/ui/interactivos/DecisionSimulator';
-import CaseStudyViewer from '@/components/ui/interactivos/CaseStudyViewer';
+const InteractivePillars = dynamic(() => import('@/components/ui/interactivos/InteractivePillars'));
+const ReflectionTabs = dynamic(() => import('@/components/ui/interactivos/ReflectionTabs'));
+const AudioPodcast = dynamic(() => import('@/components/academia/AudioPodcast'));
+const ActionAccordion = dynamic(() => import('@/components/ui/interactivos/ActionAccordion'));
+const TheoryIntro = dynamic(() => import('@/components/ui/interactivos/TheoryIntro'));
+const MatchGame = dynamic(() => import('@/components/ui/interactivos/MatchGame'));
+const NodeChain = dynamic(() => import('@/components/ui/interactivos/NodeChain'));
+const DecisionSimulator = dynamic(() => import('@/components/ui/interactivos/DecisionSimulator'));
+const CaseStudyViewer = dynamic(() => import('@/components/ui/interactivos/CaseStudyViewer'));
 
-// Componentes de Diseño de Producto (Phase 4)
-import EmpathyMap from '@/components/ui/interactivos/EmpathyMap';
-import CaseBlock from '@/components/ui/interactivos/CaseBlock';
-import StoryboardCards from '@/components/ui/interactivos/StoryboardCards';
-import InteractiveVectorScene from '@/components/ui/interactivos/InteractiveVectorScene';
-import QuizExercise from '@/components/ui/interactivos/QuizExercise';
-import GapMatrix from '@/components/ui/interactivos/GapMatrix';
-import ProductSheet from '@/components/ui/interactivos/ProductSheet';
-import StepList from '@/components/ui/interactivos/StepList';
-import PairMatchGame from '@/components/ui/interactivos/PairMatchGame';
-import ComparisonBlock from '@/components/ui/interactivos/ComparisonBlock';
+const EmpathyMap = dynamic(() => import('@/components/ui/interactivos/EmpathyMap'));
+const CaseBlock = dynamic(() => import('@/components/ui/interactivos/CaseBlock'));
+const StoryboardCards = dynamic(() => import('@/components/ui/interactivos/StoryboardCards'));
+const InteractiveVectorScene = dynamic(() => import('@/components/ui/interactivos/InteractiveVectorScene'));
+const QuizExercise = dynamic(() => import('@/components/ui/interactivos/QuizExercise'));
+const GapMatrix = dynamic(() => import('@/components/ui/interactivos/GapMatrix'));
+const ProductSheet = dynamic(() => import('@/components/ui/interactivos/ProductSheet'));
+const StepList = dynamic(() => import('@/components/ui/interactivos/StepList'));
+const PairMatchGame = dynamic(() => import('@/components/ui/interactivos/PairMatchGame'));
+const ComparisonBlock = dynamic(() => import('@/components/ui/interactivos/ComparisonBlock'));
 
-// Componentes de Experiencias Privadas (Phase 5)
-import AudienceSelector from '@/components/ui/interactivos/AudienceSelector';
-import BottleneckSimulator from '@/components/ui/interactivos/BottleneckSimulator';
-import InteractiveCaseStudy from '@/components/ui/interactivos/InteractiveCaseStudy';
-import InterviewSimulator from '@/components/ui/interactivos/InterviewSimulator';
-import MatrizPriorizacion from '@/components/ui/interactivos/MatrizPriorizacion';
+const AudienceSelector = dynamic(() => import('@/components/ui/interactivos/AudienceSelector'));
+const BottleneckSimulator = dynamic(() => import('@/components/ui/interactivos/BottleneckSimulator'));
+const InteractiveCaseStudy = dynamic(() => import('@/components/ui/interactivos/InteractiveCaseStudy'));
+const InterviewSimulator = dynamic(() => import('@/components/ui/interactivos/InterviewSimulator'));
+const MatrizPriorizacion = dynamic(() => import('@/components/ui/interactivos/MatrizPriorizacion'));
 import ValueFormulaBuilder from '@/components/ui/interactivos/ValueFormulaBuilder';
 
 // Registry

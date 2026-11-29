@@ -185,6 +185,7 @@ export default function CarbonoSandbox() {
       <div className="flex justify-center mt-4 mb-12">
         <div className="relative w-full max-w-md">
           <select 
+            aria-label="Seleccionar país o región"
             value={selectedCountry}
             onChange={(e) => setSelectedCountry(e.target.value)}
             className="w-full appearance-none bg-white border border-slate-300 text-slate-700 font-semibold text-lg py-3 px-5 rounded-full shadow-sm outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"

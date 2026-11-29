@@ -1,4 +1,5 @@
 "use client";
+import { sanitizeHTML } from '@/utils/sanitize';
 import React, { useState } from 'react';
 import { MapPin, Check, Zap, Map, Truck, Home, UtensilsCrossed, Compass } from 'lucide-react';
 import Image from 'next/image';
@@ -37,7 +38,7 @@ export default function NodeChain({ data }) {
         </h2>
         <p 
           className="text-slate-500 text-lg"
-          dangerouslySetInnerHTML={{ __html: description }}
+          dangerouslySetInnerHTML={{ __html: sanitizeHTML(description) }}
         />
       </div>
 
@@ -109,7 +110,7 @@ export default function NodeChain({ data }) {
               <Zap className="w-6 h-6 text-amber-500 fill-amber-500" />
               {success.title}
             </h4>
-            <p className="text-indigo-800 text-lg leading-relaxed" dangerouslySetInnerHTML={{ __html: success.message }}>
+            <p className="text-indigo-800 text-lg leading-relaxed" dangerouslySetInnerHTML={{ __html: sanitizeHTML(success.message) }}>
             </p>
           </div>
         </div>

@@ -52,7 +52,7 @@ export default function AnatomiaInteractiveClient() {
           <div className="relative inline-block w-full max-w-sm md:max-w-md z-10">
             <Image src="/assets/images/colombian_tourist.png"
               alt="Anatomía del Turista"
-              className="w-full h-auto drop-shadow-md mix-blend-multiply" width={1000} height={1000} unoptimized={true} />
+              className="w-full h-auto drop-shadow-md mix-blend-multiply" width={1000} height={1000} priority fetchPriority="high" unoptimized={true} />
             
             {/* INTERACTIVE NODES (Hotspots) */}
             {Object.values(ANATOMY_DATA).map((node) => (

@@ -1,4 +1,5 @@
 "use client";
+import { sanitizeHTML } from '@/utils/sanitize';
 import React, { useState } from 'react';
 import { Scale, ShieldAlert, CheckCircle2, AlertTriangle, ArrowRight, RefreshCcw } from 'lucide-react';
 
@@ -36,7 +37,7 @@ export default function DecisionSimulator({ data }) {
         <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-4">
           {title}
         </h2>
-        <p className="text-slate-500 text-lg" dangerouslySetInnerHTML={{ __html: description }}></p>
+        <p className="text-slate-500 text-lg" dangerouslySetInnerHTML={{ __html: sanitizeHTML(description) }}></p>
       </div>
 
       {currentScenarioIndex < scenarios.length ? (

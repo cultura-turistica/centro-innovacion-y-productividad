@@ -1,5 +1,5 @@
 import React from 'react';
-import AnatomiaNoSSRWrapper from '../../../components/ui/DataLab/Anatomia/AnatomiaNoSSRWrapper';
+import AnatomiaNoSSRWrapper from '@/components/ui/DataLab/Anatomia/AnatomiaNoSSRWrapper';
 
 export const metadata = {
   title: 'Laboratorio: Anatomía del Turista | CIP',

@@ -1,3 +1,4 @@
+import { sanitizeHTML } from '@/utils/sanitize';
 import React from 'react';
 import Image from 'next/image';
 
@@ -45,7 +46,7 @@ export default function ModuleHero({ data, themeColor }) {
           
           <p 
             className="text-lg text-slate-600 max-w-2xl leading-relaxed"
-            dangerouslySetInnerHTML={{ __html: description }}
+            dangerouslySetInnerHTML={{ __html: sanitizeHTML(description) }}
           />
         </div>
 
@@ -54,7 +55,7 @@ export default function ModuleHero({ data, themeColor }) {
             <div className="absolute inset-0 bg-white rounded-full blur-2xl opacity-60"></div>
             <Image src={image} 
               alt={title || "Imagen del Módulo"} 
-              className={`relative z-10 w-full h-full max-w-[250px] max-h-[250px] object-cover ${data.imageContainerClass || 'drop-shadow-xl rounded-2xl'}`} width={1000} height={1000} unoptimized={true} />
+              className={`relative z-10 w-full h-full max-w-[250px] max-h-[250px] object-cover ${data.imageContainerClass || 'drop-shadow-xl rounded-2xl'}`} width={1000} height={1000} priority fetchPriority="high" unoptimized={true} />
           </div>
         )}
       </div>

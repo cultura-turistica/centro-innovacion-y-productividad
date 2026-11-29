@@ -46,6 +46,11 @@ dialog::backdrop {
   overscroll-behavior: contain;
 }
 
+.deferred-act {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 720px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;

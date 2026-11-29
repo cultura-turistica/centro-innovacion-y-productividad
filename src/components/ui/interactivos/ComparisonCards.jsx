@@ -1,4 +1,5 @@
 "use client";
+import { sanitizeHTML } from '@/utils/sanitize';
 import React, { useState } from 'react';
 import { MapPin, Sparkles, Castle, Music } from 'lucide-react';
 
@@ -23,7 +24,7 @@ export default function ComparisonCards({ data }) {
         </h2>
         <p 
           className="text-slate-500 text-lg"
-          dangerouslySetInnerHTML={{ __html: description }}
+          dangerouslySetInnerHTML={{ __html: sanitizeHTML(description) }}
         />
       </div>
 
@@ -73,7 +74,7 @@ export default function ComparisonCards({ data }) {
                   {/* Antes (Visible por defecto, se desvanece o baja opacidad) */}
                   <div className={`col-start-1 row-start-1 transition-all duration-500 ease-in-out ${isActive ? 'opacity-0 blur-sm pointer-events-none' : 'opacity-100 blur-0'}`}>
                     <h4 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Antes:</h4>
-                    <p className="text-slate-600 italic" dangerouslySetInnerHTML={{ __html: study.before }}>
+                    <p className="text-slate-600 italic" dangerouslySetInnerHTML={{ __html: sanitizeHTML(study.before) }}>
                     </p>
                   </div>
 
@@ -83,7 +84,7 @@ export default function ComparisonCards({ data }) {
                       <h4 className={`text-xs font-bold uppercase tracking-widest mb-2 ${study.colorClass}`}>
                         El Impacto Comunitario:
                       </h4>
-                      <p className="text-slate-700 text-sm md:text-base leading-relaxed font-medium" dangerouslySetInnerHTML={{ __html: study.impact }}>
+                      <p className="text-slate-700 text-sm md:text-base leading-relaxed font-medium" dangerouslySetInnerHTML={{ __html: sanitizeHTML(study.impact) }}>
                       </p>
                     </div>
                   </div>

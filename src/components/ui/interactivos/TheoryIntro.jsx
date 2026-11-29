@@ -1,3 +1,4 @@
+import { sanitizeHTML } from '@/utils/sanitize';
 import React from 'react';
 import { BookOpen } from 'lucide-react';
 
@@ -24,7 +25,7 @@ export default function TheoryIntro({ data }) {
 
           <div className="space-y-6 text-slate-600 leading-relaxed text-lg">
             {paragraphs.map((p, index) => (
-              <p key={index} dangerouslySetInnerHTML={{ __html: p }}></p>
+              <p key={index} dangerouslySetInnerHTML={{ __html: sanitizeHTML(p) }}></p>
             ))}
           </div>
         </div>

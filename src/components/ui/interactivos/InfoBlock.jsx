@@ -1,3 +1,4 @@
+import { sanitizeHTML } from '@/utils/sanitize';
 import React from 'react';
 
 export default function InfoBlock({ data, themeColor = "#2563eb", variant: propVariant = "default" }) {
@@ -44,7 +45,7 @@ export default function InfoBlock({ data, themeColor = "#2563eb", variant: propV
           <p 
             key={index} 
             className={`text-slate-600 leading-relaxed ${variant === "alert" ? "text-red-900" : ""}`}
-            dangerouslySetInnerHTML={{ __html: p }} 
+            dangerouslySetInnerHTML={{ __html: sanitizeHTML(p) }} 
           />
         ))}
       </div>

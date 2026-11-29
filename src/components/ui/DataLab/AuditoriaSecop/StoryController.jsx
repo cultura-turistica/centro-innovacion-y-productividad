@@ -2,6 +2,8 @@
 import React from 'react';
 import {
   Database,
+  Download,
+  ExternalLink,
   FileText,
   ShieldCheck,
   ChevronDown,
@@ -30,11 +32,11 @@ export default function StoryController() {
 
   return (
     <article className="w-full max-w-4xl lg:max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-stone-900">
-      
+
       {/* =========================================================================
           1. MASTHEAD EDITORIAL
           ========================================================================= */}
-      <header className="mb-16 pb-12 border-b border-stone-300">
+      <header className="mb-10 pb-8 border-b border-stone-300">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-stone-100 border border-stone-300 text-stone-700 text-xs font-mono font-semibold uppercase tracking-wider mb-6">
           <Database className="w-3.5 h-3.5 text-stone-600" />
           {header.badge}
@@ -48,13 +50,34 @@ export default function StoryController() {
           {header.subtitle}
         </p>
 
-        {/* Metadatos de la Investigación (Sin badge de semilla aleatoria en el Hero) */}
+        {/* Metadatos de la Investigación + Descargas de Datos Abiertos */}
         <div className="flex flex-wrap items-center justify-between gap-4 py-4 border-t border-b border-stone-200 text-xs text-stone-600 font-mono">
           <div className="flex flex-wrap items-center gap-4 text-stone-500">
             <span>Período: <strong>{header.meta.periodo}</strong></span>
             <span>Universo: <strong>{header.meta.universo}</strong></span>
             <span>Adjudicaciones: <strong>{header.meta.contratos}</strong></span>
           </div>
+          {header.descargas && (
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href={header.descargas.resultadosUrl}
+                download="datos-auditoria-mipymes-secop-ii.xlsx"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 font-sans font-semibold text-xs transition-colors"
+              >
+                <Download className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
+                <span>{header.descargas.resultadosLabel}</span>
+              </a>
+              <a
+                href={header.descargas.baseOriginalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 border border-stone-300 font-sans font-semibold text-xs transition-colors"
+              >
+                <ExternalLink className="w-3.5 h-3.5 text-stone-600" aria-hidden="true" />
+                <span>{header.descargas.baseOriginalLabel}</span>
+              </a>
+            </div>
+          )}
         </div>
 
         {/* 4 KPIs de Alto Impacto Ciudadano (Data-Driven desde auditoriaSecopData.js) */}
@@ -76,7 +99,7 @@ export default function StoryController() {
       {/* =========================================================================
           2. NARRATIVA CONTINUA (LONGFORM): CADA SECCIÓN CON SU HISTORIA Y SU GRÁFICA
           ========================================================================= */}
-      <div className="space-y-20 sm:space-y-28">
+      <div className="space-y-10 sm:space-y-12">
         {actos.map((acto, index) => {
           const VisualComponent = ACTOS_COMPONENTS[acto.id];
 
@@ -84,7 +107,7 @@ export default function StoryController() {
             <section
               key={acto.id}
               id={acto.id}
-              className="scroll-mt-12 space-y-8"
+              className={`scroll-mt-12 space-y-6 ${index > 0 ? 'deferred-act' : ''}`}
             >
               {/* Encabezado Único y Fluido */}
               <div className="space-y-3 pb-3 border-b border-stone-200">
@@ -187,13 +210,6 @@ export default function StoryController() {
                     </p>
                   </div>
                 </details>
-              )}
-
-              {/* Separador sutil solo entre actos intermedios */}
-              {index < actos.length - 1 && (
-                <div className="pt-12 flex items-center justify-center">
-                  <div className="w-24 h-px bg-stone-300" />
-                </div>
               )}
             </section>
           );

@@ -1,4 +1,5 @@
 "use client";
+import { sanitizeHTML } from '@/utils/sanitize';
 import React, { useState } from 'react';
 import { Lightbulb, Target, AlertCircle, CheckCircle2 } from 'lucide-react';
 
@@ -30,7 +31,7 @@ export default function InteractiveCaseStudy({ data, themeColor = "#3b82f6" }) {
         {/* Contexto */}
         <div className="bg-slate-50 rounded-2xl p-6 mb-10 border border-slate-100">
           <h4 className="font-bold uppercase tracking-widest text-xs mb-3" style={{ color: themeColor }}>El Desafío Inicial</h4>
-          <div className="prose prose-slate max-w-none text-slate-700" dangerouslySetInnerHTML={{ __html: data.contexto }} />
+          <div className="prose prose-slate max-w-none text-slate-700" dangerouslySetInnerHTML={{ __html: sanitizeHTML(data.contexto) }} />
         </div>
 
         {/* Pregunta Interactiva */}
@@ -81,7 +82,7 @@ export default function InteractiveCaseStudy({ data, themeColor = "#3b82f6" }) {
             <div className="bg-gradient-to-br from-blue-50 to-indigo-50/30 rounded-3xl p-8 border border-blue-100 relative overflow-hidden">
               <Lightbulb className="absolute -top-6 -right-6 w-32 h-32 text-blue-500/10" />
               <h4 className="font-bold uppercase tracking-widest text-xs mb-4" style={{ color: themeColor }}>Lo que realmente sucedió</h4>
-              <div className="prose prose-slate max-w-none text-slate-800" dangerouslySetInnerHTML={{ __html: data.revelacion }} />
+              <div className="prose prose-slate max-w-none text-slate-800" dangerouslySetInnerHTML={{ __html: sanitizeHTML(data.revelacion) }} />
             </div>
           </div>
         )}

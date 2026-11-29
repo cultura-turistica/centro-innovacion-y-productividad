@@ -1,6 +1,5 @@
 import React from 'react';
 import Link from 'next/link';
-import Navbar from '@/components/layout/Navbar';
 import LabCatalog from '@/components/laboratorio/LabCatalog';
 import BrowserWarningBanner from '@/components/BrowserWarningBanner';
 import { ChevronRight } from 'lucide-react';

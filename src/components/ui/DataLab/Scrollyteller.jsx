@@ -1,4 +1,5 @@
 "use client";
+import { sanitizeHTML } from '@/utils/sanitize';
 import React, { useState, useEffect, useRef } from 'react';
 
 /**
@@ -68,7 +69,7 @@ export default function Scrollyteller({ steps = [], renderBackground }) {
               {step.content && (
                 <div 
                   className="text-base md:text-lg leading-relaxed text-slate-300"
-                  dangerouslySetInnerHTML={{ __html: step.content }} 
+                  dangerouslySetInnerHTML={{ __html: sanitizeHTML(step.content) }} 
                 />
               )}
               {step.customComponent && (

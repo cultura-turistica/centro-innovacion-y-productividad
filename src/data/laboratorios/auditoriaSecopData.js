@@ -17,6 +17,12 @@ export const AUDITORIA_SECOP_DATA = {
       contratistas: "49.434 Proveedores Únicos",
       periodo: "2021 – 2026 (SECOP II)"
     },
+    descargas: {
+      resultadosUrl: "/assets/docs/datos-auditoria-mipymes-secop-ii.xlsx",
+      resultadosLabel: "Tablas Procesadas (.xlsx)",
+      baseOriginalUrl: "https://drive.google.com/drive/folders/19pa9GXrak6BgKRW8kz5FajXp8MhSYoHs?usp=sharing",
+      baseOriginalLabel: "Base Original SECOP II (Drive)"
+    },
     kpis: [
       {
         etiqueta: "Convocatorias",

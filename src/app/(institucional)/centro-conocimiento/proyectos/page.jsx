@@ -14,11 +14,22 @@ export default function ProyectosHubPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [categories, setCategories] = useState([]);
   
-  // Estado para el Modal
+  // Estado para el Modal nativo (<dialog>)
   const [selectedProject, setSelectedProject] = useState(null);
+  const dialogRef = useRef(null);
   
   // Referencia al catálogo para el scroll suave
   const catalogRef = useRef(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (selectedProject) {
+      if (!dialog.open) dialog.showModal();
+    } else if (dialog.open) {
+      dialog.close();
+    }
+  }, [selectedProject]);
 
   useEffect(() => {
     // Filtrar solo los proyectos tipo 'i'
@@ -238,38 +249,45 @@ export default function ProyectosHubPage() {
 
         </section>
 
-      {/* MODAL DE FICHA TÉCNICA */}
-      {selectedProject && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
-          <div 
-            className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm transition-opacity"
-            onClick={() => setSelectedProject(null)}
-          ></div>
-          <div className="relative bg-white rounded-3xl shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-200">
-            
+      {/* MODAL NATIVO DE FICHA TÉCNICA (<dialog>) */}
+      <dialog
+        ref={dialogRef}
+        onClose={() => setSelectedProject(null)}
+        onClick={(e) => {
+          if (e.target === dialogRef.current) {
+            setSelectedProject(null);
+          }
+        }}
+        aria-labelledby="proyecto-modal-title"
+        className="m-auto p-0 bg-transparent border-0 max-w-3xl w-[calc(100%-2rem)] max-h-[90vh] backdrop:bg-slate-900/40 backdrop:backdrop-blur-sm overflow-visible"
+      >
+        {selectedProject && (
+          <div className="bg-white rounded-3xl shadow-2xl w-full max-h-[90vh] overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-200">
             {/* Header Modal */}
             <div className={`px-6 py-5 border-b border-slate-100 flex items-center justify-between bg-${selectedProject.hero?.themeColor || 'emerald'}-50`}>
               <div>
-                <h3 className="text-xl font-bold text-slate-800">{selectedProject.hero?.title}</h3>
+                <h3 id="proyecto-modal-title" className="text-xl font-bold text-slate-800">{selectedProject.hero?.title}</h3>
                 <p className="text-sm text-slate-500 font-medium mt-1">{selectedProject.hero?.subtitle}</p>
               </div>
-              <button 
+              <button
+                type="button"
+                aria-label="Cerrar ficha técnica"
                 onClick={() => setSelectedProject(null)}
-                className="p-2 text-slate-400 hover:text-slate-700 bg-white rounded-full shadow-sm border border-slate-200 transition-colors"
+                className="p-2 text-slate-400 hover:text-slate-700 bg-white rounded-full shadow-sm border border-slate-200 transition-colors cursor-pointer"
               >
-                <X className="w-5 h-5" />
+                <X className="w-5 h-5" aria-hidden="true" />
               </button>
             </div>
 
             {/* Contenido Scroll Modal */}
             <div className="overflow-y-auto p-6 bg-[#faf9f6]">
-               {selectedProject.fichaTecnica && (
-                 <FichaTecnicaViewer fichaTecnica={selectedProject.fichaTecnica} />
-               )}
+              {selectedProject.fichaTecnica && (
+                <FichaTecnicaViewer fichaTecnica={selectedProject.fichaTecnica} />
+              )}
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </dialog>
 
     </main>
   );

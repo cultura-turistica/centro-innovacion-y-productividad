@@ -1,3 +1,4 @@
+import { sanitizeHTML } from '@/utils/sanitize';
 import React from 'react';
 
 export default function GridBlock({ data, themeColor = "#f97316", themeBg: propThemeBg = "bg-orange-50", themeBorder: propThemeBorder = "border-orange-200", columns: propColumns }) {
@@ -35,7 +36,7 @@ export default function GridBlock({ data, themeColor = "#f97316", themeBg: propT
             )}
             <p 
               className="text-slate-700 text-sm leading-relaxed" 
-              dangerouslySetInnerHTML={{ __html: item.text || item.description }} 
+              dangerouslySetInnerHTML={{ __html: sanitizeHTML(item.text || item.description) }} 
             />
           </div>
         ))}

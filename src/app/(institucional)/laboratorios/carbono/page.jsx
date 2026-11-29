@@ -1,7 +1,7 @@
 import React from 'react';
 import { ChevronDown, Beaker } from 'lucide-react';
-import { CARBONO_HERO_DATA, CARBONO_TRANSPARENCIA_DATA, CARBONO_SANDBOX_DATA } from '../../../data/laboratorios/carbono';
-import CarbonoNoSSRWrapper from '../../../components/ui/DataLab/Carbono/CarbonoNoSSRWrapper';
+import { CARBONO_HERO_DATA, CARBONO_TRANSPARENCIA_DATA, CARBONO_SANDBOX_DATA } from '@/data/laboratorios/carbono';
+import CarbonoNoSSRWrapper from '@/components/ui/DataLab/Carbono/CarbonoNoSSRWrapper';
 
 export const metadata = {
   title: `${CARBONO_HERO_DATA.title} | CIP`,

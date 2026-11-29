@@ -451,8 +451,10 @@ export default function AtractivosDashboard({ data, onSwitchToStory }) {
         {/* Barra de 4 Filtros Reactivos */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-slate-100">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Departamento</label>
+            <label htmlFor="filtro-depto" className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Departamento</label>
             <select 
+              id="filtro-depto"
+              aria-label="Filtrar por departamento"
               value={selectedDepto}
               onChange={(e) => setSelectedDepto(e.target.value)}
               className="w-full bg-white border border-slate-300 text-slate-700 text-xs font-semibold rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-emerald-500 outline-none transition-all shadow-xs"
@@ -462,8 +464,10 @@ export default function AtractivosDashboard({ data, onSwitchToStory }) {
           </div>
           
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Municipio / Ciudad</label>
+            <label htmlFor="filtro-ciudad" className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Municipio / Ciudad</label>
             <select 
+              id="filtro-ciudad"
+              aria-label="Filtrar por municipio o ciudad"
               value={selectedCiudad}
               onChange={(e) => setSelectedCiudad(e.target.value)}
               disabled={selectedDepto === 'Todos'}
@@ -474,8 +478,10 @@ export default function AtractivosDashboard({ data, onSwitchToStory }) {
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Clasificación / Jerarquía</label>
+            <label htmlFor="filtro-jerarquia" className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Clasificación / Jerarquía</label>
             <select 
+              id="filtro-jerarquia"
+              aria-label="Filtrar por clasificación o jerarquía"
               value={selectedJerarquia}
               onChange={(e) => setSelectedJerarquia(e.target.value)}
               className="w-full bg-white border border-slate-300 text-slate-700 text-xs font-semibold rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-emerald-500 outline-none transition-all shadow-xs"
@@ -490,8 +496,10 @@ export default function AtractivosDashboard({ data, onSwitchToStory }) {
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Clase de Patrimonio</label>
+            <label htmlFor="filtro-patrimonio" className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Clase de Patrimonio</label>
             <select 
+              id="filtro-patrimonio"
+              aria-label="Filtrar por clase de patrimonio"
               value={selectedPatrimonio}
               onChange={(e) => setSelectedPatrimonio(e.target.value)}
               className="w-full bg-white border border-slate-300 text-slate-700 text-xs font-semibold rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-emerald-500 outline-none transition-all shadow-xs"

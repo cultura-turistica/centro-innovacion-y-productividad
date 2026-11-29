@@ -1,4 +1,5 @@
 "use client";
+import { sanitizeHTML } from '@/utils/sanitize';
 import React, { useState, useEffect } from 'react';
 import { UI_MESSAGES } from '../data/uiData';
 
@@ -7,17 +8,15 @@ export default function BrowserWarningBanner() {
   const { browserWarning } = UI_MESSAGES;
 
   useEffect(() => {
-    // Solo mostramos el banner si el usuario está en Safari
-    const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
-    let hasDismissed = false;
-    
+    // Detección real de capacidad (feature detection) en lugar de regex sobre userAgent
     try {
-      hasDismissed = localStorage.getItem('safari-warning-dismissed') === 'true';
-    } catch (e) {
-      console.warn("localStorage not available, probably due to strict privacy settings in Safari.");
-    }
-    
-    if (isSafari && !hasDismissed) {
+      const testKey = '__cip_storage_check__';
+      window.localStorage.setItem(testKey, '1');
+      window.localStorage.removeItem(testKey);
+      // localStorage funciona correctamente; no hace falta mostrar advertencia
+      setIsVisible(false);
+    } catch {
+      // El navegador bloquea almacenamiento local (modo privado estricto / políticas de privacidad)
       setIsVisible(true);
     }
   }, []);
@@ -51,7 +50,7 @@ export default function BrowserWarningBanner() {
           </div>
           <div className="flex-1">
             <h3 className="text-sm font-bold text-slate-800 mb-1">{browserWarning.title}</h3>
-            <p className="text-xs text-slate-600 leading-relaxed mb-4" dangerouslySetInnerHTML={{ __html: browserWarning.description }} />
+            <p className="text-xs text-slate-600 leading-relaxed mb-4" dangerouslySetInnerHTML={{ __html: sanitizeHTML(browserWarning.description) }} />
             <div className="flex gap-3">
               <button 
                 onClick={dismiss}

@@ -1,3 +1,4 @@
+import { sanitizeHTML } from '@/utils/sanitize';
 import React from 'react';
 import Image from 'next/image';
 
@@ -26,7 +27,7 @@ export default function PhotoGallery({ data, themeColor = "#1e293b" }) {
           {description && (
             <p 
               className="text-lg text-slate-500"
-              dangerouslySetInnerHTML={{ __html: description }}
+              dangerouslySetInnerHTML={{ __html: sanitizeHTML(description) }}
             />
           )}
         </div>
@@ -65,7 +66,7 @@ export default function PhotoGallery({ data, themeColor = "#1e293b" }) {
               </h3>
               <p 
                 className="text-slate-600 mb-6 flex-grow"
-                dangerouslySetInnerHTML={{ __html: item.description }}
+                dangerouslySetInnerHTML={{ __html: sanitizeHTML(item.description) }}
               />
               
               {item.visualEffect && (

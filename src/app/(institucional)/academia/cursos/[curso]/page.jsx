@@ -1,4 +1,5 @@
 import React from 'react';
+import { COURSE_VIDEOS, toSchemaVideoObjects } from '@/config/site';
 import { notFound } from 'next/navigation';
 import CourseSyllabusLayout from '@/components/layout/CourseSyllabusLayout';
 import { getCourseConfig } from '@/data/courseRegistry';
@@ -105,54 +106,8 @@ export default async function DynamicSyllabusPage({ params }) {
     },
   ];
 
-  if (curso === 'propuesta-valor') {
-    graphItems.push(
-      {
-        '@type': 'VideoObject',
-        name: 'Propuesta de Valor - Introducción y Metodología Oficial',
-        description: 'Metodología de Alexander Osterwalder (Strategyzer) para crear experiencias de turismo y cultura con encaje de mercado.',
-        thumbnailUrl: ['https://img.youtube.com/vi/I4wFG7PGg4g/maxresdefault.jpg'],
-        uploadDate: '2026-10-01T08:00:00-05:00',
-        contentUrl: 'https://www.youtube.com/watch?v=I4wFG7PGg4g',
-        embedUrl: 'https://www.youtube.com/embed/I4wFG7PGg4g',
-      },
-      {
-        '@type': 'VideoObject',
-        name: 'Pilar 1: El Lienzo del Cliente - Trabajos, Dolores y Alegrías',
-        description: 'Descubre los trabajos funcionales, sociales y emocionales del visitante antes de diseñar tu solución.',
-        thumbnailUrl: ['https://img.youtube.com/vi/RDiJO7afNTc/hqdefault.jpg'],
-        uploadDate: '2026-10-01T08:00:00-05:00',
-        contentUrl: 'https://www.youtube.com/watch?v=RDiJO7afNTc',
-        embedUrl: 'https://www.youtube.com/embed/RDiJO7afNTc',
-      },
-      {
-        '@type': 'VideoObject',
-        name: 'Pilar 2: El Mapa de Valor y los 3 Encajes - Solución, Mercado y Negocio',
-        description: 'Conecta tu oferta con los dolores reales, valida con la multitud orgánica en el mercado y estructura un modelo de negocio rentable.',
-        thumbnailUrl: ['https://img.youtube.com/vi/Cdok6lb5O_0/hqdefault.jpg'],
-        uploadDate: '2026-10-01T08:00:00-05:00',
-        contentUrl: 'https://www.youtube.com/watch?v=Cdok6lb5O_0',
-        embedUrl: 'https://www.youtube.com/embed/Cdok6lb5O_0',
-      },
-      {
-        '@type': 'VideoObject',
-        name: 'Pilar 3: Probar sin Quebrar - Experimentos Lean',
-        description: 'Protege tu capital de inversión ejecutando experimentos rápidos y económicos de $200 USD antes de construir infraestructura costosa.',
-        thumbnailUrl: ['https://img.youtube.com/vi/coTyxfvqpgY/hqdefault.jpg'],
-        uploadDate: '2026-10-01T08:00:00-05:00',
-        contentUrl: 'https://www.youtube.com/watch?v=coTyxfvqpgY',
-        embedUrl: 'https://www.youtube.com/embed/coTyxfvqpgY',
-      },
-      {
-        '@type': 'VideoObject',
-        name: 'Pilar 4: El Filtro de Feedback y el Pivote Estratégico',
-        description: 'Aprende cuándo decir SÍ a un dolor real y cuándo decir NO con firmeza a sugerencias fuera de foco que arruinan tu propuesta de valor.',
-        thumbnailUrl: ['https://img.youtube.com/vi/VyEzitobXAc/hqdefault.jpg'],
-        uploadDate: '2026-10-01T08:00:00-05:00',
-        contentUrl: 'https://www.youtube.com/watch?v=VyEzitobXAc',
-        embedUrl: 'https://www.youtube.com/embed/VyEzitobXAc',
-      }
-    );
+  if (COURSE_VIDEOS[curso]) {
+    graphItems.push(...toSchemaVideoObjects(COURSE_VIDEOS[curso]));
   } else if (syllabusData.sidebar?.video?.youtubeId) {
     const yId = syllabusData.sidebar.video.youtubeId;
     graphItems.push({

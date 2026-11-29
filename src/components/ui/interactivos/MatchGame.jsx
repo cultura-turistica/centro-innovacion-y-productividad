@@ -1,4 +1,5 @@
 "use client";
+import { sanitizeHTML } from '@/utils/sanitize';
 import React, { useState, useEffect } from 'react';
 import { Users, CheckCircle2, AlertCircle } from 'lucide-react';
 import Image from 'next/image';
@@ -53,7 +54,7 @@ export default function MatchGame({ data }) {
         </h2>
         <p 
           className="text-slate-500 text-lg"
-          dangerouslySetInnerHTML={{ __html: description }}
+          dangerouslySetInnerHTML={{ __html: sanitizeHTML(description) }}
         />
       </div>
 
@@ -160,7 +161,7 @@ export default function MatchGame({ data }) {
             <CheckCircle2 className="w-6 h-6" />
             {success.title}
           </h4>
-          <p className="text-indigo-100 text-sm md:text-base" dangerouslySetInnerHTML={{ __html: success.message }}>
+          <p className="text-indigo-100 text-sm md:text-base" dangerouslySetInnerHTML={{ __html: sanitizeHTML(success.message) }}>
           </p>
         </div>
       </div>

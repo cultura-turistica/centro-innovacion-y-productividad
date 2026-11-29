@@ -1,4 +1,5 @@
 "use client";
+import { sanitizeHTML } from '@/utils/sanitize';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import * as echarts from 'echarts';
 import { loadAndRegisterColombiaMap } from '@/lib/geoColombia';
@@ -288,7 +289,7 @@ export default function SaeScrollytelling() {
                   <p 
                     key={pIndex} 
                     className="font-serif text-[1.05rem] md:text-[1.15rem] leading-[1.7] text-[#b1bac4] mb-4"
-                    dangerouslySetInnerHTML={{ __html: html }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeHTML(html) }}
                   />
                 );
               })}

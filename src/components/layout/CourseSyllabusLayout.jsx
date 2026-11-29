@@ -1,5 +1,4 @@
 import React from 'react';
-import Navbar from './Navbar';
 import { PlayCircle, Clock, BookOpen, CheckCircle, ChevronRight, User, Lock } from 'lucide-react';
 import Link from 'next/link';
 import VerticalVideoCard from '../ui/VerticalVideoCard';
@@ -15,8 +14,6 @@ export default function CourseSyllabusLayout({ data, themeColor = "#10b981", the
       ></div>
 
       <div className="relative z-10">
-        <Navbar />
-
         <main className="max-w-7xl mx-auto px-6 pt-32 pb-24">
           {/* Header & Breadcrumb */}
           <div className="mb-12">
@@ -24,7 +21,7 @@ export default function CourseSyllabusLayout({ data, themeColor = "#10b981", the
               {header.breadcrumb.map((item, index) => (
                 <React.Fragment key={index}>
                   {item.url ? (
-                    <Link href={item.url} className="hover:text-slate-600 transition-colors" style={{ ':hover': { color: themeColor } }}>
+                    <Link href={item.url} className="hover:text-slate-600 transition-colors">
                       {item.label}
                     </Link>
                   ) : (
@@ -79,8 +76,10 @@ export default function CourseSyllabusLayout({ data, themeColor = "#10b981", the
                   {(syllabus || data.modules || []).map((modulo, index) => (
                     <div key={index} className="group flex gap-4 md:gap-6 relative">
                       <div className="flex flex-col items-center">
-                        <div className="w-10 h-10 rounded-full flex items-center justify-center font-bold text-white shadow-md z-10"
-                          style={{ backgroundColor: modulo.status === 'locked' ? '#94a3b8' : themeColor }}>
+                        <div
+                          className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-white shadow-md z-10 ${modulo.status === 'locked' ? 'bg-slate-400' : ''}`}
+                          style={modulo.status === 'locked' ? undefined : { backgroundColor: themeColor }}
+                        >
                           {index + 1}
                         </div>
                         {index < (syllabus || data.modules || []).length - 1 && (

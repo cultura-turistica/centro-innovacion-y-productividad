@@ -1,4 +1,5 @@
 "use client";
+import { sanitizeHTML } from '@/utils/sanitize';
 import React, { useState, useEffect } from 'react';
 import { CheckCircle2, AlertCircle } from 'lucide-react';
 
@@ -52,7 +53,7 @@ export default function PairMatchGame({ data, themeColor = "#8b5cf6" }) {
         </h2>
         <p 
           className="text-slate-500 text-lg"
-          dangerouslySetInnerHTML={{ __html: description }}
+          dangerouslySetInnerHTML={{ __html: sanitizeHTML(description) }}
         />
       </div>
 

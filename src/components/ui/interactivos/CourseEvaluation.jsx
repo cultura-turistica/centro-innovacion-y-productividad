@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { ClipboardList, CheckCircle, Award, FileText, ChevronRight } from 'lucide-react';
 import { hashAnswer, generateCertificateSeal } from '../../../utils/security';
+import { CERT_FUNCTION_URL } from '@/config/site';
 import CertificateGenerator from './CertificateGenerator';
 import { db } from '../../../lib/firebase';
 import { doc, setDoc } from 'firebase/firestore';
@@ -64,14 +65,14 @@ export default function CourseEvaluation({ data, onComplete, themeColor }) {
       return;
     }
 
-    // Calcular puntaje
+    // Calcular puntaje con Web Crypto SHA-256 nativo
     let correctCount = 0;
-    questions.forEach((q) => {
-      const userAnswerHash = hashAnswer(quizAnswers[q.id] || '');
+    for (const q of questions) {
+      const userAnswerHash = await hashAnswer(quizAnswers[q.id] || '');
       if (userAnswerHash === q.correctHash) {
         correctCount++;
       }
-    });
+    }
 
     const percentage = questions.length > 0 ? (correctCount / questions.length) * 100 : 100;
 
@@ -118,31 +119,9 @@ export default function CourseEvaluation({ data, onComplete, themeColor }) {
     setCertificateData(finalCertData);
 
     try {
-      // 1. Guardar registro con prueba de autorización en Firestore
-      if (db) {
-        try {
-          await setDoc(doc(db, 'certificados', seal), {
-            ...finalCertData,
-            nombre: legalData.name,
-            identificacion: legalData.identification,
-            correo: legalData.email,
-            curso: certData.curso,
-            fecha: date,
-            horas: certData.horas,
-            sello: seal,
-            aceptoPoliticaPrivacidad: true,
-            fechaAceptacionPolitica: new Date().toISOString(),
-            versionPolitica: 'Ley 1581 / 2026-11',
-            creadoEl: new Date().toISOString()
-          }, { merge: true });
-        } catch (dbErr) {
-          console.warn("Registro complementario en Firestore:", dbErr);
-        }
-      }
-
-      // 2. Enviar datos al backend (Cloud Function o endpoint interno)
-      const certEndpoint = process.env.NEXT_PUBLIC_CERTIFICATE_FUNCTION_URL || '/api/certificates/generate';
-      const response = await fetch(certEndpoint, {
+      // Enviar datos completos (incluyendo Ley 1581) al servidor (Firebase Cloud Function)
+      // La escritura en Firestore (/certificados) se ejecuta exclusivamente en servidor.
+      const response = await fetch(CERT_FUNCTION_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(finalCertData)
@@ -152,7 +131,12 @@ export default function CourseEvaluation({ data, onComplete, themeColor }) {
         throw new Error('El servidor no pudo registrar el certificado.');
       }
 
-      // 3. Si el servidor lo guardó y generó el PDF, lo descargamos
+      const serverSeal = response.headers.get('X-Certificate-Seal');
+      if (serverSeal) {
+        setCertificateData({ ...finalCertData, sello: serverSeal });
+      }
+
+      // Si el servidor lo guardó y generó el PDF, lo descargamos
       const blob = await response.blob();
       const objectUrl = window.URL.createObjectURL(blob);
       const a = document.createElement('a');

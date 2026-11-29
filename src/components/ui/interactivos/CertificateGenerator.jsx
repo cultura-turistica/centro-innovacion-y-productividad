@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { Download } from 'lucide-react';
+import { CERT_FUNCTION_URL } from '@/config/site';
 
 export default function CertificateGenerator({ data, hideControls = false }) {
   const [isGenerating, setIsGenerating] = useState(false);
@@ -9,8 +10,7 @@ export default function CertificateGenerator({ data, hideControls = false }) {
   const generatePDF = async () => {
     setIsGenerating(true);
     try {
-      const certEndpoint = process.env.NEXT_PUBLIC_CERTIFICATE_FUNCTION_URL || '/api/certificates/generate';
-      const response = await fetch(certEndpoint, {
+      const response = await fetch(CERT_FUNCTION_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data)

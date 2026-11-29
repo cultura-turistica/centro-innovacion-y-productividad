@@ -1,4 +1,5 @@
 "use client";
+import { sanitizeHTML } from '@/utils/sanitize';
 import React, { useState } from 'react';
 import { Eye, Ear, Heart, MessageSquare } from 'lucide-react';
 
@@ -19,7 +20,7 @@ export default function EmpathyMap({ data, themeColor = "#2563eb" }) {
   return (
     <div className="bg-slate-50 p-6 md:p-12 rounded-3xl border-2 border-dashed border-slate-300 mb-12">
       <h3 className="text-2xl font-bold text-center mb-4" style={{ color: themeColor }}>{data.title}</h3>
-      <p className="text-center text-slate-600 mb-8 max-w-2xl mx-auto" dangerouslySetInnerHTML={{ __html: data.description }} />
+      <p className="text-center text-slate-600 mb-8 max-w-2xl mx-auto" dangerouslySetInnerHTML={{ __html: sanitizeHTML(data.description) }} />
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         {Object.keys(content).map((key) => {

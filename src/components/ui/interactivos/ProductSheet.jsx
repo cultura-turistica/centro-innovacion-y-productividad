@@ -1,3 +1,4 @@
+import { sanitizeHTML } from '@/utils/sanitize';
 import React from 'react';
 import { FileText, CheckCircle2 } from 'lucide-react';
 
@@ -28,13 +29,13 @@ export default function ProductSheet({ data, themeColor = "#0f766e" }) {
               </div>
               <div className="md:w-2/3">
                 {campo.value ? (
-                  <p className="text-slate-800 font-medium leading-relaxed" dangerouslySetInnerHTML={{ __html: campo.value }} />
+                  <p className="text-slate-800 font-medium leading-relaxed" dangerouslySetInnerHTML={{ __html: sanitizeHTML(campo.value) }} />
                 ) : campo.items ? (
                   <ul className="space-y-2">
                     {campo.items.map((item, i) => (
                       <li key={i} className="flex items-start gap-2">
                         <CheckCircle2 size={18} className="mt-1 flex-shrink-0" style={{ color: themeColor }} />
-                        <span className="text-slate-800 leading-relaxed" dangerouslySetInnerHTML={{ __html: item }} />
+                        <span className="text-slate-800 leading-relaxed" dangerouslySetInnerHTML={{ __html: sanitizeHTML(item) }} />
                       </li>
                     ))}
                   </ul>

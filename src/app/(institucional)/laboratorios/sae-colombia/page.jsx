@@ -1,5 +1,5 @@
 import React from 'react';
-import SaeNoSSRWrapper from '../../../components/ui/DataLab/SaeColombia/SaeNoSSRWrapper';
+import SaeNoSSRWrapper from '@/components/ui/DataLab/SaeColombia/SaeNoSSRWrapper';
 
 export const metadata = {
   title: 'SAE Colombia: Inferencia de Pobreza | DataLab Cultura T',

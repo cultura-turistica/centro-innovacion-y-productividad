@@ -1,3 +1,4 @@
+import { sanitizeHTML } from '@/utils/sanitize';
 import React from 'react';
 import { Camera, Map, Star, Clock } from 'lucide-react';
 
@@ -31,7 +32,7 @@ export default function StoryboardCards({ data, themeColor = "#f97316" }) {
       {data.explicacion && (
         <div className="mt-10 bg-slate-50 border-l-4 p-6 rounded-r-2xl shadow-sm" style={{ borderColor: themeColor }}>
           <h4 className="font-bold text-lg mb-2" style={{ color: themeColor }}>{data.explicacion.title}</h4>
-          <p className="text-slate-700 text-sm leading-relaxed" dangerouslySetInnerHTML={{ __html: data.explicacion.text }} />
+          <p className="text-slate-700 text-sm leading-relaxed" dangerouslySetInnerHTML={{ __html: sanitizeHTML(data.explicacion.text) }} />
         </div>
       )}
     </div>

@@ -1,4 +1,5 @@
 "use client";
+import { sanitizeHTML } from '@/utils/sanitize';
 import React, { useState, useRef, useEffect } from 'react';
 import { Play, Pause, Headphones } from 'lucide-react';
 
@@ -148,7 +149,7 @@ export default function AudioPodcast({
             <div className={`overflow-hidden transition-all duration-500 ease-in-out ${showTranscript ? 'max-h-[800px] opacity-100' : 'max-h-0 opacity-0'}`}>
               <div 
                 className="px-10 pb-8 text-slate-600 leading-relaxed text-sm overflow-y-auto max-h-80 custom-scrollbar prose prose-slate"
-                dangerouslySetInnerHTML={{ __html: actualTranscript }}
+                dangerouslySetInnerHTML={{ __html: sanitizeHTML(actualTranscript) }}
               />
             </div>
           </div>

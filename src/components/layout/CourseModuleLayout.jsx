@@ -1,5 +1,4 @@
 import React from 'react';
-import Navbar from './Navbar';
 import Link from 'next/link';
 
 export default function CourseModuleLayout({ breadcrumbCourseTitle, breadcrumbCourseUrl, moduleTitle, themeColor, themeBgColor = "#faf9f6", children }) {
@@ -10,7 +9,6 @@ export default function CourseModuleLayout({ breadcrumbCourseTitle, breadcrumbCo
       ></div>
       
       <div className="relative z-10">
-        <Navbar />
         <main className="max-w-7xl mx-auto px-6 pt-32 pb-24 space-y-16">
           {/* Breadcrumb */}
           <nav className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-slate-400 mb-2">

@@ -139,6 +139,7 @@ export default function CentroPensamientoPage() {
                 <Calendar className="w-3.5 h-3.5 text-indigo-600" />
                 <span className="font-semibold text-slate-600">Año:</span>
                 <select
+                  aria-label="Filtrar publicaciones por año"
                   value={filtroAno}
                   onChange={e => setFiltroAno(e.target.value)}
                   className="bg-transparent text-xs text-slate-800 font-bold focus:outline-none cursor-pointer"
@@ -157,6 +158,7 @@ export default function CentroPensamientoPage() {
                 <ArrowUpDown className="w-3.5 h-3.5 text-slate-400" />
                 <span className="font-semibold text-slate-600">Ordenar:</span>
                 <select
+                  aria-label="Ordenar publicaciones"
                   value={orden}
                   onChange={e => setOrden(e.target.value)}
                   className="bg-transparent text-xs text-slate-800 font-medium focus:outline-none cursor-pointer"

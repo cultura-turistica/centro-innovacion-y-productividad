@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
-import AuditoriaSecopNoSSRWrapper from '../../../components/ui/DataLab/AuditoriaSecop/AuditoriaSecopNoSSRWrapper';
+import AuditoriaSecopNoSSRWrapper from '@/components/ui/DataLab/AuditoriaSecop/AuditoriaSecopNoSSRWrapper';
 
 export const metadata = {
   title: 'El Balance Real de las MiPymes en las Compras Públicas | DataLab Cultura T',

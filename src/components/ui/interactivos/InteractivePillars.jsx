@@ -1,4 +1,5 @@
 "use client";
+import { sanitizeHTML } from '@/utils/sanitize';
 import React, { useState } from 'react';
 import Image from 'next/image';
 
@@ -10,7 +11,7 @@ export default function InteractivePillars({ data }) {
     <div className="py-16">
       <div className="max-w-3xl mx-auto text-center mb-16 space-y-4">
         <h2 className="text-3xl font-black text-slate-900">{title}</h2>
-        <p className="text-lg text-slate-600 leading-relaxed" dangerouslySetInnerHTML={{ __html: description }}></p>
+        <p className="text-lg text-slate-600 leading-relaxed" dangerouslySetInnerHTML={{ __html: sanitizeHTML(description) }}></p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-6xl mx-auto px-4">

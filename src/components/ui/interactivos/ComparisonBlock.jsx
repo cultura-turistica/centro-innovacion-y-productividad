@@ -1,3 +1,4 @@
+import { sanitizeHTML } from '@/utils/sanitize';
 import React from 'react';
 
 export default function ComparisonBlock({ data, leftTheme: propLeftTheme = "slate", rightTheme: propRightTheme = "emerald" }) {
@@ -48,12 +49,12 @@ export default function ComparisonBlock({ data, leftTheme: propLeftTheme = "slat
       <div className={`${leftStyles.bg} p-8 rounded-3xl border ${leftStyles.border}`}>
         {leftData.title && <h4 className={`text-xl font-bold ${leftStyles.title} mb-2`}>{leftData.title}</h4>}
         {leftData.subtitle && <p className={`${leftStyles.subtitle} font-medium mb-4`}>{leftData.subtitle}</p>}
-        {leftData.content && <div className={`prose ${leftStyles.prose}`} dangerouslySetInnerHTML={{ __html: leftData.content }} />}
+        {leftData.content && <div className={`prose ${leftStyles.prose}`} dangerouslySetInnerHTML={{ __html: sanitizeHTML(leftData.content) }} />}
       </div>
       <div className={`${rightStyles.bg} p-8 rounded-3xl border ${rightStyles.border}`}>
         {rightData.title && <h4 className={`text-xl font-bold ${rightStyles.title} mb-2`}>{rightData.title}</h4>}
         {rightData.subtitle && <p className={`${rightStyles.subtitle} font-medium mb-4`}>{rightData.subtitle}</p>}
-        {rightData.content && <div className={`prose ${rightStyles.prose}`} dangerouslySetInnerHTML={{ __html: rightData.content }} />}
+        {rightData.content && <div className={`prose ${rightStyles.prose}`} dangerouslySetInnerHTML={{ __html: sanitizeHTML(rightData.content) }} />}
       </div>
     </div>
   );

@@ -12,7 +12,6 @@
     "deploy": "gh-pages -d out"
   },
   "dependencies": {
-    "crypto-js": "^4.2.0",
     "echarts": "^6.1.0",
     "firebase": "^12.17.1",
     "leaflet": "^1.9.4",

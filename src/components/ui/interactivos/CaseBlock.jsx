@@ -1,3 +1,4 @@
+import { sanitizeHTML } from '@/utils/sanitize';
 import React from 'react';
 
 export default function CaseBlock({ data, themeColor = "#2563eb", themeBg: propThemeBg = "bg-blue-50", themeBorder: propThemeBorder = "border-blue-200" }) {
@@ -28,22 +29,22 @@ export default function CaseBlock({ data, themeColor = "#2563eb", themeBg: propT
       )}
       
       <div className="space-y-4 mb-6">
-        {data.dolor && <p className="text-slate-700" dangerouslySetInnerHTML={{ __html: data.dolor }} />}
-        {data.ganancia && <p className="text-slate-700" dangerouslySetInnerHTML={{ __html: data.ganancia }} />}
-        {data.description && <p className="text-slate-700" dangerouslySetInnerHTML={{ __html: data.description }} />}
+        {data.dolor && <p className="text-slate-700" dangerouslySetInnerHTML={{ __html: sanitizeHTML(data.dolor) }} />}
+        {data.ganancia && <p className="text-slate-700" dangerouslySetInnerHTML={{ __html: sanitizeHTML(data.ganancia) }} />}
+        {data.description && <p className="text-slate-700" dangerouslySetInnerHTML={{ __html: sanitizeHTML(data.description) }} />}
       </div>
       
       {data.malaDecision && (
         <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
           <h4 className="font-bold text-rose-600 mb-2">{data.malaDecision.title}</h4>
-          <p className="text-slate-600" dangerouslySetInnerHTML={{ __html: data.malaDecision.text }} />
+          <p className="text-slate-600" dangerouslySetInnerHTML={{ __html: sanitizeHTML(data.malaDecision.text) }} />
         </div>
       )}
 
       {data.buenaDecision && (
         <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 mt-4">
           <h4 className="font-bold text-emerald-600 mb-2">{data.buenaDecision.title}</h4>
-          <p className="text-slate-600" dangerouslySetInnerHTML={{ __html: data.buenaDecision.text }} />
+          <p className="text-slate-600" dangerouslySetInnerHTML={{ __html: sanitizeHTML(data.buenaDecision.text) }} />
         </div>
       )}
     </div>

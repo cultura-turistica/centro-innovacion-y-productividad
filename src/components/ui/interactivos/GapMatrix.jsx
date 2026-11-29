@@ -1,3 +1,4 @@
+import { sanitizeHTML } from '@/utils/sanitize';
 import React from 'react';
 import { Settings, Tool, DollarSign } from 'lucide-react';
 
@@ -8,7 +9,7 @@ export default function GapMatrix({ data, themeColor = "#eab308" }) {
     <div className="bg-white rounded-3xl shadow-lg border border-slate-200 overflow-hidden mb-12">
       <div className="bg-slate-50 border-b border-slate-200 p-8 text-center">
         <h3 className="text-2xl font-bold mb-4" style={{ color: themeColor }}>{data.title}</h3>
-        <p className="text-slate-600 max-w-2xl mx-auto" dangerouslySetInnerHTML={{ __html: data.description }} />
+        <p className="text-slate-600 max-w-2xl mx-auto" dangerouslySetInnerHTML={{ __html: sanitizeHTML(data.description) }} />
       </div>
 
       <div className="p-4 md:p-8 space-y-6">

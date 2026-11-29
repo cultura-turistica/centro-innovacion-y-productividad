@@ -1,3 +1,4 @@
+import { sanitizeHTML } from '@/utils/sanitize';
 import React from 'react';
 import Image from 'next/image';
 
@@ -30,7 +31,7 @@ export default function PhoneMockupBlock({ data, themeColor = "#3b82f6" }) {
                 <h4 className="font-bold text-slate-800">{item.title}</h4>
                 <p 
                   className="text-sm text-slate-600 mt-1"
-                  dangerouslySetInnerHTML={{ __html: item.text || item.description }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeHTML(item.text || item.description) }}
                 />
               </div>
             </div>
@@ -60,7 +61,7 @@ export default function PhoneMockupBlock({ data, themeColor = "#3b82f6" }) {
               <h5 className="font-bold text-sm text-slate-800 mb-1">{item.title}</h5>
               <p 
                 className="text-xs text-slate-600 leading-relaxed"
-                dangerouslySetInnerHTML={{ __html: item.text || item.description }}
+                dangerouslySetInnerHTML={{ __html: sanitizeHTML(item.text || item.description) }}
               />
             </div>
           ))}
