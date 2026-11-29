@@ -1,5 +1,5 @@
 import React from 'react';
-import { PlayCircle, Clock, BookOpen, CheckCircle, ChevronRight, User, Lock } from 'lucide-react';
+import { PlayCircle, Clock, ChevronRight, User } from 'lucide-react';
 import Link from 'next/link';
 import VerticalVideoCard from '../ui/VerticalVideoCard';
 

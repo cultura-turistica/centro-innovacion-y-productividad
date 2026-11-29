@@ -21,12 +21,12 @@ export default function CentroPensamientoPage() {
   // Lista dinámica de años únicos para el selector
   const anosDisponibles = useMemo(() => {
     const setAnos = new Set(publicacionesCIP.map(p => p.ano).filter(Boolean));
-    return ['todos', ...Array.from(setAnos).sort((a, b) => b - a)];
+    return ['todos', ...Array.from(setAnos).toSorted((a, b) => b - a)];
   }, []);
 
   // Filtrado y búsqueda rápida combinada (Texto + Año)
   const publicacionesFiltradas = useMemo(() => {
-    let resultado = publicacionesCIP.filter(pub => {
+    const resultado = publicacionesCIP.filter(pub => {
       const q = busqueda.toLowerCase().trim();
       const coincideTexto = !q || (
         pub.titulo.toLowerCase().includes(q) ||
@@ -42,13 +42,16 @@ export default function CentroPensamientoPage() {
     });
 
     if (orden === 'ano-desc') {
-      resultado.sort((a, b) => Number(b.ano) - Number(a.ano));
-    } else if (orden === 'ano-asc') {
-      resultado.sort((a, b) => Number(a.ano) - Number(b.ano));
-    } else if (orden === 'titulo') {
-      resultado.sort((a, b) => a.titulo.localeCompare(b.titulo));
-    } else if (orden === 'isbn') {
-      resultado.sort((a, b) => a.isbn.localeCompare(b.isbn));
+      return resultado.toSorted((a, b) => Number(b.ano) - Number(a.ano));
+    }
+    if (orden === 'ano-asc') {
+      return resultado.toSorted((a, b) => Number(a.ano) - Number(b.ano));
+    }
+    if (orden === 'titulo') {
+      return resultado.toSorted((a, b) => a.titulo.localeCompare(b.titulo));
+    }
+    if (orden === 'isbn') {
+      return resultado.toSorted((a, b) => a.isbn.localeCompare(b.isbn));
     }
 
     return resultado;

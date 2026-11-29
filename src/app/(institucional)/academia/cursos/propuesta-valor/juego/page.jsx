@@ -1,5 +1,4 @@
 import React from 'react';
-import { COURSE_VIDEOS, toSchemaVideoObjects } from '@/config/site';
 import PropuestaValorGame from '@/components/ui/Academia/PropuestaValor/PropuestaValorGame';
 
 export const metadata = {
@@ -96,7 +95,6 @@ export default function PropuestaValorJuegoPage() {
           },
         ],
       },
-      ...toSchemaVideoObjects(COURSE_VIDEOS['propuesta-valor']),
     ],
   };
 

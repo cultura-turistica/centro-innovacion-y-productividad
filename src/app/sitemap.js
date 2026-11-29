@@ -1,7 +1,7 @@
 import { catalogoData } from '@/data/cursos/catalogo';
 import { dataRegistry } from '@/data/moduleRegistry';
 import { LAB_CATALOG_DATA } from '@/data/laboratorios/catalogoData';
-import { SITE_URL, COURSE_VIDEOS, toSitemapVideos } from '@/config/site';
+import { SITE_URL } from '@/config/site';
 
 export const dynamic = "force-static";
 
@@ -56,10 +56,6 @@ export default function sitemap() {
       priority: 0.9,
     };
 
-    if (COURSE_VIDEOS[course.slug]) {
-      courseEntry.videos = toSitemapVideos(COURSE_VIDEOS[course.slug]);
-    }
-
     courseRoutes.push(courseEntry);
 
     if (course.slug === 'calculadora-costeo') {
@@ -75,7 +71,6 @@ export default function sitemap() {
         lastModified: courseModDate,
         changeFrequency: 'monthly',
         priority: 0.9,
-        videos: toSitemapVideos(COURSE_VIDEOS['propuesta-valor'].slice(1)),
       });
     }
   });

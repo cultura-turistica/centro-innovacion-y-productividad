@@ -1,5 +1,4 @@
 import React from 'react';
-import { COURSE_VIDEOS, toSchemaVideoObjects } from '@/config/site';
 import { notFound } from 'next/navigation';
 import CourseSyllabusLayout from '@/components/layout/CourseSyllabusLayout';
 import { getCourseConfig } from '@/data/courseRegistry';
@@ -105,21 +104,6 @@ export default async function DynamicSyllabusPage({ params }) {
       hasPart: modulesList,
     },
   ];
-
-  if (COURSE_VIDEOS[curso]) {
-    graphItems.push(...toSchemaVideoObjects(COURSE_VIDEOS[curso]));
-  } else if (syllabusData.sidebar?.video?.youtubeId) {
-    const yId = syllabusData.sidebar.video.youtubeId;
-    graphItems.push({
-      '@type': 'VideoObject',
-      name: `Video Explicativo: ${config.title}`,
-      description: config.description,
-      thumbnailUrl: [`https://img.youtube.com/vi/${yId}/hqdefault.jpg`],
-      uploadDate: '2026-09-01T08:00:00-05:00',
-      contentUrl: `https://www.youtube.com/watch?v=${yId}`,
-      embedUrl: `https://www.youtube.com/embed/${yId}`,
-    });
-  }
 
   const jsonLd = {
     '@context': 'https://schema.org',
