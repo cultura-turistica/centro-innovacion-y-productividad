@@ -2,6 +2,7 @@
 import { sanitizeHTML } from '@/utils/sanitize';
 import React, { useState, useRef, useEffect, useId } from 'react';
 import { Play, Pause, Headphones } from 'lucide-react';
+import { trackEvent } from '@/lib/analytics';
 
 export default function AudioPodcast({ 
   title, 
@@ -21,6 +22,7 @@ export default function AudioPodcast({
   const [duration, setDuration] = useState(0);
   const [showTranscript, setShowTranscript] = useState(false);
   const audioRef = useRef(null);
+  const hasTrackedPlayRef = useRef(false);
   const transcriptId = useId();
 
   // Audio setup
@@ -56,6 +58,13 @@ export default function AudioPodcast({
     if (audioRef.current.paused) {
       audioRef.current.play();
       setIsPlaying(true);
+      if (!hasTrackedPlayRef.current) {
+        hasTrackedPlayRef.current = true;
+        trackEvent('cip_audio_reproducido', {
+          audio_titulo: actualTitle,
+          audio_src: actualAudioSrc,
+        });
+      }
     } else {
       audioRef.current.pause();
       setIsPlaying(false);

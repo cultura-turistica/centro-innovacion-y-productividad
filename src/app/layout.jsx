@@ -1,7 +1,9 @@
 import './globals.css'
 import Navbar from '@/components/layout/Navbar';
+import AnalyticsTracker from '@/components/AnalyticsTracker';
 import Script from 'next/script';
 import { GA_ID } from '@/config/site';
+import { PRODUCTION_ANALYTICS_HOST } from '@/lib/analytics';
 
 export const metadata = {
   metadataBase: new URL('https://cip.cultura-t.com'),
@@ -82,12 +84,16 @@ export default function RootLayout({ children }) {
         />
         <Script id="google-analytics" strategy="afterInteractive">
           {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${GA_ID}');
+            if (window.location.hostname === '${PRODUCTION_ANALYTICS_HOST}') {
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              window.gtag = gtag;
+              gtag('js', new Date());
+              gtag('config', '${GA_ID}');
+            }
           `}
         </Script>
+        <AnalyticsTracker />
         <Navbar />
         {children}
       </body>

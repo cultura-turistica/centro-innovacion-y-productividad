@@ -1,6 +1,7 @@
 "use client";
 import React, { useState, useMemo } from 'react';
 import { publicacionesCIP } from '@/data/centro-conocimiento/publicacionesData';
+import { trackEvent } from '@/lib/analytics';
 import {
   FileText,
   Search,
@@ -59,6 +60,14 @@ export default function CentroPensamientoPage() {
 
   const alternarOrdenAno = () => {
     setOrden(prev => prev === 'ano-desc' ? 'ano-asc' : 'ano-desc');
+  };
+
+  const handlePdfOpen = (pub) => {
+    trackEvent('cip_pdf_descargado', {
+      publicacion_id: pub.id,
+      publicacion_titulo: pub.titulo,
+      pdf_url: pub.pdfUrl,
+    });
   };
 
   return (
@@ -234,6 +243,7 @@ export default function CentroPensamientoPage() {
                             href={pub.pdfUrl}
                             target="_blank"
                             rel="noopener noreferrer"
+                            onClick={() => handlePdfOpen(pub)}
                             className="font-bold text-slate-900 group-hover:text-indigo-600 transition-colors leading-snug inline-block hover:underline"
                           >
                             {pub.titulo}
@@ -268,6 +278,7 @@ export default function CentroPensamientoPage() {
                             href={pub.pdfUrl}
                             target="_blank"
                             rel="noopener noreferrer"
+                            onClick={() => handlePdfOpen(pub)}
                             className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white transition-colors border border-indigo-100 whitespace-nowrap shadow-2xs"
                             title="Ver documento oficial en PDF"
                           >
@@ -311,7 +322,7 @@ export default function CentroPensamientoPage() {
                     </div>
 
                     <h2 className="text-base font-bold text-slate-900 leading-snug mb-3 hover:text-indigo-600 transition-colors">
-                      <a href={pub.pdfUrl} target="_blank" rel="noopener noreferrer">
+                      <a href={pub.pdfUrl} target="_blank" rel="noopener noreferrer" onClick={() => handlePdfOpen(pub)}>
                         {pub.titulo}
                       </a>
                     </h2>
@@ -340,6 +351,7 @@ export default function CentroPensamientoPage() {
                       href={pub.pdfUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => handlePdfOpen(pub)}
                       className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition-colors shadow-2xs"
                     >
                       <FileText className="w-3.5 h-3.5" />

@@ -7,6 +7,11 @@ import { dataRegistry } from '../src/data/moduleRegistry.js';
 import { catalogoData } from '../src/data/cursos/catalogo.js';
 import { LAB_CATALOG_DATA } from '../src/data/laboratorios/catalogoData.js';
 import { GA_ID } from '../src/config/site.js';
+import {
+  PRODUCTION_ANALYTICS_HOST,
+  isProductionAnalyticsHost,
+  classifyRouteEvent,
+} from '../src/lib/analytics.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '..');
@@ -100,4 +105,66 @@ test('SEO Técnico Integral - Hubs, Cursos, Módulos, DataLabs y Sitemap automá
   assert.ok(!sitemapSource.includes('/centro-conocimiento/publicaciones'), 'sitemap.js no debe incluir redirecciones');
   assert.ok(!sitemapSource.includes('/verificador'), 'sitemap.js no debe incluir alias duplicados');
   assert.ok(!sitemapSource.includes('/certificacion'), 'sitemap.js no debe incluir pantallas vacías de examen /certificacion');
+});
+
+test('Analytics Producción y Eventos Clave - Filtro localhost y clasificación de rutas', () => {
+  assert.equal(PRODUCTION_ANALYTICS_HOST, 'cip.cultura-t.com');
+  assert.equal(isProductionAnalyticsHost('cip.cultura-t.com'), true);
+  assert.equal(isProductionAnalyticsHost('localhost'), false);
+  assert.equal(isProductionAnalyticsHost('127.0.0.1'), false);
+  assert.equal(isProductionAnalyticsHost('0.0.0.0'), false);
+  assert.equal(isProductionAnalyticsHost(''), false);
+  assert.equal(isProductionAnalyticsHost('preview.example.com'), false);
+
+  assert.deepEqual(
+    classifyRouteEvent('/academia/cursos/turismo-comunitario/modulo-1'),
+    {
+      name: 'cip_modulo_visto',
+      params: {
+        curso: 'turismo-comunitario',
+        modulo: 'modulo-1',
+        page_path: '/academia/cursos/turismo-comunitario/modulo-1',
+      },
+    }
+  );
+
+  assert.deepEqual(
+    classifyRouteEvent('/laboratorios/sae-colombia'),
+    {
+      name: 'cip_datalab_visto',
+      params: {
+        datalab: 'sae-colombia',
+        page_path: '/laboratorios/sae-colombia',
+      },
+    }
+  );
+
+  assert.deepEqual(
+    classifyRouteEvent('/academia/cursos/calculadora-costeo/herramienta'),
+    {
+      name: 'cip_herramienta_usada',
+      params: {
+        herramienta: 'calculadora-costeo/herramienta',
+        page_path: '/academia/cursos/calculadora-costeo/herramienta',
+      },
+    }
+  );
+
+  assert.deepEqual(
+    classifyRouteEvent('/academia/cursos/propuesta-valor/juego'),
+    {
+      name: 'cip_herramienta_usada',
+      params: {
+        herramienta: 'propuesta-valor/juego',
+        page_path: '/academia/cursos/propuesta-valor/juego',
+      },
+    }
+  );
+
+  assert.equal(classifyRouteEvent('/'), null);
+
+  const layoutSource = fs.readFileSync(path.join(repoRoot, 'src/app/layout.jsx'), 'utf8');
+  assert.ok(layoutSource.includes('PRODUCTION_ANALYTICS_HOST'), 'layout.jsx debe importar PRODUCTION_ANALYTICS_HOST');
+  assert.ok(layoutSource.includes('window.location.hostname'), 'layout.jsx debe filtrar GA4 por hostname');
+  assert.ok(layoutSource.includes('AnalyticsTracker'), 'layout.jsx debe montar AnalyticsTracker');
 });
