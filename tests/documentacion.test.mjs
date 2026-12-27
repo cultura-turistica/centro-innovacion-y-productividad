@@ -49,8 +49,11 @@ test('Documentación CIP - Los 4 documentos oficiales publicados y PDFs físicos
 });
 
 test('Documentación CIP - Circulares estandarizadas cumplen formato de archivo', () => {
+  assert.ok(circularesCIP.length >= 3, 'Deben estar publicadas al menos las 3 circulares de 2026');
+  const registros = new Set();
   for (const item of circularesCIP) {
     assert.ok(item.id && item.codigo && item.titulo && item.pdfUrl, 'Campos mínimos de circular');
+    if (item.registro) registros.add(item.registro);
     const fileName = path.basename(item.pdfUrl);
     assert.match(
       fileName,
@@ -59,6 +62,10 @@ test('Documentación CIP - Circulares estandarizadas cumplen formato de archivo'
     );
     const diskPath = path.join(repoRoot, 'public', item.pdfUrl.replace(/^\//, ''));
     assert.ok(fs.existsSync(diskPath), `No existe PDF de circular: ${diskPath}`);
+    assert.ok(fs.statSync(diskPath).size > 5_000, `PDF vacío o corrupto: ${diskPath}`);
+  }
+  for (const esperado of ['CI-2026-001', 'CI-2026-002', 'CI-2026-003']) {
+    assert.ok(registros.has(esperado), `Falta la circular ${esperado} en circularesCIP`);
   }
 });
 

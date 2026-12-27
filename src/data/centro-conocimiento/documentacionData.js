@@ -110,4 +110,53 @@ export const documentosCIP = [
  * Se poblará conforme se aprueben bajo la Plantilla Maestra Institucional
  * (ver DOCUMENTACION_CIP_RULES.md).
  */
-export const circularesCIP = [];
+export const circularesCIP = [
+  {
+    id: 'ci-2026-003',
+    consecutivo: 3,
+    codigo: 'Circular Interna No. 003-2026',
+    registro: 'CI-2026-003',
+    titulo:
+      'Identidad institucional, comunicación clara y alianzas académicas con la Universidad Nacional de Colombia',
+    categoria: 'Alianzas y Cultura',
+    ano: '2026',
+    fecha: '2026-12-20',
+    fechaLegible: '20 de diciembre de 2026',
+    updatedAt: '2026-12-27',
+    estado: 'Vigente',
+    pdfUrl:
+      '/assets/documentacion/2026/circular-interna-003-2026-alianzas-unal-cultura.pdf',
+  },
+  {
+    id: 'ci-2026-002',
+    consecutivo: 2,
+    codigo: 'Circular Interna No. 002-2026',
+    registro: 'CI-2026-002',
+    titulo:
+      'Convocatoria a jornada de socialización del Plan Estratégico 2026–2029 y encuesta diagnóstica',
+    categoria: 'Cultura Organizacional',
+    ano: '2026',
+    fecha: '2026-12-19',
+    fechaLegible: '19 de diciembre de 2026',
+    updatedAt: '2026-12-27',
+    estado: 'Vigente',
+    pdfUrl:
+      '/assets/documentacion/2026/circular-interna-002-2026-jornada-socializacion.pdf',
+  },
+  {
+    id: 'ci-2026-001',
+    consecutivo: 1,
+    codigo: 'Circular Interna No. 001-2026',
+    registro: 'CI-2026-001',
+    titulo:
+      'Lineamientos de cultura organizacional, apropiación social y reglas de emisión electrónica de circulares',
+    categoria: 'Gobernanza y Cultura',
+    ano: '2026',
+    fecha: '2026-12-19',
+    fechaLegible: '19 de diciembre de 2026',
+    updatedAt: '2026-12-27',
+    estado: 'Vigente',
+    pdfUrl:
+      '/assets/documentacion/2026/circular-interna-001-2026-cultura-y-emision-electronica.pdf',
+  },
+];

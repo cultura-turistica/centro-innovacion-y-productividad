@@ -91,6 +91,7 @@ iceberg-video/
 
 # AI Internal Files
 ARCHITECTURE_RULES.md
+INFRASTRUCTURE_CAPABILITIES.md
 rewrite_experiencias.js
 
 # Internal AI and Draft Documentation (DO NOT COMMIT)
