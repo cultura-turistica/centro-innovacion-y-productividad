@@ -1,6 +1,7 @@
 import { catalogoData } from '@/data/cursos/catalogo';
 import { dataRegistry } from '@/data/moduleRegistry';
 import { LAB_CATALOG_DATA } from '@/data/laboratorios/catalogoData';
+import { documentosCIP } from '@/data/centro-conocimiento/documentacionData';
 import { SITE_URL } from '@/config/site';
 
 export const dynamic = "force-static";
@@ -21,12 +22,19 @@ export default function sitemap() {
     .toSorted()
     .at(-1) || '2026-11-29';
 
+  const latestDocDate = documentosCIP
+    .filter((d) => d.updatedAt)
+    .map((d) => d.updatedAt)
+    .toSorted()
+    .at(-1) || '2026-12-26';
+
   // 1. Rutas Principales e Institucionales Indexables
   const mainRoutes = [
     { url: baseUrl, lastModified: new Date('2026-11-29'), changeFrequency: 'weekly', priority: 1.0 },
     { url: `${baseUrl}/academia`, lastModified: new Date(latestCourseDate), changeFrequency: 'weekly', priority: 0.95 },
     { url: `${baseUrl}/laboratorio`, lastModified: new Date(latestLabDate), changeFrequency: 'weekly', priority: 0.95 },
-    { url: `${baseUrl}/centro-conocimiento`, lastModified: new Date('2026-11-29'), changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${baseUrl}/centro-conocimiento`, lastModified: new Date(latestDocDate), changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${baseUrl}/centro-conocimiento/documentacion`, lastModified: new Date(latestDocDate), changeFrequency: 'weekly', priority: 0.85 },
     { url: `${baseUrl}/centro-conocimiento/proyectos`, lastModified: new Date('2026-11-29'), changeFrequency: 'monthly', priority: 0.85 },
     { url: `${baseUrl}/verificar`, lastModified: new Date('2026-11-29'), changeFrequency: 'monthly', priority: 0.6 },
   ];

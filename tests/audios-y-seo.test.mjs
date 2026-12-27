@@ -56,6 +56,7 @@ test('SEO Técnico Integral - Hubs, Cursos, Módulos, DataLabs y Sitemap automá
     'src/app/(institucional)/academia/page.jsx',
     'src/app/(institucional)/laboratorio/page.jsx',
     'src/app/(institucional)/centro-conocimiento/page.jsx',
+    'src/app/(institucional)/centro-conocimiento/documentacion/page.jsx',
     'src/app/(institucional)/centro-conocimiento/proyectos/page.jsx',
     'src/app/(institucional)/verificar/page.jsx',
     'src/app/(institucional)/academia/cursos/[curso]/page.jsx',
@@ -102,6 +103,8 @@ test('SEO Técnico Integral - Hubs, Cursos, Módulos, DataLabs y Sitemap automá
 
   const sitemapSource = fs.readFileSync(path.join(repoRoot, 'src/app/sitemap.js'), 'utf8');
   assert.ok(sitemapSource.includes('LAB_CATALOG_DATA'), 'sitemap.js debe importar LAB_CATALOG_DATA dinámicamente');
+  assert.ok(sitemapSource.includes('documentosCIP'), 'sitemap.js debe importar documentosCIP dinámicamente');
+  assert.ok(!sitemapSource.includes('/centro-conocimiento/comunicados'), 'sitemap.js no debe incluir comunicados sin estandarizar');
   assert.ok(!sitemapSource.includes('/centro-conocimiento/publicaciones'), 'sitemap.js no debe incluir redirecciones');
   assert.ok(!sitemapSource.includes('/verificador'), 'sitemap.js no debe incluir alias duplicados');
   assert.ok(!sitemapSource.includes('/certificacion'), 'sitemap.js no debe incluir pantallas vacías de examen /certificacion');

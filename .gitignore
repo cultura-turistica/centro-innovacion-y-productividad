@@ -54,6 +54,7 @@ inspect_fontur_data.py
 *.xls
 *.pdf
 !public/assets/docs/*.pdf
+!public/assets/documentacion/**/*.pdf
 !public/assets/docs/*.xlsx
 *.parquet
 *.sqlite
@@ -114,6 +115,13 @@ public/assets/certificados/
 !functions/assets/*.pdf
 !functions/pnpm-workspace.yaml
 !public/assets/docs/*.xlsx
+
+# Pipeline cartográfico local IGAC (shapefiles, entorno Python y planchas)
+mapa/
+
+# Carpeta temporal de evaluación CIP (NO subir a GitHub)
+carpeta temporal para evaluación/
+
 
 
 

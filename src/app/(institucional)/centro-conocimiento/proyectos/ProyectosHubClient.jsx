@@ -5,7 +5,8 @@ import { registroIdi } from '@/data/centro-conocimiento/registroIdi';
 import IDiBadge from '@/components/ui/conocimiento/IDiBadge';
 import FichaTecnicaViewer from '@/components/ui/conocimiento/FichaTecnicaViewer';
 import TerritorialMapWrapper from '@/components/ui/conocimiento/TerritorialMapWrapper';
-import { X } from 'lucide-react';
+import CentroConocimientoTabs from '@/components/centro-conocimiento/CentroConocimientoTabs';
+import { ChevronRight, X } from 'lucide-react';
 
 const INITIAL_PROYECTOS = Object.values(registroIdi).filter(item => item.tipoIDI === 'i');
 const INITIAL_CATEGORIES = [
@@ -93,13 +94,27 @@ export default function ProyectosHubPage() {
     <main className="pb-20 relative">
         
         {/* SECCIÓN 1: HERO MAP */}
-        <section className="bg-transparent border-b border-slate-200/50 pt-16 pb-12">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center gap-3 mb-4">
-              <Link href="/centro-conocimiento" className="text-slate-400 hover:text-emerald-600 transition-colors text-sm font-medium flex items-center gap-1">
-                &larr; Volver al Centro
+        <section className="bg-transparent border-b border-slate-200/50 pt-32 pb-12">
+          <div className="max-w-7xl mx-auto px-6">
+            <nav
+              aria-label="Ruta de navegación"
+              className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-widest text-slate-400 mb-6"
+            >
+              <Link href="/" className="hover:text-[#0a275a] transition-colors">
+                Inicio
               </Link>
-            </div>
+              <ChevronRight className="w-3 h-3" aria-hidden="true" />
+              <Link
+                href="/centro-conocimiento"
+                className="hover:text-[#0a275a] transition-colors"
+              >
+                Centro de Conocimiento
+              </Link>
+              <ChevronRight className="w-3 h-3" aria-hidden="true" />
+              <span className="text-[#f37321]">Proyectos</span>
+            </nav>
+
+            <CentroConocimientoTabs activeSection="proyectos" />
             
             <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center">
               <div className="w-full lg:w-1/3">
