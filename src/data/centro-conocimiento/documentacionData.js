@@ -122,7 +122,7 @@ export const circularesCIP = [
     ano: '2026',
     fecha: '2026-12-20',
     fechaLegible: '20 de diciembre de 2026',
-    updatedAt: '2026-12-27',
+    updatedAt: '2026-12-28',
     estado: 'Vigente',
     pdfUrl:
       '/assets/documentacion/2026/circular-interna-003-2026-alianzas-unal-cultura.pdf',
@@ -138,7 +138,7 @@ export const circularesCIP = [
     ano: '2026',
     fecha: '2026-12-19',
     fechaLegible: '19 de diciembre de 2026',
-    updatedAt: '2026-12-27',
+    updatedAt: '2026-12-28',
     estado: 'Vigente',
     pdfUrl:
       '/assets/documentacion/2026/circular-interna-002-2026-jornada-socializacion.pdf',
@@ -154,7 +154,7 @@ export const circularesCIP = [
     ano: '2026',
     fecha: '2026-12-19',
     fechaLegible: '19 de diciembre de 2026',
-    updatedAt: '2026-12-27',
+    updatedAt: '2026-12-28',
     estado: 'Vigente',
     pdfUrl:
       '/assets/documentacion/2026/circular-interna-001-2026-cultura-y-emision-electronica.pdf',
