@@ -66,15 +66,19 @@ Todos los nombres de archivo en `public/assets/documentacion/<año>/` deben usar
 
 ---
 
-## 5. Plantilla Maestra Institucional (estándar visual de PDFs)
+## 5. Plantilla Maestra Institucional (estándar visual ISO 9001 v2.0)
 
-Todos los documentos nuevos que se publiquen en esta sección deben cumplir la Plantilla Maestra de CULTURA T S.A.S.:
+Todos los documentos nuevos y actualizados que se publiquen en esta sección deben cumplir la Plantilla Maestra v2.0 de CULTURA T S.A.S., basada en principios sobrios de diseño editorial institucional (estándar ISO 9001):
 
-- **Tamaño y márgenes:** papel Carta vertical (`215,9 × 279,4 mm`), márgenes fijos de `25 mm` (superior, inferior e izquierdo) y `20 mm` (derecho). Páginas horizontales (diagramas): `20 mm` en los cuatro lados.
-- **Tipografía:** `Calibri` (respaldada con `Carlito` embebida) en cuerpo (`10 pt`) y tablas; `Poppins` únicamente para el título principal de portada.
-- **Color de texto:** estrictamente negro (`#000000`) o blanco (`#FFFFFF`) sobre cabeceras institucionales (`#0D276A`). Encabezados y pies de página de `8,5 pt` en gris neutro (`#4B5563`).
-- **Paleta institucional oficial:** azul marino `#0D276A`, celeste `#68A2EA`, rojo `#BE3034` y amarillo `#F5D34F` (los tres últimos reservados a arcos, barra inferior y detalles gráficos de marca).
-- **Redacción:** síntesis ejecutiva, lenguaje claro y sin repeticiones ni notas de auditoría interna en documentos públicos.
+- **Tamaño y márgenes:** papel Carta vertical (`215,9 × 279,4 mm`), portada y cartas con `25 mm` (superior, inferior e izquierdo) y `20 mm` (derecho); páginas internas con encabezado ISO 9001 dentro del flujo (`13 mm` superior, `15,5 mm` inferior, `25 mm` izquierdo y `20 mm` derecho). Páginas horizontales (diagramas): `10,5 mm` superior, `13,5 mm` inferior y `20 mm` laterales.
+- **Encabezado de control documental ISO 9001:** en páginas internas (y página única en formatos de control como `FOR-GOV-003`), tabla de 3 columnas sin colores ni fondos, bordes `0,5 pt` negros y todo contenido centrado horizontal y verticalmente: logotipo `CULTURA T S.A.S.` a la izquierda, entidad y nombre oficial del documento al centro, y cuatro filas a la derecha (`Código`, `Versión`, `Fecha` y `Página X de Y`). Se prohíbe el encabezado tipo línea web.
+- **Cero separadores debajo de títulos:** ningún título principal, subtítulo o portada lleva línea inferior, barra decorativa ni subrayado. La jerarquía se construye únicamente mediante tamaño, peso, numeración decimal y espacio en blanco.
+- **Tablas institucionales sobrias:** fondo blanco puro (`#FFFFFF`), bordes `0,5 pt` en negro (`#000000`), títulos de columna en negro sobre fondo blanco (centrados y en negrita) y celdas de datos en peso regular (`400`, **sin negritas de refuerzo**, sin colores ni filas alternas sombreadas).
+- **Cero recuadros de énfasis:** no usar cajas sombreadas, notas con borde superior/lateral de color, tiras de KPI ni etiquetas de adorno. Toda nota o aclaración va como párrafo normal justificado.
+- **Tipografía y alineación:** `Calibri` (respaldada con `Carlito` embebida) en todo el documento y strictly negro (`#000000`). Todo párrafo, ítem de lista y celda descriptiva va **justificado a ambos lados sin palabras partidas** (`hyphens: none`, códigos `FOR-XXX`, `MAN-OP-001`, rangos de años y porcentajes protegidos contra saltos de línea). Las columnas cortas de código, paso, fecha, estado, nivel o retención se centran.
+- **Pie de página:** una sola línea discreta (`7,7 pt`) **sin línea separadora**, sobre la barra institucional inferior de 4 colores (`#0D276A`, `#68A2EA`, `#BE3034`, `#F5D34F`). Los arcos superiores de marca se reservan a portadas, cartas y circulares.
+- **Diagramas técnicos:** fondo blanco, trazos negros limpios y legibles, sin rellenos oscuros decorativos ni gradientes.
+- **Redacción:** síntesis ejecutiva, lenguaje claro, títulos y columnas directas sin nombres artificiales ni notas de auditoría interna en documentos públicos.
 
 ---
 

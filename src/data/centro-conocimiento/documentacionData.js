@@ -32,7 +32,7 @@ export const documentosCIP = [
     fechaLegible: '26 de diciembre de 2026',
     entradaEnVigor: '1 de enero de 2027',
     actoAprobacion: 'Acta de Dirección General No. 011-2026',
-    updatedAt: '2026-12-26',
+    updatedAt: '2026-12-28',
     estado: 'Vigente',
     dependencia: 'Dirección de Operaciones e Innovación y CIP Cultura T',
     resumen:
@@ -53,7 +53,7 @@ export const documentosCIP = [
     fechaLegible: '26 de diciembre de 2026',
     entradaEnVigor: '1 de enero de 2027',
     actoAprobacion: 'Acta de Dirección General No. 011-2026',
-    updatedAt: '2026-12-26',
+    updatedAt: '2026-12-28',
     estado: 'Vigente',
     dependencia: 'Dirección General',
     resumen:
@@ -74,7 +74,7 @@ export const documentosCIP = [
     fechaLegible: '26 de diciembre de 2026',
     entradaEnVigor: '26 de diciembre de 2026',
     actoAprobacion: 'Aprobación firmada por Gerencia General',
-    updatedAt: '2026-12-26',
+    updatedAt: '2026-12-28',
     estado: 'Vigente',
     dependencia: 'Laboratorio de Datos y Tecnología',
     resumen:
@@ -89,17 +89,17 @@ export const documentosCIP = [
     categoria: 'Mejora Continua',
     version: '2024–2026',
     vigencia: 'Trienal',
-    paginas: 6,
+    paginas: 7,
     ano: '2026',
     fecha: '2026-12-26',
     fechaLegible: '26 de diciembre de 2026',
     entradaEnVigor: '26 de diciembre de 2026',
     actoAprobacion: 'Aprobación firmada por Gerencia General',
-    updatedAt: '2026-12-26',
+    updatedAt: '2026-12-28',
     estado: 'Vigente',
     dependencia: 'Comité Técnico de I+D+i',
     resumen:
-      'Sistematización de aprendizajes, dificultades operativas y acciones preventivas 2027 del ciclo 2024–2026.',
+      'Sistematización de aprendizajes, gobierno metodológico, control de campo y acciones preventivas 2027 del ciclo 2024–2026.',
     pdfUrl:
       '/assets/documentacion/2026/for-cip-010-lecciones-aprendidas-2024-2026.pdf',
   },
