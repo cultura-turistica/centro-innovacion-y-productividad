@@ -72,6 +72,9 @@ export default function DocumentacionClient() {
     );
   }, [query, filtroAnoCirc]);
 
+  const withCacheBust = (url, item) =>
+    `${url}?v=${encodeURIComponent(item.revision || item.updatedAt || '1')}`;
+
   const handleDocOpen = (doc) => {
     trackEvent('cip_documento_descargado', {
       documento_id: doc.id,
@@ -291,7 +294,7 @@ export default function DocumentacionClient() {
                             </td>
                             <td className="py-3.5 px-4 text-center whitespace-nowrap">
                               <a
-                                href={doc.pdfUrl}
+                                href={withCacheBust(doc.pdfUrl, doc)}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 onClick={() => handleDocOpen(doc)}
@@ -404,7 +407,7 @@ export default function DocumentacionClient() {
                                 <td className="py-3.5 px-4 text-center whitespace-nowrap">
                                   <div className="inline-flex items-center gap-1.5">
                                     <a
-                                      href={item.pdfUrl}
+                                      href={withCacheBust(item.pdfUrl, item)}
                                       target="_blank"
                                       rel="noopener noreferrer"
                                       onClick={() =>
@@ -420,7 +423,7 @@ export default function DocumentacionClient() {
                                     </a>
                                     {item.piezaUrl && (
                                       <a
-                                        href={item.piezaUrl}
+                                        href={withCacheBust(item.piezaUrl, item)}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         onClick={() =>

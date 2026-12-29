@@ -95,6 +95,11 @@ Todos los documentos nuevos y actualizados que se publiquen en esta sección deb
 
 ---
 
-## 7. Regla para circulares internas
+## 7. Regla para circulares internas (política de emisión electrónica trazable)
 
-Las circulares internas se incorporan en el arreglo `circularesCIP` de `src/data/centro-conocimiento/documentacionData.js` **solo cuando estén estandarizadas con la Plantilla Maestra y firmadas**. Mientras tanto, la sección **Circulares internas** permanece visible en `/centro-conocimiento/documentacion` con un aviso sobrio de estado y sin enlaces a borradores.
+Las circulares internas se incorporan en el arreglo `circularesCIP` de `src/data/centro-conocimiento/documentacionData.js` una vez estandarizadas bajo la Plantilla Maestra v2.0:
+
+- **Sin datos personales:** se emiten y aprueban exclusivamente por rol institucional (p. ej., *Gerencia General y Representación Legal — CULTURA T S.A.S.*, *Dirección del CIP CULTURA T*, *Dirección de Proyectos y Alianzas — CULTURA T S.A.S.*), **sin nombres propios de personas, teléfonos personales ni correos personales**. El único canal institucional de contacto es `admin@cultura-t.com`.
+- **Alcance legal:** conforme al numeral 3 de la Circular Interna No. 001-2026, la Ley 527 de 1999 y el Decreto 2364 de 2012, las circulares y constancias internas no requieren firma autógrafa. Esta política **no** afirma que GitHub reemplace una firma ni sustituye la firma autógrafa o certificada cuando la ley o los estatutos la exijan.
+- **Estampa de tiempo y trazabilidad verificable:** cada circular incorpora una estampa de tiempo oficial en hora legal de Colombia (`UTC-5`), un hash `SHA-256` determinista de emisión, etiqueta/release anotada en GitHub (`CI-AAAA-XXX`) y registro del hash `SHA-256` binario del archivo PDF en `public/assets/documentacion/<año>/integridad-circulares-<año>.json`.
+- **Caché del portal:** los enlaces de descarga de `DocumentacionClient.jsx` incluyen el parámetro de versión `?v=<revision>` para garantizar que el navegador siempre sirva la edición más reciente publicada en producción.

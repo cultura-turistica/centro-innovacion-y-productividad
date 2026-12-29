@@ -33,6 +33,7 @@ export const documentosCIP = [
     entradaEnVigor: '1 de enero de 2027',
     actoAprobacion: 'Acta de Dirección General No. 011-2026',
     updatedAt: '2026-12-28',
+    revision: '20261228-2',
     estado: 'Vigente',
     dependencia: 'Dirección de Operaciones e Innovación y CIP Cultura T',
     resumen:
@@ -54,6 +55,7 @@ export const documentosCIP = [
     entradaEnVigor: '1 de enero de 2027',
     actoAprobacion: 'Acta de Dirección General No. 011-2026',
     updatedAt: '2026-12-28',
+    revision: '20261228-2',
     estado: 'Vigente',
     dependencia: 'Dirección General',
     resumen:
@@ -75,6 +77,7 @@ export const documentosCIP = [
     entradaEnVigor: '26 de diciembre de 2026',
     actoAprobacion: 'Aprobación firmada por Gerencia General',
     updatedAt: '2026-12-28',
+    revision: '20261228-2',
     estado: 'Vigente',
     dependencia: 'Laboratorio de Datos y Tecnología',
     resumen:
@@ -96,6 +99,7 @@ export const documentosCIP = [
     entradaEnVigor: '26 de diciembre de 2026',
     actoAprobacion: 'Aprobación firmada por Gerencia General',
     updatedAt: '2026-12-28',
+    revision: '20261228-2',
     estado: 'Vigente',
     dependencia: 'Comité Técnico de I+D+i',
     resumen:
@@ -123,6 +127,9 @@ export const circularesCIP = [
     fecha: '2026-12-20',
     fechaLegible: '20 de diciembre de 2026',
     updatedAt: '2026-12-28',
+    revision: '20261228-2',
+    estampaTiempo: '2026-12-20T16:00:00-05:00',
+    hashEmision: 'b96e6388b9e119496cefc888df787aef40f1eb5f711f048e92fe783d7c6aad36',
     estado: 'Vigente',
     pdfUrl:
       '/assets/documentacion/2026/circular-interna-003-2026-alianzas-unal-cultura.pdf',
@@ -139,6 +146,9 @@ export const circularesCIP = [
     fecha: '2026-12-19',
     fechaLegible: '19 de diciembre de 2026',
     updatedAt: '2026-12-28',
+    revision: '20261228-2',
+    estampaTiempo: '2026-12-19T17:30:00-05:00',
+    hashEmision: '9e4c6f6a91436d2a0e5a173a2006ce394c131ec27441ebc9ccadf47220981f12',
     estado: 'Vigente',
     pdfUrl:
       '/assets/documentacion/2026/circular-interna-002-2026-jornada-socializacion.pdf',
@@ -155,6 +165,9 @@ export const circularesCIP = [
     fecha: '2026-12-19',
     fechaLegible: '19 de diciembre de 2026',
     updatedAt: '2026-12-28',
+    revision: '20261228-2',
+    estampaTiempo: '2026-12-19T17:00:00-05:00',
+    hashEmision: 'cce6c80192db3d289aa5d97666be7e6c6e29a015f448abb4a12386e9d0f42461',
     estado: 'Vigente',
     pdfUrl:
       '/assets/documentacion/2026/circular-interna-001-2026-cultura-y-emision-electronica.pdf',

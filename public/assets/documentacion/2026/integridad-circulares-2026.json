@@ -1,0 +1,67 @@
+{
+  "entidad": "CULTURA T S.A.S.",
+  "nit": "901.144.063-0",
+  "unidad": "Centro de Innovación y Productividad — CIP Cultura T",
+  "politica": "Emisión electrónica por rol institucional sin nombres propios ni datos personales, conforme al numeral 3 de la Circular Interna No. 001-2026 y la Ley 527 de 1999. No sustituye la firma cuando la ley o los estatutos la exijan.",
+  "repositorioOficial": "https://github.com/cultura-turistica/centro-innovacion-y-productividad",
+  "portalOficial": "https://cip.cultura-t.com/centro-conocimiento/documentacion",
+  "contactoInstitucional": "admin@cultura-t.com",
+  "algoritmoHash": "SHA-256",
+  "circulares": [
+    {
+      "registro": "CI-2026-001",
+      "codigo": "Circular Interna No. 001-2026",
+      "fecha": "2026-12-19",
+      "estampaTiempo": "2026-12-19T17:00:00-05:00",
+      "estampaLegible": "2026-12-19 17:00:00 UTC-5",
+      "estado": "Vigente",
+      "aprobacion": "Gerencia General",
+      "emision": [
+        "Gerencia General y Representación Legal — CULTURA T S.A.S.",
+        "Dirección del CIP CULTURA T"
+      ],
+      "contacto": "admin@cultura-t.com",
+      "archivo": "/assets/documentacion/2026/circular-interna-001-2026-cultura-y-emision-electronica.pdf",
+      "etiquetaGit": "CI-2026-001",
+      "hashEmisionSha256": "cce6c80192db3d289aa5d97666be7e6c6e29a015f448abb4a12386e9d0f42461",
+      "pdfSha256": "d6b83fb3e71ee1f06803a83d05eba84a751f0e5373e3600b90cd350421ccb6d7"
+    },
+    {
+      "registro": "CI-2026-002",
+      "codigo": "Circular Interna No. 002-2026",
+      "fecha": "2026-12-19",
+      "estampaTiempo": "2026-12-19T17:30:00-05:00",
+      "estampaLegible": "2026-12-19 17:30:00 UTC-5",
+      "estado": "Vigente",
+      "aprobacion": "Gerencia General",
+      "emision": [
+        "Gerencia General y Representación Legal — CULTURA T S.A.S.",
+        "Dirección del CIP CULTURA T"
+      ],
+      "contacto": "admin@cultura-t.com",
+      "archivo": "/assets/documentacion/2026/circular-interna-002-2026-jornada-socializacion.pdf",
+      "etiquetaGit": "CI-2026-002",
+      "hashEmisionSha256": "9e4c6f6a91436d2a0e5a173a2006ce394c131ec27441ebc9ccadf47220981f12",
+      "pdfSha256": "fc65a63e5d8b2448387a8f265f96e4d2c3bdb92e9b6c6a5edf3881865d699a2f"
+    },
+    {
+      "registro": "CI-2026-003",
+      "codigo": "Circular Interna No. 003-2026",
+      "fecha": "2026-12-20",
+      "estampaTiempo": "2026-12-20T16:00:00-05:00",
+      "estampaLegible": "2026-12-20 16:00:00 UTC-5",
+      "estado": "Vigente",
+      "aprobacion": "Gerencia General",
+      "emision": [
+        "Gerencia General y Representación Legal — CULTURA T S.A.S.",
+        "Dirección del CIP CULTURA T",
+        "Dirección de Proyectos y Alianzas — CULTURA T S.A.S."
+      ],
+      "contacto": "admin@cultura-t.com",
+      "archivo": "/assets/documentacion/2026/circular-interna-003-2026-alianzas-unal-cultura.pdf",
+      "etiquetaGit": "CI-2026-003",
+      "hashEmisionSha256": "b96e6388b9e119496cefc888df787aef40f1eb5f711f048e92fe783d7c6aad36",
+      "pdfSha256": "bd35e97e8739be81bf0133cc1de9610a2ab1adbd2a32661f2d15e9fb0c3a2e3f"
+    }
+  ]
+}
